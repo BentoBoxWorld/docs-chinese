@@ -159,7 +159,7 @@ island_creation_panel:          # 必须与文件名相同
 | `description` | 名称下的行：文本或区域键 |
 | `data` | **按钮是什么。** `type` 选择按钮类型（见下文）。某些类型需要额外的设置，例如设置标签按钮上的 `tab` |
 | `actions` | 每次点击做什么，以及为其添加的工具提示行 |
-| `fallback` | 当此按钮无法显示时要显示的另一个按钮，例如当最后一页没有剩余空间时。它可以是完整按钮或 `reusable` 按钮的名称。需要 BentoBox 3.23.0 或更高版本 |
+| `fallback` | 当此按钮无法显示时要显示的另一个按钮，例如当最后一页没有剩余空间时。它可以是完整按钮或 `reusable` 按钮的名称。 |
 
 ### 重复按钮（`reusable`） { #repeating-buttons-reusable }
 
@@ -185,7 +185,7 @@ island_creation_panel:          # 必须与文件名相同
 
 ### 命令和关闭按钮 { #command-and-close-buttons }
 
-有两种按钮类型可以在 BentoBox 和附属中**所有**带模板的菜单里使用。它们需要 BentoBox 3.24.0 或更高版本。
+有两种按钮类型可以在 BentoBox 和附属中**所有**带模板的菜单里使用。
 
 | 类型 | 作用 |
 |---|---|

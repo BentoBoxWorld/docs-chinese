@@ -33,22 +33,22 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 插件成功安装后，它将创建 config.yml 文件。这个文件中的每个选项都附带了关于它们的注释。请检查文件以获取更多信息。
 您可以在此处找到最新的配置文件：[config.yml](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/resources/config.yml)
 
-!!! new "自 AOneBlock 1.27.0 起 —— `island.save-every`"
+!!! info "`island.save-every`"
     岛屿进度写入数据库的频率，以破坏的方块数计。进度也会在每次阶段变化、玩家登出时和关闭时保存，所以这只决定了如果服务器崩溃*而不进行*干净关闭（崩溃、`kill -9`、托管面板强制重启），可能会丢失多少。低数值更安全但写入更频繁；最小值为 `1`。
 
-    默认值：`10`（替代旧的硬编码 50）。现有配置会自动获取默认值。
+    默认值：`10`。现有配置会自动获取默认值。
 
-!!! new "自 AOneBlock 1.29.0 起 —— `island.phase-finales`"
+!!! info "`island.phase-finales`"
     阶段是否以 boss 战结束。阶段文件中有 `finale:` 章节的阶段会以一个 boss 结束，必须击败该 boss，魔法方块才会进入下一个阶段。设为 `false` 可关闭所有终局。详见[阶段终局](Phases.md#phase-finales-the-boss-that-ends-a-phase)。
 
     默认值：`true`。会自动添加到现有配置中。
 
-!!! new "自 AOneBlock 1.30.0 起 —— `island.teams-disabled`"
+!!! info "`island.teams-disabled`"
     在 AOneBlock 世界中关闭团队系统。玩家无法邀请、接受邀请、踢出、离开、晋升、降级或更换岛屿所有者。信任和合作仍然有效。开启后，请运行一次 `/obadmin team disbandall` 来移除现有的团队成员。
 
     默认值：`false`。会自动添加到现有配置中。
 
-!!! new "自 AOneBlock 1.30.0 起 —— `world.structure-settings`"
+!!! info "`world.structure-settings`"
     在 AOneBlock 世界中单独开启或关闭某个原版结构，覆盖 BentoBox `config.yml` 中的全局 `world.disabled-structures` 列表。键是原版结构 ID；`false` 表示禁用，`true` 表示强制开启。未列出的结构遵循 BentoBox 的设置。AOneBlock 自带的虚空生成器不会放置任何结构，因此此项仅在 `use-own-generator: true` 时才有意义。
 
     ```yaml
@@ -62,8 +62,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
 ### 阶段索引 —— `phases_index.yml`
 
-!!! new "AOneBlock 1.26.0 新增"
-    `phases_index.yml` 与 `phases` 文件夹并列存放，是决定哪些阶段会被加载、以什么顺序加载、每个阶段有多长、以及各自需要哪个 Minecraft 版本的唯一依据。它会在解析任何阶段文件**之前**被读取，因此对于需要更高 Minecraft 版本的阶段，其 YAML——以及其中的任何物品——完全不会被触碰就直接跳过。
+`phases_index.yml` 与 `phases` 文件夹并列存放，是决定哪些阶段会被加载、以什么顺序加载、每个阶段有多长、以及各自需要哪个 Minecraft 版本的唯一依据。它会在解析任何阶段文件**之前**被读取，因此对于需要更高 Minecraft 版本的阶段，其 YAML——以及其中的任何物品——完全不会被触碰就直接跳过。
 
 `phases:` 列表中的每一项可以包含以下字段：
 
@@ -81,16 +80,16 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
 当你第一次在 `/[admin_command] phases` 中编辑长度时，顶层的 `adminLengths: true` 会被自动写入。从此以后，协调过程再也不会重新计算长度，因此你设置的值可以在后续的文件新增、重命名和升级中保留下来。
 
-顶层 `shippedPhases` 列表也会被自动写入（自 1.28.0）。它记录了服务器从插件 jar 中被提供的每个阶段。保持它的位置：这就是 AOneBlock 区分一个你从新的升级中故意移除的阶段和一个新发货的阶段的方式。
+顶层 `shippedPhases` 列表也会被自动写入。它记录了服务器从插件 jar 中被提供的每个阶段。保持它的位置：这就是 AOneBlock 区分一个你从新的升级中故意移除的阶段和一个新发货的阶段的方式。
 
 #### 协调（Reconciliation） { #reconciliation }
 
-!!! note "自 1.26.1 起，phases 文件夹是唯一依据"
+!!! note "phases 文件夹是唯一依据"
     每次加载时，以及每次从管理面板保存时，索引都会与磁盘上实际存在的文件进行协调，因此 `/[admin_command] phases` 显示的就是服务器真正运行的内容。请留意启动日志中以 `Phase index:` 开头的行——它们会准确说明改动了什么。
 
 - 文件在插件版本之间被**重命名**的条目，会按阶段名称重新指向你的文件，因此该阶段可以重新加载。
 - 文件**缺失但 jar 中自带**的条目会被自动恢复，因为 `phases/` 中的文件从不会被覆盖。
-- *(1.28.0)* **在较新附属版本中发货的阶段**会添加一次，在升级后的第一次启动时，如果它不在索引中且还未在 `shippedPhases` 中。它紧跟在发货顺序中它前面的阶段之后，即使你已经移动了那个阶段，其阶段和宝箱文件会被复制到 `phases/`。日志显示 `Phase index: added new phase <name>`。
+- **在较新附属版本中发货的阶段**会添加一次，在升级后的第一次启动时，如果它不在索引中且还未在 `shippedPhases` 中。它紧跟在发货顺序中它前面的阶段之后，即使你已经移动了那个阶段，其阶段和宝箱文件会被复制到 `phases/`。日志显示 `Phase index: added new phase <name>`。
 - 放进该文件夹的**自定义阶段文件**会被自动添加。数字键会按其历史起始方块数插入到相应位置；其他文件则会追加到末尾，供你在面板中排列。
 - 文件确实已经消失的条目会被移除并给出警告，因此面板永远不会列出不存在的阶段。
 - 在需要修复时，长度会依据你的文件中历史遗留的起始方块键重新计算，从而保留服务器在索引出现之前实际运行的布局——除非已设置 `adminLengths`。
@@ -111,8 +110,8 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
 任何文件的第一个数字是需要开采多少个方块才能达到该阶段。这是阶段的关键数字。
 
-!!! tip "自 1.26.1 起，阶段文件名中的数字是可选的"
-    自定义阶段文件不再需要在文件名或 YAML 小节键中带上起始方块数——带有 `desert:` 小节的 `desert.yml` 即可正常工作。宝箱文件仍然按文件名配对（`<file>_chests.yml`）。内置文件中的数字属于历史遗留：既然索引说了算，面板中的起始值和长度才是准的。数字键仍然有用，因为它们告诉协调过程某个文件应该放在哪里、原本有多长。
+!!! tip "阶段文件名中的数字是可选的"
+    自定义阶段文件不需要在文件名或 YAML 小节键中带上起始方块数——带有 `desert:` 小节的 `desert.yml` 即可正常工作。宝箱文件仍然按文件名配对（`<file>_chests.yml`）。内置文件中的数字属于历史遗留：既然索引说了算，面板中的起始值和长度才是准的。数字键仍然有用，因为它们告诉协调过程某个文件应该放在哪里、原本有多长。
 
 === "name"
     !!! summary "描述"
@@ -167,7 +166,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
 === "requiredMinecraftVersion"
     !!! summary "描述"
-        自 1.26.0 起，一个阶段、单个方块或单个怪物都可以声明自己所需的最低 Minecraft 版本。凡是服务器版本过低而无法支持的内容，都会被跳过并只输出一行 info 日志，而不再抛出 `Tried to load invalid item` 或 `ConfigurationSerialization` 错误。
+        一个阶段、单个方块或单个怪物都可以声明自己所需的最低 Minecraft 版本。凡是服务器版本过低而无法支持的内容，都会被跳过并只输出一行 info 日志，而不再抛出 `Tried to load invalid item` 或 `ConfigurationSerialization` 错误。
 
         在阶段这一层，该值同样应写在 `phases_index.yml` 中，这样阶段在其文件被解析之前就可以被跳过。设置在阶段层级时，该阶段在较旧的服务端上完全不占用方块数，其后的阶段会自动向前收起。
 
@@ -256,7 +255,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 === "requirements"
     !!! summary "描述"
         `requirements` 部分允许限制访问下一阶段，直到满足特定要求。
-        目前，有 5 个要求字段：
+        有 5 个要求字段：
     
         - `economy-balance` - 最低玩家经济余额（需要 Vault 和经济插件）
         - `bank-balance` - 最低岛屿银行余额（需要 Bank 插件）
@@ -318,7 +317,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
 === "Custom Blocks"
     !!! summary "描述"
-        从版本 1.11 开始，您现在可以指定自定义方块（感谢 [@HSGamer](https://github.com/HSGamer)）。
+        您可以指定自定义方块（感谢 [@HSGamer](https://github.com/HSGamer)）。
         您可以在 blocks 和 fixed-blocks 两个地方定义自定义方块。
         
         要在 `blocks` 部分定义自定义方块，您需要在每个元素前添加 `-`。
@@ -334,7 +333,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
           - `mob` - 使用生成实体 API 创建请求的实体。需要 `mob` 字段，以及可选的 `underlying-block` 字段（默认值：STONE）
           - `itemsadder` - 使用 [ItemsAdder](https://itemsadder.devs.beer/) API 创建方块。需要 `id` 字段。必须安装 ItemsAdder 插件。
           - `nexo` - 使用 [Nexo](https://polymart.org/resource/nexo.6901) API 创建方块。需要 `id` 字段。必须安装 Nexo 插件。
-          - `craftengine` - 使用 [CraftEngine](https://github.com/Xiao-MoMi/craft-core) API 创建方块。需要 `id` 字段。必须安装 CraftEngine 插件。需要 BentoBox 3.15.0+。
+          - `craftengine` - 使用 [CraftEngine](https://github.com/Xiao-MoMi/craft-core) API 创建方块。需要 `id` 字段。必须安装 CraftEngine 插件。
 
     !!! example "示例"
         ```yaml
@@ -390,7 +389,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
 ### 可定制 GUI
 
-BentoBox 1.17 API 引入了一个功能，允许实现可定制的 GUI。此插件是首批使用此功能的插件之一。我们尝试尽可能简化定制，但是，某些功能需要解释。
+AOneBlock 使用 BentoBox 的可定制 GUI 系统。我们尝试尽可能简化定制，但是，某些功能需要解释。
 您可以在这里找到更多
 
 关于 BentoBox 自定义 GUI 工作原理的信息：[Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
@@ -458,14 +457,14 @@ BentoBox 1.17 API 引入了一个功能，允许实现可定制的 GUI。此插�
     - `/[admin_command] sanity [<phase>]`：如果阶段（或 <phase>）的宝箱正确，则发送消息。
     - `/[admin_command] setcount <player> <number>`：允许更改 <player> 的当前阶段，其中 <number> 是阶段开始编号。
     - `/[admin_command] setchest <phase> <rarity>`：将玩家正在看的宝箱保存到 <phase> 宝箱部分，并带有 <rarity>。
-    - `/[admin_command] phases`：打开阶段顺序编辑器。（1.26.0 起）
+    - `/[admin_command] phases`：打开阶段顺序编辑器。
 
     ??? tip "使用阶段顺序编辑器"
         `/[admin_command] phases` 会按顺序列出每个阶段，并显示其计算出的起始方块数、长度和状态。它编辑的是 `phases_index.yml`，放置和开关操作会立即保存索引并重新加载阶段。
 
         - **左键点击**一个阶段可以把它拿起来——其余阶段会向左收拢。点击它应该去的位置，即可把其他阶段向右推开并放下它，也可以使用末尾的放置槽位。点击其他任意位置，或关闭面板，都会把它放回原处且不保存。
         - **右键点击**可以开启或关闭一个阶段。
-        - **Shift+左键点击**可以设置阶段的长度（1.26.1 起）。面板会关闭，并在聊天中提示当前长度；输入一个整数即可应用，输入 `cancel` 则保持不变。无效输入会重新提示，提示会在 60 秒后超时。第一次编辑长度时会把 `adminLengths: true` 写入索引，从此你设置的值再也不会被重新计算。
+        - **Shift+左键点击**可以设置阶段的长度。面板会关闭，并在聊天中提示当前长度；输入一个整数即可应用，输入 `cancel` 则保持不变。无效输入会重新提示，提示会在 60 秒后超时。第一次编辑长度时会把 `adminLengths: true` 写入索引，从此你设置的值再也不会被重新计算。
 
         已禁用的阶段显示为灰色玻璃，受版本限制的阶段显示为屏障——两者仍然可以重新排序。没有配置图标的阶段会使用它的第一个方块作为图标。
 
@@ -492,7 +491,7 @@ BentoBox 1.17 API 引入了一个功能，允许实现可定制的 GUI。此插�
     - `aoneblock.admin.sanity` - 允许玩家使用 '/[admin_command] sanity' 指令。默认 OP。
     - `aoneblock.admin.setchest` - 允许玩家使用 '/[admin_command] setchest' 指令。默认 OP。
     - `aoneblock.admin.setcount` - 允许玩家使用 '/[admin_command] setcount' 指令。默认 OP。
-    - `aoneblock.admin.phases` - 允许玩家使用 '/[admin_command] phases' 指令打开阶段顺序编辑器。默认 OP。（1.26.0 起）
+    - `aoneblock.admin.phases` - 允许玩家使用 '/[admin_command] phases' 指令打开阶段顺序编辑器。默认 OP。
 
 默认情况下，BentoBox GameMode 插件附带默认的子权限集，但是，每个插件都可能引入更多子权限。
 
@@ -547,7 +546,7 @@ AOneBlock 插件有其独特的占位符。这些占位符与 AOneBlock 存储�
 ??? question "有哪些阶段？"
     内置了 21 个阶段，顺序如下：平原、地下、冬季、海洋、丛林、沼泽、地牢、沙漠、下界、丰饶、荒芜、深暗之域、末地、繁茂洞穴、溶洞、红树林沼泽、草甸、樱花树林、尖峭山峰、硫磺洞穴、杂色森林。
 
-    每个阶段都有适合该环境的一组方块、物品和怪物。自 1.29.0 起，每个内置阶段还会以各自的 boss 收尾；详见[阶段终局](Phases.md#phase-finales-the-boss-that-ends-a-phase)。
+    每个阶段都有适合该环境的一组方块、物品和怪物。每个内置阶段都会以各自的 boss 收尾；详见[阶段终局](Phases.md#phase-finales-the-boss-that-ends-a-phase)。
 
     硫磺洞穴需要 Minecraft 26.2 或更高版本，杂色森林需要 Minecraft 26.3 或更高版本。在更旧的服务端上它们会被跳过而不占用任何方块数，因此前一个阶段会一直延续到循环点。你可以用 `/[admin_command] phases` 自行重新排序、禁用和调整阶段长度，也可以把自己的阶段文件放进 `phases` 文件夹。
 
@@ -623,20 +622,17 @@ AOneBlock 插件有其独特的占位符。这些占位符与 AOneBlock 存储�
     请注意，魔法方块仅位于主世界。
 
 ??? question "阶段结束时会发生什么？"
-    自 AOneBlock 1.29.0 起，当阶段的最后一个方块被挖掉时，魔法方块会封闭起来，一个 boss 会在其上方升起。在 boss 死亡之前，下一个阶段不会开始。如果所有人都死亡或离开，boss 会撤退，击打魔法方块可以再次召唤它。
+    当阶段的最后一个方块被挖掉时，魔法方块会封闭起来，一个 boss 会在其上方升起。在 boss 死亡之前，下一个阶段不会开始。如果所有人都死亡或离开，boss 会撤退，击打魔法方块可以再次召唤它。
 
-    从旧版本升级的服务器在管理员向阶段文件添加 `finale:` 章节之前不会有 boss。详见[阶段终局](Phases.md#phase-finales-the-boss-that-ends-a-phase)。
+    从 1.29.0 之前升级的服务器在管理员向阶段文件添加 `finale:` 章节之前不会有 boss。详见[阶段终局](Phases.md#phase-finales-the-boss-that-ends-a-phase)。
 
 ??? question "最终目标是什么？"
     这取决于你！ 
 
 ??? question "如何使用全息图？"
-    如果您使用 1.12.3 及以下版本，AOneBlock 使用 [Holographic Displays](https://dev.bukkit.org/projects/holographic-displays) 插件进行全息图。
-    您需要安装这个插件才能使用全息图部分！
-    
-    但是，自 1.13 版本和 Minecraft 1.19.4 以来，您不再需要任何额外插件就可以显示全息图。它们将使用 Minecraft 文本实体显示。
+    全息图使用 Minecraft 文本显示实体显示，因此不需要额外的插件。
 
-    全息图文本接受旧版 `&` 颜色代码、`&#RRGGBB` 十六进制颜色和 MiniMessage 标签（包括渐变）—— 十六进制和 MiniMessage 形式自 1.27.0 起。见[自定义阶段](Phases.md#holograms)。
+    全息图文本接受旧版 `&` 颜色代码、`&#RRGGBB` 十六进制颜色和 MiniMessage 标签（包括渐变）。见[自定义阶段](Phases.md#holograms)。
 
 ??? question "我应该使用 Levels 插件吗？"
     这取决于你，但如果你这样做，请注意因为玩家有一个无限方块，等级可能会变得很高。
@@ -648,7 +644,7 @@ AOneBlock 插件有其独特的占位符。这些占位符与 AOneBlock 存储�
 
 ## API
 
-Since BentoBox 1.17 API implemented a feature that solved an issue with classloaders. Plugins that wants to use access to the code directly, now can do it.
+Plugins can use AOneBlock's API directly.
 
 You just need to add AOneBlock to your project as dependency. You can use Maven for that:
 
@@ -804,7 +800,7 @@ AOneBlock has some custom events that are called only in AOneBlock. But BentoBox
 
 === "PhaseFinaleStartEvent"
     !!! summary "Description"
-        AOneBlock 1.29.0 新增。此事件在[阶段终局](Phases.md#phase-finales-the-boss-that-ends-a-phase)即将开始、boss 生成之前触发。它可以被取消：取消后会跳过战斗，不会生成 boss，岛屿直接进入下一个阶段。
+        此事件在[阶段终局](Phases.md#phase-finales-the-boss-that-ends-a-phase)即将开始、boss 生成之前触发。它可以被取消：取消后会跳过战斗，不会生成 boss，岛屿直接进入下一个阶段。
 
         Link to the class: [PhaseFinaleStartEvent](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/java/world/bentobox/aoneblock/events/PhaseFinaleStartEvent.java)
 
@@ -828,7 +824,7 @@ AOneBlock has some custom events that are called only in AOneBlock. But BentoBox
 
 === "PhaseFinaleEndEvent"
     !!! summary "Description"
-        AOneBlock 1.29.0 新增。此事件在阶段终局结束时触发，原因可能是 boss 被击败，也可能是 boss 离开（所有人死亡或离开，或 boss 被移除）。
+        此事件在阶段终局结束时触发，原因可能是 boss 被击败，也可能是 boss 离开（所有人死亡或离开，或 boss 被移除）。
 
         Link to the class: [PhaseFinaleEndEvent](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/java/world/bentobox/aoneblock/events/PhaseFinaleEndEvent.java)
 

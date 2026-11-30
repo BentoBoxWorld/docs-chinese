@@ -23,9 +23,7 @@ Javadocs 在这里：[https://javadocs.bentobox.world](https://ci.codemc.io/job/
 
 # 可取消的玩家重置事件
 
-*BentoBox 3.17.0 新增。*
-
-当玩家离开队伍或其岛屿被重置时,BentoBox 可能会清空他们的物品栏、末影箱、金钱、生命值、饥饿度和经验值,并将其驯服的动物恢复野生——具体取决于每个游戏模式的 `island.reset.on-leave` 设置。现在,这些重置动作在执行**之前**都会触发一个**可取消的**事件,因此插件可以否决单个重置,而不是全有或全无。如果监听器取消了该事件,BentoBox 就会跳过该动作。
+当玩家离开队伍或其岛屿被重置时,BentoBox 可能会清空他们的物品栏、末影箱、金钱、生命值、饥饿度和经验值,并将其驯服的动物恢复野生——具体取决于每个游戏模式的 `island.reset.on-leave` 设置。这些重置动作在执行**之前**都会触发一个**可取消的**事件,因此插件可以否决单个重置,而不是全有或全无。如果监听器取消了该事件,BentoBox 就会跳过该动作。
 
 这些事件位于 `world.bentobox.bentobox.api.events.player`:
 
@@ -65,8 +63,6 @@ PlayerEvent.builder()
 
 # 模态对话框 { #modal-dialogs }
 
-*BentoBox 3.21.0 新增。*
-
 `world.bentobox.bentobox.api.dialogs` 封装了 Paper 的模态对话框系统，该系统需要 **Minecraft 26 或更高版本**。对话框与 Panels API 并列存在：面板是一个玩家可以随手点掉的物品栏，而对话框是玩家必须作答的模态窗口。核心用它来实现指令确认、`/island go` 目的地选择器、队伍邀请，以及首次加入时的游戏模式选择器。
 
 | 类 | 用途 |
@@ -101,8 +97,6 @@ new DialogBuilder()
 
 ## 对话框表单 { #dialog-forms }
 
-*在 BentoBox 3.24.0 中添加。*
-
 对话框可以包含输入字段。用 `DialogBuilder.input(DialogField)` 添加字段，再从传给提交按钮的 `DialogResponse` 中读取玩家输入的内容。
 
 | 类 | 用途 |
@@ -129,8 +123,6 @@ new DialogBuilder()
 `DialogBuilder` 还新增了 `body(ItemStack, Component)`（在正文中显示一个物品）、`notice(DialogButton)`（只有一个按钮的消息）以及 `afterAction(AfterAction)`（选择点击后客户端执行的操作）。现有的对话框 API 保持不变。
 
 # 分页面板和值选择器 { #paged-panels-and-value-pickers }
-
-*在 BentoBox 3.24.0 中添加。*
 
 面板 API（`world.bentobox.bentobox.api.panels`）新增了两项功能，用于显示一个物品栏放不下的列表。
 

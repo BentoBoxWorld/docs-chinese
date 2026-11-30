@@ -1,10 +1,10 @@
 # 并发岛屿
 
-BentoBox 2.0.0 及更高版本允许管理员允许玩家在同一世界拥有多个岛屿。本页面解释了它的工作原理以及允许它的一些影响。
+BentoBox 允许管理员让玩家在同一世界拥有多个岛屿。本页面解释了它的工作原理以及允许它的一些影响。
 
 ## 如何启用
 
-默认情况下，玩家只有一个岛屿。可以通过 BentoBox 的 `config.yml` 中的 `island.concurrent-islands` 设置全局增加数量。如果各个游戏模式配置也提供了此设置，则可以覆盖此值。
+默认情况下，玩家只有一个岛屿。使用 BentoBox 的 `config.yml` 中的 `island.concurrent-islands` 为所有游戏模式提高数量，或使用游戏模式的 `config.yml` 中的 `world.concurrent-islands` 仅针对该游戏模式提高数量（`0` 使用 BentoBox 值）。使用 `[gamemode].island.number.<n>` 权限为个别玩家设置不同的限制。
 
 ## 如何使用
 
@@ -32,15 +32,15 @@ BentoBox 2.0.0 及更高版本允许管理员允许玩家在同一世界拥有�
 
 可以使用 `setowner` 指令将岛屿所有权转移给团队中的其他玩家。如果接收者已经达到允许的最大并发岛屿数量，则无法转移所有权。
 
-自 BentoBox 3.16.0 起，此上限在 `/island team setowner` 和 `/[admin] team setowner` 上均会强制执行。早期版本仅在管理员转移后发出警告（且玩家指令完全不检查），这使得玩家可能被推过其 `concurrent-islands` 上限。要为接收者允许更多岛屿，请先提升其 `[gamemode].island.number.<n>` 权限。
+此上限在 `/island team setowner` 和 `/[admin] team setowner` 上均会强制执行。要为接收者允许更多岛屿，请先提升其 `[gamemode].island.number.<n>` 权限。
 
-*新特性:* 当玩家转移所有权时，现在会自动离开团队。
+执行 `/island team setowner` 后，之前的所有者作为副所有者留在岛屿上。执行管理员指令后，他们留作成员。
 
 #### 从控制台转移（管理员）
 
 在游戏内运行时，`/[gamemode] admin team setowner <player>` 会转移管理员**所站立**的岛屿，并要求确认。
 
-自 BentoBox 3.18.0 起，你也可以指定岛屿当前的所有者：
+你也可以指定岛屿当前的所有者：
 
 `/[gamemode] admin team setowner <newOwner> <islandOwner>`
 
@@ -53,36 +53,36 @@ BentoBox 2.0.0 及更高版本允许管理员允许玩家在同一世界拥有�
 
 ### 团队
 
-- 团队是基于岛屿的，团队不跨越岛屿。
-- 截至 BentoBox 2.3.0 版，存在一个设置，允许团队成员拥有自己的岛屿，在这种情况下，玩家可以是不同岛屿上多个团队的成员。
+- 团队属于岛屿，不跨越岛屿。
+- 默认情况下，团队中的玩家不能拥有另一个岛屿。在游戏模式的 `config.yml` 中设置 `world.disallow-team-member-islands: false` 以让团队成员拥有自己的岛屿，在这种情况下，玩家可以是不同岛屿上多个团队的成员。
 
 ## 游戏模式支持
 
-所有游戏模式都应支持并发岛屿。
+所有游戏模式都支持并发岛屿。
 
-## 插件支持
+## 附加支持
 
-这列出了插件及其与并发岛屿的兼容性。截至 2024-04-03：
+当附加需要"玩家的岛屿"时（对于指令、占位符或面板），BentoBox 会给它玩家所站立的岛屿（如果他们属于它），否则给它玩家上一次所在的岛屿。所以拥有多个岛屿的玩家应该在他们想要的岛屿上运行岛屿指令。
 
-| 插件 | 备注          |
-|-------|-------------------|
-| Bank 1.7.0 | 每个岛屿有一个银行。金钱不会在岛屿之间汇总 |
-| Biomes 2.1.1 | 兼容 |
-| Border 4.1.1 | 兼容  |
-| CauldronWitchery 2.0.1 |   |
-| Challenges 1.2.0 |   |
-| Chat 1.1.4 |   |
-| CheckMeOut 1.1.1 | 兼容  |
-| DimensionalTrees 1.6.0 |   |
-| ExtraMobs 1.12 |   |
-| Greenhouses 1.7.3 | 兼容  |
-| InvSwitcher 1.11.0 | 兼容  |
-| IslandFly 1.11.0 | 兼容  |
-| Level 2.11.0 | 等级由岛屿计算。前十名将显示最后计算岛屿的分数。如果在单击前十名的头像时允许传送，则玩家将前往玩家当前的岛屿。  |
-| Likes 2.3.1 |   |
-| Limits 1.19.1 | 兼容。限制是按岛屿计算的。  |
-| MagicCobblestoneGenerator 2.5.1 |   |
-| TwerkingForTrees 1.4.3 | 兼容  |
-| Visit 1.6.0 |   |
-| VoidPortals 1.5.0.0 |   |
-| Warps 1.13.0 | 与往常一样，玩家只能有一个活动的传送标志。   |
+| 附加 | 并发岛屿支持 |
+|-------|-------------------------|
+| Bank | 每个岛屿有自己的银行账户。金钱不会在玩家的岛屿之间共享。 |
+| Biomes | 生物群系购买和变化应用于一个岛屿。 |
+| Border | 每个岛屿有自己的边界。玩家选择的边界类型和颜色是个人的，所以他们适用于他们的所有岛屿。 |
+| Challenges | 使用 `store-island-data: true`（默认值），进度按岛屿保存，所以每个岛屿从头开始进行挑战。使用 `false`，进度属于玩家并由他们的所有岛屿共享。团队挑战始终按岛屿。 |
+| Chat | 岛屿聊天转到玩家所在岛屿的团队。 |
+| CheckMeOut | 玩家在每个世界有一个提交，而不是每个岛屿一个。 |
+| DeathChest | 箱子与放置它们的岛屿相关联，当该岛屿被删除时会被移除。 |
+| Greenhouses | 温室属于建造它们的岛屿。 |
+| InvSwitcher | 库存按世界切换。使用 `options.islands.active: true`（默认值），拥有多个岛屿的玩家也会在每个岛屿上获得单独的物品。在 `options.islands` 下选择保持单独的内容。 |
+| IslandFly | 飞行在玩家所在的任何岛屿上工作，如果他们在那里的等级允许的话。 |
+| IslandStats | 统计按岛屿保存。 |
+| Level | 每个岛屿有自己的等级。前十名列出岛屿，所以拥有多个岛屿的玩家可以出现多次。 |
+| Likes | 点赞、点踩和星标按岛屿保存。 |
+| Limits | 块和实体计数和限制按岛屿。 |
+| MagicCobblestoneGenerator | 解锁和活跃的生成器按岛屿保存。 |
+| Upgrades | 升级等级被购买并按岛屿保存。 |
+| Visit | 访问设置按岛屿。`/visit <player>` 转到 BentoBox 为该玩家选择的岛屿，如上所述。 |
+| Warps | 玩家在每个世界有一个传送标志，跨越他们的所有岛屿。 |
+
+CauldronWitchery、DimensionalTrees、ExtraMobs、FarmersDance 和 TwerkingForTrees 不保存岛屿数据，所以无论玩家有多少个岛屿，它们的工作方式都是相同的。

@@ -194,7 +194,7 @@ fixedBlocks:
 
 ### `holograms`
 
-编号相同，但值是要在魔法方块上方浮动的文字。`&` 颜色代码有效。
+编号相同，但值是要在魔法方块上方浮动的文字。`&` 颜色代码、`&#RRGGBB` 十六进制颜色和 [MiniMessage](https://docs.advntr.dev/minimessage/format.html) 标签（包括渐变）都有效并可混合。相同语法也接受在动作栏和区域字符串中。
 
 ```yaml
 holograms:
@@ -209,7 +209,7 @@ holograms:
 
 ## 阶段顺序和长度 — `phases_index.yml`
 
-!!! new "自 AOneBlock 1.26.0 起"
+!!! note "阶段顺序来自索引"
     阶段顺序和长度**不再**从文件名或顶层键中获取。`phases_index.yml` 是唯一的真理来源。
 
 ```yaml
@@ -264,7 +264,7 @@ gotoAtEnd: 0
   end-commands: [ ... ]
   end-commands-first-time: [ ... ]
   requirements: { ... }
-  finale: { ... }             # 可选，结束阶段的 boss（1.29.0+）
+  finale: { ... }             # 可选，结束阶段的 boss
 ```
 
 === "name"
@@ -333,9 +333,7 @@ end-commands-first-time:
 
 ## 阶段终局——结束阶段的 boss { #phase-finales-the-boss-that-ends-a-phase }
 
-*在 AOneBlock 1.29.0 中添加。*
-
-带有 `finale:` 章节的阶段会以一场 boss 战结束。当阶段的最后一个方块被挖掉时，魔法方块会封闭起来，boss 在其上方生成。在 boss 死亡之前，阶段不会切换。没有 `finale:` 章节的阶段仍按原来的方式结束。
+带有 `finale:` 章节的阶段会以一场 boss 战结束。当阶段的最后一个方块被挖掉时，魔法方块会封闭起来，boss 在其上方生成。在 boss 死亡之前，阶段不会切换。没有 `finale:` 章节的阶段直接进入下一阶段。
 
 ```yaml
   finale:
@@ -369,17 +367,17 @@ end-commands-first-time:
 | 选项 | 作用 | 默认值 |
 |---|---|---|
 | `boss` | boss 的 `EntityType`。`GIANT` 在原版中没有 AI；AOneBlock 会为它添加 AI，这需要 Paper。设置了 `mythic-boss` 时，此项为可选的后备 | 必填，除非设置了 `mythic-boss` |
-| `mythic-boss` | 改为用作 boss 的 [MythicMobs](#mythicmobs-bosses-and-minions) 生物类型（1.30.0+） | 无 |
-| `mythic-level` | MythicMobs boss 以及 `mythic-minions` 的等级（1.30.0+） | `1` |
+| `mythic-boss` | 改为用作 boss 的 [MythicMobs](#mythicmobs-bosses-and-minions) 生物类型 | 无 |
+| `mythic-level` | MythicMobs boss 以及 `mythic-minions` 的等级 | `1` |
 | `name` | 显示名称。支持 MiniMessage 或传统 `&` 代码。使用 `mythic-boss` 时也要设置，否则 boss 血条会显示其类型 ID | 生物的名称 |
-| `health` | 基础最大血量。`0` 表示保留生物自身的血量（1.30.0+）。服务器上限为 1024，除非你在 `spigot.yml` 中调高 `settings.attribute.maxHealth` | `100`；`mythic-boss` 为 `0` |
+| `health` | 基础最大血量。`0` 表示保留生物自身的血量。服务器上限为 1024，除非你在 `spigot.yml` 中调高 `settings.attribute.maxHealth` | `100`；`mythic-boss` 为 `0` |
 | `scale` | 体型倍数。`1` 为正常大小 | `1`；`mythic-boss` 为生物自身的体型 |
 | `damage` | 攻击伤害。省略或设为 `0` 则使用生物自身的值 | 生物自身的值 |
 | `speed` | 移动速度。省略或设为 `0` 则使用生物自身的值 | 生物自身的值 |
 | `void-respawn` | `true`：被击入虚空的 boss 会回到魔法方块上。`false`：boss 会被虚空杀死，并算作胜利 | `true` |
 | `warning` | 在结束前多少个方块开始预警。`0` 表示不预警 | `20` |
 | `minions` | 与 boss 一同生成的生物，格式为 `TYPE: count` | 无 |
-| `mythic-minions` | 与 boss 一同生成的 MythicMobs 生物，格式为 `type: count`。它们使用 `mythic-level`（1.30.0+） | 无 |
+| `mythic-minions` | 与 boss 一同生成的 MythicMobs 生物，格式为 `type: count`。它们使用 `mythic-level` | 无 |
 | `drops` | boss 死亡时掉落的物品，格式为 `MATERIAL: amount` | 无 |
 | `commands` | 每次击败 boss 时运行的命令。前缀和占位符与 [`end-commands`](#commands-on-phase-change) 相同 | 无 |
 | `first-time-commands` | 仅在岛屿第一次击败该 boss 时运行的命令 | 无 |
@@ -387,8 +385,6 @@ end-commands-first-time:
 内置的 [`0_plains.yml`](https://github.com/BentoBoxWorld/AOneBlock/blob/master/src/main/resources/phases/0_plains.yml) 在注释中说明了每个选项。你服务器上的副本保留的是创建时的注释，因此后续版本新增的选项请查看内置文件。
 
 ### MythicMobs boss 和随从 { #mythicmobs-bosses-and-minions }
-
-*在 AOneBlock 1.30.0 中添加。*
 
 如果安装了 MythicMobs 插件，终局可以使用你的某个 MythicMobs 生物作为 boss，并用 MythicMobs 生物作为随从。BentoBox 会自动挂钩 MythicMobs，无需开启任何选项。
 
@@ -517,7 +513,7 @@ custom-blocks:
 | `mythic-mob` | 通过 BentoBox 的钩子生成一个 MythicMob。 | MythicMobs 插件 |
 | `itemsadder` | 来自 [ItemsAdder](https://itemsadder.devs.beer/) 的方块。 | ItemsAdder 插件 |
 | `nexo` | 来自 [Nexo](https://polymart.org/resource/nexo.6901) 的方块。 | Nexo 插件 |
-| `craftengine` | 来自 [CraftEngine](https://github.com/Xiao-MoMi/craft-core) 的方块。 | CraftEngine 插件、BentoBox 3.15.0+ |
+| `craftengine` | 来自 [CraftEngine](https://github.com/Xiao-MoMi/craft-core) 的方块。 | CraftEngine 插件 |
 
 自定义方块也可以用在 `fixedBlocks` 中，作为对象而不是材料名称：
 

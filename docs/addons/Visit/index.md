@@ -25,11 +25,11 @@
 
 ### 自定义GUI
 
-BentoBox 1.17 API引入了一个功能，允许实现自定义GUI。这个插件是第一个使用这个功能的插件之一。我们尽可能简化自定义，但有些功能需要解释。
+该插件使用BentoBox的可自定义GUI模板。我们尽可能简化自定义，但有些功能需要解释。
 你可以在[这里](/en/latest/Tutorials/generic/Customizable-GUI/)找到更多关于BentoBox自定义GUI如何工作的信息。
 
 ??? question "如何自定义GUI"
-    要自定义插件GUI，你需要有1.5版本。这是第一个实现它们的版本。插件将在`/plugins/BentoBox/addons/Visit`下创建一个名为`panels`的新目录
+    插件将在`/plugins/BentoBox/addons/Visit`下创建一个名为`panels`的新目录
 
     目前你可以自定义2个GUI：
 
@@ -262,7 +262,7 @@ BentoBox 1.17 API引入了一个功能，允许实现自定义GUI。这个插件
 
 ## API
 
-从Visit 1.4.0和BentoBox 1.17开始，其他插件可以直接访问Visit插件的数据。
+其他插件可以直接访问Visit插件的数据。
 
 ### Maven 依赖
 

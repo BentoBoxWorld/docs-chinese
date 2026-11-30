@@ -37,10 +37,10 @@
 
 ## 控制世界大小
 
-!!! warning "不再需要 Regionerator"
-    本指南的旧版本曾推荐使用第三方插件 [Regionerator](https://github.com/Jikoo/Regionerator) 来裁剪未使用的区块。**自 BentoBox 3.15.0 起，此功能已内置** —— BentoBox 现在会直接删除区域（`.mca`）文件，因此不再需要 Regionerator，也不再推荐在 Boxed 中使用它。如果你仍在运行它，可以将其移除：它是多余的，而且除非正确设置了种子世界的豁免，否则它可能会删除 Boxed 的种子世界并导致服务器启动非常缓慢。
+!!! warning "不要使用 Regionerator"
+    BentoBox 会直接删除区域（`.mca`）文件来回收磁盘空间，所以第三方的 [Regionerator](https://github.com/Jikoo/Regionerator) 插件对 Boxed 而言既不必要，也不推荐。如果你在运行它，请将其移除：它是多余的，而且除非正确设置了种子世界的豁免，否则它可能会删除 Boxed 的种子世界并导致服务器启动非常缓慢。
 
-随着玩家扩展和重置盒子，Boxed 世界会不断增大，而这些磁盘占用现在由 BentoBox 自身通过两种方式回收。
+随着玩家扩展和重置盒子，Boxed 世界会不断增大，而这些磁盘占用由 BentoBox 自身通过两种方式回收。
 
 **自动维护（默认开启）。** 当盒子被重置时，它会被*软删除*（标记为待删除，而不是逐区块擦除），并由一个计划任务在后台回收其区域文件。deleted 清扫默认每 24 小时运行一次。BentoBox `config.yml` 中的相关部分为：
 
@@ -70,7 +70,7 @@ island:
 !!! note "大规模清除后请重启"
     区域文件会立即从磁盘删除，但 Paper 会将最近加载的区块保留在内存缓存中。**大规模清除后请重启服务器**，以清空该缓存并完全释放回收的空间。受清除保护的盒子、出生点岛屿，以及（若安装了 Level 附属）等级高于所配置清除等级的盒子，始终会被跳过。一如既往，**请在清除前备份你的世界文件夹。**
 
-旧的 `keep-previous-island-on-reset` 设置已不复存在 —— 盒子在重置时始终会被软删除并由自动维护清理，因此无需为让 Regionerator“接管”而进行任何配置。
+盒子在重置时始终会被软删除并由自动维护清理。如果你的 `config.yml` 中仍有 `keep-previous-island-on-reset` 行，它不起作用，可以删除。
 
 
 ## 高级配置
@@ -83,7 +83,7 @@ island:
 *世界种子*
 世界种子是用来生成土地的。我建议保留这个值。如果你改变它，土地可能会非常不同。
 
-Boxed 3.5.0 新增的选项：
+其他选项：
 
 ??? note "boxed.structure-time-budget"
     每个 tick 中在盒子里放置原版结构（村庄、沉船等）最多可占用的毫秒数。结构会逐个放置，直到用完这段时间，因此服务器有余力时，新盒子能在几秒内放好所有结构。一个 tick 为 50 毫秒。如果放置结构导致卡顿，请调低此值。`0` 表示每 tick 只放置一个结构。
@@ -109,7 +109,7 @@ Boxed 3.5.0 新增的选项：
     默认：`false`
 
 !!! tip "如果创建盒子导致卡顿"
-    试试 BentoBox 的区块预生成：在 BentoBox 的 `config.yml` 中设置 `island.pregeneration.enabled: true`（BentoBox 3.14.0 及更新版本）。它会在后台提前为接下来的几个盒子生成区块，赶在有人需要之前。
+    试试 BentoBox 的区块预生成：在 BentoBox 的 `config.yml` 中设置 `island.pregeneration.enabled: true`。它会在后台提前为接下来的几个盒子生成区块，赶在有人需要之前。
 
 ### 蓝图
 

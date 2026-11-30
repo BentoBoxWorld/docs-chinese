@@ -25,7 +25,7 @@ SkyGrid 的 `config.yml` 列出了每个世界中组成网格的方块，以及�
 
 ### 刷怪笼生物 { #spawner-mobs }
 
-自 SkyGrid 2.3.0 起，你可以选择网格中的刷怪笼会刷出哪些生物。每个世界都有自己的列表，格式为 `EntityType: weight`：
+你可以选择网格中的刷怪笼会刷出哪些生物。每个世界都有自己的列表，格式为 `EntityType: weight`：
 
 | 世界 | 列表 |
 |---|---|
@@ -52,7 +52,7 @@ world:
 
 ### 网格高度和对齐 { #grid-height-and-alignment }
 
-网格方块每隔 4 格放置一个。自 2.3.0 起，`world.skygrid-height` 会四舍五入到最接近的 4 的倍数（最大 252），使每个玩家区域的中心位于网格层上。
+网格方块每隔 4 格放置一个。`world.skygrid-height` 会四舍五入到最接近的 4 的倍数（最大 252），使每个玩家区域的中心位于网格层上。
 
 `world.start-x`、`world.start-z` 和 `world.space-around-players` 也应该是 4 的倍数。如果不是，SkyGrid 会记录一条警告，但不会修改它们，因为那样会移动现有世界中的每个区域。
 

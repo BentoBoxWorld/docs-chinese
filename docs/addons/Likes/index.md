@@ -42,11 +42,11 @@
 
 ### 可自定义的GUI
 
-BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个插件是第一个使用这个功能的插件之一。我们试图尽可能简单地进行自定义，然而，一些功能需要解释。
+该插件使用BentoBox的可自定义GUI模板。我们试图尽可能简单地进行自定义，然而，一些功能需要解释。
 你可以在这里找到更多关于BentoBox自定义GUI如何工作的信息：[自定义GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? 问题 "如何自定义GUI"
-    要自定义插件GUI，你需要拥有2.2版本。这是第一个实现它们的版本。插件将在`/plugins/BentoBox/addons/Likes`下创建一个名为`panels`的新目录
+    插件将在`/plugins/BentoBox/addons/Likes`下创建一个名为`panels`的新目录
 
     目前你可以自定义3个GUI：
 
@@ -132,7 +132,7 @@ BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个
 
 ## API
 
-自Likes 2.2.0和BentoBox 1.17版本起，其他插件可以直接访问Likes插件数据。
+其他插件可以直接访问Likes插件数据。
 
 ### Maven 依赖
 
@@ -295,8 +295,7 @@ Likes的JavaDocs可以在[这里](https://ci.codemc.io/job/BentoBoxWorld/job/Lik
 
 ### 插件请求处理器
 
-直到BentoBox 1.17版本，我们因为使用的类加载器问题导致无法访问BentoBox环境之外的数据。
-这意味着数据只能从其他插件访问。但是BentoBox实现了PlAddon功能，这意味着不再需要请求处理器。
+插件加载为Pladdons，因此其他插件可以直接使用插件的API，请求处理器是可选的。它们仍然可供不想添加依赖项的插件使用。
 
 更多关于插件请求处理器的信息可以在[这里](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)找到。
 

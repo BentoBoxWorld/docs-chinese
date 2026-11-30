@@ -14,7 +14,7 @@
 * 经验值
 * 生命值
 * 游戏模式(创造、生存等)
-* 金钱(按世界经济,1.18.0 新增 —— **自 1.19.3 起默认关闭**，通过 `options.money: true` 启用)
+* 金钱(按世界经济，**默认关闭**，通过 `options.money: true` 启用)
 
 ## 如何使用
 
@@ -78,10 +78,10 @@ worlds:
 - caveblock-world
 - poseidon_world
 - stranger_world
-- skygrid-world     # 在 1.19.2 添加到默认配置
-- raft_world        # 在 1.19.2 新增
-- brix_world        # 在 1.19.2 新增
-- parkour_world     # 在 1.19.2 新增
+- skygrid-world
+- raft_world
+- brix_world
+- parkour_world
 - tradewinds_world
 ```
 
@@ -102,8 +102,8 @@ options:
   experience: true
   ender-chest: true
   statistics: true
-  money: false         # 按世界金钱(1.18.0 新增)。自 1.19.3 起默认关闭。需要 Vault。
-  # 每个岛屿的物品栏切换(1.17.0 新增)
+  money: false         # 按世界金钱。需要 Vault。
+  # 每个岛屿的物品栏切换
   # 世界级选项也必须为 true,岛屿选项才能生效。
   islands:
     active: true       # 总体启用每岛屿切换
@@ -115,14 +115,14 @@ options:
     experience: false
     ender-chest: true
     statistics: false
-    money: false       # 每岛屿钱包(1.18.0 新增)。false 表示仅按世界金钱。
+    money: false       # 每岛屿钱包。false 表示仅按世界金钱。
 ```
 
 将 `islands.active: true` 设置为允许拥有多个岛屿的玩家每个岛屿维护独立的物品栏(以及其他方面),而不仅仅是每个游戏模式世界。
 
 ### 经济
 
-1.18.0 新增。**自 1.19.3 起默认关闭** —— InvSwitcher 不再将自身注册为 Vault 经济，除非你选择加入 `options.money: true`。启用后，InvSwitcher 会将自身注册为 Vault 经济提供者，并为**每个切换的世界保留独立的余额**。交易(商店买卖、`/pay`、jobs 等)会被路由到其所属世界的余额——即使目标玩家离线或身处其他世界。InvSwitcher 不管理的世界会传递给你现有的经济插件(如 EssentialsX);如果不存在其他经济插件,InvSwitcher 会自己处理所有世界。
+**默认关闭** —— InvSwitcher 不再将自身注册为 Vault 经济，除非你选择加入 `options.money: true`。启用后，InvSwitcher 会将自身注册为 Vault 经济提供者，并为**每个切换的世界保留独立的余额**。交易(商店买卖、`/pay`、jobs 等)会被路由到其所属世界的余额——即使目标玩家离线或身处其他世界。InvSwitcher 不管理的世界会传递给你现有的经济插件(如 EssentialsX);如果不存在其他经济插件,InvSwitcher 会自己处理所有世界。
 
 !!! warning "需要 Vault"
     按世界金钱需要 [Vault](https://www.spigotmc.org/resources/vault.34315/) 插件。单独的经济插件是可选的——InvSwitcher 可以作为唯一的经济系统。如果你使用 **Bank** 插件,岛屿钱包也会变为按世界。
@@ -142,7 +142,7 @@ economy:
 
 ## 指令
 
-1.18.0 新增。每个受管理的游戏模式都会获得自己的经济指令,作用域限定为该游戏模式的世界,因此无论你身处何处,`/bsb balance` 都会显示你的 BSkyBlock 余额,`/ai balance` 显示你的 AcidIsland 余额。
+每个受管理的游戏模式都会获得自己的经济指令,作用域限定为该游戏模式的世界,因此无论你身处何处,`/bsb balance` 都会显示你的 BSkyBlock 余额,`/ai balance` 显示你的 AcidIsland 余额。
 
 !!! tip
     `[player_command]` 和 `[admin_command]` 是根据你运行的游戏模式而不同的指令。
@@ -168,7 +168,7 @@ economy:
 !!! tip
     `[gamemode]` 是一个根据你运行的游戏模式不同的前缀 —— 例如 `bskyblock.invswitcher.balance`。
 
-经济指令仅在启用 `options.money` 和安装 Vault 时注册，所以这些权限仅在运行按世界经济的服务器上重要。*(自 1.19.2 起在 `addon.yml` 中声明 —— 在此之前这些节点未注册，所以指令被拒绝给除 ops 外的所有人。)*
+经济指令仅在启用 `options.money` 和安装 Vault 时注册，所以这些权限仅在运行按世界经济的服务器上重要。
 
 === "玩家权限"
     - `[gamemode].invswitcher.balance` - (默认：`true`) - 玩家可以使用 `balance` 指令。

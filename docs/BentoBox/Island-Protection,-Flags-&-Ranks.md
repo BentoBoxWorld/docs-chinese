@@ -88,13 +88,11 @@
 
 每个设置还需要权限 `[gamemode].settings.<FLAG_ID>`（或 `[gamemode].settings.*`）。这让服务器可以完全从玩家那里夺走设置，例如阻止他们关闭 PVP。某些设置（例如 PVP）在更改之间有冷却时间。
 
-自 BentoBox 3.24.0 起，还新增了**苦力怕方块破坏**设置（`CREEPER_BLOCK_DAMAGE`），岛屿所有者可以用它阻止苦力怕破坏自己岛屿上的方块。爆炸仍会发生，也仍会伤害玩家和生物。该设置默认[隐藏](#hide-flags)，在操作员将其显示出来之前，玩家看不到它。如果世界设置*苦力怕爆炸*（`CREEPER_DAMAGE`）处于关闭状态，那么无论此设置如何，苦力怕在任何地方都不会破坏方块。
+还新增了**苦力怕方块破坏**设置（`CREEPER_BLOCK_DAMAGE`），岛屿所有者可以用它阻止苦力怕破坏自己岛屿上的方块。爆炸仍会发生，也仍会伤害玩家和生物。该设置默认[隐藏](#hide-flags)，在操作员将其显示出来之前，玩家看不到它。如果世界设置*苦力怕爆炸*（`CREEPER_DAMAGE`）处于关闭状态，那么无论此设置如何，苦力怕在任何地方都不会破坏方块。
 
 该选项卡还有[命令等级](#command-ranks)图标。
 
 ### 世界保护视图 { #world-protection-view }
-
-!!! new "在 BentoBox 3.22.0 中添加"
 
 在世界中没有岛屿的玩家，也没有站在另一个岛屿区域内，会看到只读的**世界保护**选项卡。它显示管理员在[世界保护](#world-protections)选项卡上设置的任何人可能在岛屿外做什么。这仅供参考，无法从此处更改。
 
@@ -116,8 +114,7 @@
 
 ![专家保护标志](https://user-images.githubusercontent.com/20014332/80592793-4df96d00-8a20-11ea-891e-8833578642e4.png)
 
-!!! new "在 BentoBox 3.23.3 中更改"
-    设置面板记住每个玩家最后选择的显示模式，并在下次打开时以该模式打开。一个模式由保护和设置选项卡共享。如果选项卡在所选模式中没有要显示的标志，它会显示下一个模式而不改变玩家的选择。管理员设置面板始终以 `EXPERT` 打开。
+设置面板记住每个玩家最后选择的显示模式，并在下次打开时以该模式打开。一个模式由保护和设置选项卡共享。如果选项卡在所选模式中没有要显示的标志，它会显示下一个模式而不改变玩家的选择。管理员设置面板始终以 `EXPERT` 打开。
 
 ### 隐藏标志 { #hide-flags }
 
@@ -139,8 +136,7 @@
 
 ### 自定义设置面板 { #customizing-the-settings-panel }
 
-!!! new "在 BentoBox 3.23.0 中添加"
-    设置面板由模板文件布局，就像其他[可自定义 GUI](/en/latest/Tutorials/generic/Customizable-GUI/)一样。
+设置面板由模板文件布局，就像其他[可自定义 GUI](/en/latest/Tutorials/generic/Customizable-GUI/)一样。
 
 设置面板的布局来自 `plugins/BentoBox/panels/settings_panel.yml`，BentoBox 在首次启动时写入该文件。游戏模式附属可以在其 `panels` 文件夹中提供自己的副本（例如 `plugins/BentoBox/addons/BSkyBlock/panels/settings_panel.yml`），该副本用于该游戏模式。默认文件完全再现了面板之前的样子，所以在你编辑它之前没有任何变化。如果无法读取该文件，BentoBox 会记录错误并显示内置面板。
 
@@ -156,18 +152,17 @@
 
 **标题和选项卡名称是分开的。** 面板标题是模板的 `title`，默认为区域条目 `panels.settings.title`，用 `[tab]`（显示的选项卡名称）和 `[world_name]` 翻译。默认只是 `[tab]`。每个选项卡按钮都有自己的 `title` 和 `description`，默认为 `protection.panel.PROTECTION.title` 等条目。所以你可以用一种方式设置标题和选项卡按钮的样式，在模板或区域中都可以。
 
-**说明布局。** 标志的说明从区域中的 `protection.panel.flag-item.description-layout`（保护标志）、`setting-layout`（设置）或 `menu-layout`（打开子面板的标志）构建。截至 3.23.0，这些布局可能包含 `[ranks]`（插入保护标志等级列表的位置）和 `[tooltips]`（插入模板中标志按钮 `actions` 工具提示的位置）。没有 `[ranks]` 时，等级列表像以前一样追加在布局之后；没有 `[tooltips]` 时，任何工具提示都在空行后追加。要将点击提示移到等级列表下方，请从布局中删除它们，在所需位置放置 `[ranks]` 和 `[tooltips]`，并在模板的 `flag_button` 上将提示声明为工具提示。标志按钮在模板中的自己的 `title` 和 `description` 可能会命名不同的区域条目以仅用作该面板的名称和说明布局。
+**说明布局。** 标志的说明从区域中的 `protection.panel.flag-item.description-layout`（保护标志）、`setting-layout`（设置）或 `menu-layout`（打开子面板的标志）构建。这些布局可能包含 `[ranks]`（插入保护标志等级列表的位置）和 `[tooltips]`（插入模板中标志按钮 `actions` 工具提示的位置）。没有 `[ranks]` 时，等级列表像以前一样追加在布局之后；没有 `[tooltips]` 时，任何工具提示都在空行后追加。要将点击提示移到等级列表下方，请从布局中删除它们，在所需位置放置 `[ranks]` 和 `[tooltips]`，并在模板的 `flag_button` 上将提示声明为工具提示。标志按钮在模板中的自己的 `title` 和 `description` 可能会命名不同的区域条目以仅用作该面板的名称和说明布局。
 
 ### 命令等级 { #command-ranks }
 
 设置选项卡上的**命令等级**图标打开一个面板，岛屿所有者在其中选择可能使用每个队伍命令的最低[等级](#ranks)，例如谁可以邀请、踢出或设置岛屿的名称。**左键**和**右键**单击命令会循环通过等级，就像保护标志一样。操作员可以使用 ++shift+左键++，以与[隐藏标志](#hide-flags)相同的方式对玩家隐藏命令。
 
-截至 BentoBox 3.23.3，玩家只看到他们有权使用的命令。如果你在你的服务器上拒绝命令的权限，例如 `[gamemode].island.border`，它也不再出现在此面板中。以前只检查了顶级命令，所以玩家无法运行的子命令仍然被列出。
+玩家只看到他们有权使用的命令。如果你在你的服务器上拒绝命令的权限，例如 `[gamemode].island.border`，它就不会出现在此面板中。
 
 #### 自定义命令等级面板 { #customizing-the-command-ranks-panel }
 
-!!! new "在 BentoBox 3.23.3 中添加"
-    命令等级面板由模板文件布局，就像[设置面板](#customizing-the-settings-panel)一样。
+命令等级面板由模板文件布局，就像[设置面板](#customizing-the-settings-panel)一样。
 
 布局来自 `plugins/BentoBox/panels/command_ranks_panel.yml`，BentoBox 在首次启动时写入该文件。游戏模式附属可以在其 `panels` 文件夹中提供自己的副本，该副本用于该游戏模式。默认文件保持面板看起来与之前一样：每个命令一个地图，没有填充，仅占用命令需要的行数。如果无法读取该文件，BentoBox 显示内置面板。
 
@@ -213,8 +208,7 @@ command_ranks_panel:
 !!! tip
     每个游戏模式都有自己的管理员命令和自己的设置。为要更改的游戏模式运行命令，例如用于 BSkyBlock 的 `/bsbadmin settings` 或用于 AcidIsland 的 `/acid settings`。
 
-!!! new "在 BentoBox 3.23.0 中添加"
-    管理员设置面板由 `plugins/BentoBox/panels/admin_settings_panel.yml` 布局，其方式与[玩家的设置面板](#customizing-the-settings-panel)相同。其选项卡类型为 `WORLD_SETTING`、`WORLD_DEFAULTS` 和 `ISLAND_DEFAULTS`；最后两个需要 `[gamemode].admin.set-world-defaults` 权限，没有该权限会被隐藏。同一文件布局 `/[admin_command] settings <player_name>`：每个世界选项卡将岛屿选项卡（`PROTECTION`、`SETTING`）命名为其 `fallback`，这在有岛屿时显示。
+管理员设置面板由 `plugins/BentoBox/panels/admin_settings_panel.yml` 布局，其方式与[玩家的设置面板](#customizing-the-settings-panel)相同。其选项卡类型为 `WORLD_SETTING`、`WORLD_DEFAULTS` 和 `ISLAND_DEFAULTS`；最后两个需要 `[gamemode].admin.set-world-defaults` 权限，没有该权限会被隐藏。同一文件布局 `/[admin_command] settings <player_name>`：每个世界选项卡将岛屿选项卡（`PROTECTION`、`SETTING`）命名为其 `fallback`，这在有岛屿时显示。
 
 在这些选项卡中所做的更改会立即保存到游戏模式的 `config.yml`。
 
@@ -228,8 +222,7 @@ command_ranks_panel:
 /[admin_command] settings <FLAG_ID> <Active|Disabled>
 ```
 
-!!! new "在 BentoBox 3.23.6 中添加"
-    **始终允许的实体类型**项（铁锭）打开每种活生物实体类型的列表。绿色类型即使关闭了动物或怪物生成，也会在任何岛屿或世界中生成；铁傀儡默认为绿色，所以村庄铁农场继续工作。**全局生物生成**块列表仍然优先。该列表由 BentoBox 存储，而不是在游戏模式的 `config.yml` 中；请参阅[生物生成优先级](#mob-spawning-precedence)。需要 `[gamemode].admin.settings.ALLOW_MOBS`。
+**始终允许的实体类型**项（铁锭）打开每种活生物实体类型的列表。绿色类型即使关闭了动物或怪物生成，也会在任何岛屿或世界中生成；铁傀儡默认为绿色，所以村庄铁农场继续工作。**全局生物生成**块列表仍然优先。该列表由 BentoBox 存储，而不是在游戏模式的 `config.yml` 中；请参阅[生物生成优先级](#mob-spawning-precedence)。需要 `[gamemode].admin.settings.ALLOW_MOBS`。
 
 #### 每个世界设置的作用 { #what-each-world-setting-does }
 
@@ -255,7 +248,7 @@ command_ranks_panel:
 | **离线植物生长** | 当没有队伍成员在线时，停止岛屿上的庄稼和植物生长，即使访客正在加载块区。 | 关闭 |
 | **离线红石** | 当没有队伍成员在线时，禁用岛屿上的红石电路。 | 关闭 |
 | **活塞超出边界** | 停止活塞将方块推出岛屿保护边界——这是破坏相邻岛屿的常见利用。 | 开启 |
-| **岛屿外 PVP** | 允许在世界中没有岛屿的区域进行 PVP。在岛屿上，始终由岛屿自身的 PVP 设置决定。需要 BentoBox 3.24.0 或更高版本；在此之前，没有岛屿的地方始终禁止 PVP。 | 关闭 |
+| **岛屿外 PVP** | 允许在世界中没有岛屿的区域进行 PVP。在岛屿上，始终由岛屿自身的 PVP 设置决定。 | 关闭 |
 | **传送时移除生物** | 当玩家传送到他们的岛屿家园时清除该区域的敌对生物，防止到达时突然死亡。 | 开启 |
 | **刷怪笼类型保护** | 防止玩家使用生成蛋更改刷怪笼方块的生物类型。当刷怪笼作为奖励给出时有用。 | 开启 |
 | **树木生长边界** | 防止树木在岛屿保护边界外生长。没有这个，树木可能会侵入其他岛屿或创建无法到达的方块。 | 开启 |
@@ -297,9 +290,6 @@ command_ranks_panel:
 没有岛屿的玩家可以在 `/[player_command] settings` 中看到这些值（只读）。请参阅[世界保护视图](#world-protection-view)。
 
 ### 岛屿默认值 { #island-defaults }
-
-!!! new "在 BentoBox 3.14.0 中添加"
-    **岛屿默认值**选项卡设置**新创建的岛屿**开始的标志。以前，这只能在游戏模式的 `config.yml` 中完成。
 
 第三个选项卡设置**新岛屿**中每个标志的起始值：
 

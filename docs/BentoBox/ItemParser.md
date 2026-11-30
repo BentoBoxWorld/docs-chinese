@@ -8,11 +8,11 @@
 
 ### 通用 Minecraft 物品翻译
 
-从 BentoBox 2.0.0 开始，你可以像 give 指令一样使用 minecraft 物品翻译：
+你可以像原版 `/give` 指令一样编写物品，包括物品组件：
 
-    - minecraft:diamond_sword{display:{Lore:["\"一把传奇武器\""]}} 
+    - minecraft:diamond_sword[lore=["一把传奇武器"]]
     - minecraft:stone
-    - diamond_chestplate{Enchantments:[{id:mending,lvl:1},{id:protection,lvl:4},{id:unbreaking,lvl:3}]}
+    - diamond_chestplate[enchantments={mending:1,protection:4,unbreaking:3}]
 
 ### 通用翻译
 

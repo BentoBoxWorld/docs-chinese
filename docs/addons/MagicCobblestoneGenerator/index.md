@@ -139,7 +139,7 @@ Minecraft 通过四种不同的方式从熔岩中创建方块，生成器层级�
 
 ### 生成器耗尽（速率限制） { #generator-exhaustion-rate-limiting }
 
-自 **2.8.0** 起，生成器可以被设上限制，以便在一段时间内只产生一定数量的方块，然后进入冷却状态 —— 适用于阻止完全自动化的 AFK 农场。该功能是**可选的，默认禁用**（限制为 `0`），所以现有设置不受影响，直到你启用它。当生成器暂时处于冷却状态时，玩家会收到 `generator-exhausted` 消息。
+生成器可以被设上限制，以便在一段时间内只产生一定数量的方块，然后进入冷却状态 —— 适用于阻止完全自动化的 AFK 农场。该功能是**可选的，默认禁用**（限制为 `0`）。当生成器暂时处于冷却状态时，玩家会收到 `generator-exhausted` 消息。
 
 #### 设置所在位置
 
@@ -206,9 +206,6 @@ exhaustion:
 4. 当层级处于冷却状态时，它不会替换任何方块：熔岩和水会产生原版的圆石、石头或玄武岩。
 5. 当冷却结束时，新周期启动，计数回到 0。如果周期在未达到限制的情况下结束，计数也会回到 0。
 
-!!! note "2.10.1 之前"
-    在 **2.10.1** 之前的版本中，计数仅在周期结束时重置，所以冷却时间短于周期没有效果：生成器会一直停止，直到周期结束。
-
 !!! example
     使用 `limit: 10`、`period: 60`、`cooldown: 1440`：如果一个岛屿在一小时内产生 10 个方块，生成器会停止 24 小时。要让玩家每小时产生 10 个方块，然后等待该小时结束，设置 `cooldown: 0`。对于短暂的中断，可以设置类似 `cooldown: 30` 的值。
 
@@ -232,11 +229,11 @@ exhaustion:
 
 ### 按方块高度范围 { #per-block-height-ranges }
 
-同样自 **2.8.0** 起，生成器 — 以及生成器内的单个方块 — 可以限制为最小和最大 Y 级别，所以不同的材料在不同的高度产生。新的 GUI 按钮让管理员设置和清除范围，生成器说明向玩家显示每个生成器的运行位置。没有高度范围的遗留模板保持完全兼容。
+生成器 — 以及生成器内的单个方块 — 可以限制为最小和最大 Y 级别，所以不同的材料在不同的高度产生。GUI 按钮让管理员设置和清除范围，生成器说明向玩家显示每个生成器的运行位置。没有高度范围的遗留模板保持完全兼容。
 
 ### 解锁进程与要求
 
-自 **2.9.0** 起，生成器可以设置更丰富的要求门槛，让你能够设计真正的解锁树，而不是一份扁平的等级列表。以下所有内容都在管理员 GUI 的生成器编辑面板中配置：
+生成器可以设置更丰富的要求门槛，让你能够设计真正的解锁树，而不是一份扁平的等级列表。以下所有内容都在管理员 GUI 的生成器编辑面板中配置：
 
 - **前置生成器** —— 要求先解锁一个或多个其他生成器，从而构建多步进程。
 - **AOneBlock 阶段要求** —— 在 AOneBlock 游戏模式上，将生成器门槛设为特定的岛屿阶段，使各等级随岛屿的推进而解锁。
@@ -246,26 +243,26 @@ exhaustion:
 
 === "lose-tiers-on-level-loss"
     !!! summary "描述"
-        *在 2.9.0 中新增。* 恢复 2.0.0 之前的行为：如果岛屿等级之后跌破要求，通过岛屿等级解锁的生成器会被重新锁定。已购买的等级始终保留 —— 只有免费的、按等级解锁的等级会被重新锁定。升级后首次加载时会自动写入 `config.yml`。
+        为 `true` 时，如果岛屿等级之后跌破要求，通过岛屿等级解锁的生成器会被重新锁定。已购买的等级始终保留 —— 只有免费的、按等级解锁的等级会被重新锁定。
 
         默认值：`false`
 
-!!! warning "受权限门槛限制的生成器现在会被撤销"
-    自 **2.9.0** 起，当岛屿当前（在线）拥有者不再持有所需权限时 —— 例如在所有权转移之后 —— 通过权限解锁的生成器会被重新检查并从该岛屿的已解锁和已激活列表中**撤销**。已购买的等级会被保留，因此如果重新获得权限，访问权限会恢复；离线拥有者不受影响。以前这样的授予是永久性的。
+!!! warning "受权限门槛限制的生成器可以被撤销"
+    当岛屿当前（在线）拥有者不再持有所需权限时 —— 例如在所有权转移之后 —— 通过权限解锁的生成器会被重新检查并从该岛屿的已解锁和已激活列表中**撤销**。已购买的等级会被保留，因此如果重新获得权限，访问权限会恢复；离线拥有者不受影响。
 
 ### 自定义方块产出（ItemsAdder、CraftEngine、Oraxen、Nexo）
 
-自 **2.10.0** 起，生成器等级可以产出来自 ItemsAdder、CraftEngine、Oraxen 和 Nexo 的**自定义方块**，而不仅限于原版材料 —— 例如一个镶嵌钻石的 ItemsAdder 矿石可以和其他所有方块一起进入加权随机的产出组合中。对这些插件的所有访问都通过 BentoBox 核心钩子进行路由，因此该附属从不直接依赖它们。
+生成器等级可以产出来自 ItemsAdder、CraftEngine、Oraxen 和 Nexo 的**自定义方块**，而不仅限于原版材料 —— 例如一个镶嵌钻石的 ItemsAdder 矿石可以和其他所有方块一起进入加权随机的产出组合中。对这些插件的所有访问都通过 BentoBox 核心钩子进行路由，因此该附属从不直接依赖它们。
 
 - 方块以字符串 ID 存储：原版名称如 `COBBLESTONE`，或带提供者前缀的 ID `itemsadder:namespace:id`、`craftengine:namespace:id`、`oraxen:id`、`nexo:id`。**现有数据库和模板可原样加载。**
-- 管理员编辑面板新增了一个**添加自定义方块**按钮 —— 在聊天中输入 ID，它会根据钩子注册表进行验证。面板会以提供者自身的纹理和显示名称渲染自定义方块。
+- 管理员编辑面板有一个**添加自定义方块**按钮 —— 在聊天中输入 ID，它会根据钩子注册表进行验证。面板会以提供者自身的纹理和显示名称渲染自定义方块。
 - 如果所选的自定义方块在生成时不可用（提供者或方块缺失），生成器会回退到原版方块，并通过 `/[admin_command] generator why` 报告原因，而不是无声地失败。模板中未注册的自定义方块会在导入时给出警告，从而使模板在各服务器间保持可移植。
 
 !!! note "提供者可用性"
-    ItemsAdder 和 CraftEngine 目前即可生成方块。Oraxen 和 Nexo 已接线就绪，将在对应的 BentoBox 核心钩子发布后生成（BentoBox 3.20.0 添加了 Nexo 钩子和 `OraxenHook.placeBlock`）。
+    ItemsAdder 和 CraftEngine 方块会生成。Oraxen 和 Nexo ID 被接受，但附属还不能放置它们，所以这些选项会回退到原版方块（`/[admin_command] generator why` 会报告）。
 
 !!! warning "需要 BentoBox 3.19.1 或更新版本"
-    2.10.0 依赖 BentoBox 3.19.1 中新增的自定义方块钩子 API，**无法在更旧的核心上加载**。放入此 jar 前请先更新 BentoBox。
+    MagicCobblestoneGenerator 依赖 BentoBox 3.19.1 中新增的自定义方块钩子 API，**无法在更旧的核心上加载**。放入此 jar 前请先更新 BentoBox。
 
 ## 指令
 
@@ -287,7 +284,7 @@ exhaustion:
     - `/[admin_command] generator database import <file>`：能够导入导出的数据库<file>。
     - `/[admin_command] generator database export <file>`：能够将数据库导出到保存在`/plugins/BentoBox/addons/MagicCobblestoneGenerator/`文件夹中的<file>。
     - `/[admin_command] generator why <player>`：一个调试指令，允许为每个玩家找到生成器问题。
-    - `/[admin_command] generator reset <player>`：在确认提示后重置某个玩家的岛屿生成器数据 —— 已解锁、已购买和已激活的生成器。*（在 2.9.0 中新增。）*
+    - `/[admin_command] generator reset <player>`：在确认提示后重置某个玩家的岛屿生成器数据 —— 已解锁、已购买和已激活的生成器。
 
 ## 权限
 
@@ -486,7 +483,7 @@ exhaustion:
 
 ## API
 
-自 MagicCobblestoneGenerator 2.4.0 和 BentoBox 1.17 以来，其他插件可以直接访问 MagicCobblestoneData 插件的数据。但是，对于不想使用太多依赖的插件来说，插件请求仍然是一个很好的解决方案。
+其他插件可以直接访问 MagicCobblestoneData 插件的数据。但是，对于不想使用太多依赖的插件来说，插件请求仍然是一个很好的解决方案。
 
 ### Maven 依赖
 
@@ -604,8 +601,6 @@ MagicCobblestoneGenerator 的 JavaDocs 可以在[这里](https://ci.codemc.io/jo
         在生成器被购买**之前**触发的事件，允许取消或检查此次购买。继承共享的 `GeneratorEvent` 基类。
         此事件可取消。
 
-        自 2.9.0 版本起。
-
         类链接：[GeneratorPreBuyEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorPreBuyEvent.java)
 
     !!! question "变量"
@@ -635,8 +630,6 @@ MagicCobblestoneGenerator 的 JavaDocs 可以在[这里](https://ci.codemc.io/jo
         在生成器即将掉落宝藏时触发的事件，允许取消或修改该掉落。继承共享的 `GeneratorEvent` 基类。
         此事件可取消。
 
-        自 2.9.0 版本起。
-
         类链接：[GeneratorTreasureDropEvent](https://github.com/BentoBoxWorld/MagicCobblestoneGenerator/blob/develop/src/main/java/world/bentobox/magiccobblestonegenerator/events/GeneratorTreasureDropEvent.java)
 
     !!! question "变量"
@@ -662,17 +655,13 @@ MagicCobblestoneGenerator 的 JavaDocs 可以在[这里](https://ci.codemc.io/jo
 
 ### 插件请求处理程序
 
-到 BentoBox 1.17 为止，我们在访问 BentoBox 环境外的数据时遇到了类加载器的问题。
-这意味着数据只能从其他插件访问。但 BentoBox 实现了 PlAddon 功能，这意味着请求
-处理程序不再是必需的。
+插件加载为 Pladdons，因此其他插件可以直接使用插件的 API，请求处理程序是可选的。它们仍然可供不想添加依赖项的插件使用。
 
 有关插件请求处理程序的更多信息可以在[这里](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)找到。
 
 === "active-generator-names"
     !!! summary "描述"
         返回玩家的活跃生成器的名称。
-
-        自 2.4.0 版本开始。
 
     !!! question "输入"
         - `world-name`: String - 世界的名称。
@@ -700,8 +689,6 @@ MagicCobblestoneGenerator 的 JavaDocs 可以在[这里](https://ci.codemc.io/jo
 === "generator-data"
     !!! summary "描述"
         返回为请求的生成器对象存储的原始数据。
-
-        自 2.4.0 版本开始。
 
     !!! question "输入"
         - `generator`: String - 生成器的 UUID。

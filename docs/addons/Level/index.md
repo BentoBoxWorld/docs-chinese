@@ -67,7 +67,7 @@ Level 插件有 3 个通用配置项:
     默认值: `true`
 
 ??? note "zero-disabled-game-modes"
-    不对岛屿等级进行归零的游戏模式列表。自 Level 2.31.0 起可用。
+    不对岛屿等级进行归零的游戏模式列表。
 
     归零适用于虚空世界，因为开局时唯一的方块就是初始岛屿。在有生成地形的世界中（例如 CaveBlock），应在 [`blockconfig.yml`](#blockconfigyml) 中把该世界的自然方块价值设为 0，并在这里列出该游戏模式。
 
@@ -83,11 +83,9 @@ Level 插件有 3 个通用配置项:
 ??? note "donations-only"
     如果为 true，将完全跳过岛屿方块扫描，岛屿等级仅根据通过 `/island donate` 捐赠的方块计算。这样可以省去每次重新计算时扫描岛屿的 CPU 开销。
 
-    `/island level`、`/island top`、`/island value` 和 `/island donate` 仍然可以使用。此模式下不会注册 `/island detail`，因为没有可供细分的扫描方块。排行榜面板的查看按钮不再显示“点击查看”，也不会打开详情面板。
+    `/island level`、`/island top`、`/island value` 和 `/island donate` 仍然可以使用。此模式下不会注册 `/island detail`，因为没有可供细分的扫描方块。排行榜面板的查看按钮不显示”点击查看”，也不会打开详情面板。
 
     当 `zero-new-island-levels: true` 时，岛屿创建/重置时运行的零值岛屿扫描仍会执行，因此初始岛屿的抵扣值会记录到 `initialCount` 中，并在管理员之后关闭 donations-only 时正确应用。开启 donations-only 期间，`/island level` 时会忽略已存储的 `initialCount`，因此在已有岛屿的服务器上开启此模式不会让玩家的等级变成很大的负数。
-
-    需要 BentoBox 3.16.0 或更高版本。
 
     默认值: `false`
 
@@ -158,14 +156,14 @@ Level 插件有 3 个通用配置项:
     岛屿每发生一次死亡将损失多少方块价值。
     默认值 100 意味着每死一次，岛屿将损失 1 级（如果 levelcost 为 100）。
 
-    自 v2.29.0 起死亡由 Level 自己**按岛屿**追踪：只有在岛屿自己的空间内、由其成员造成的死亡才计入，即使该成员后来离开岛屿也会保留。详见[死亡惩罚如何工作？](#faq)获取完整规则和与游戏模式 `deaths` 设置的交互方式。
+    死亡由 Level 自己**按岛屿**追踪：只有在岛屿自己的空间内、由其成员造成的死亡才计入，即使该成员后来离开岛屿也会保留。详见[死亡惩罚如何工作？](#faq)获取完整规则和与游戏模式 `deaths` 设置的交互方式。
 
     设置为零可不使用此功能。
 
     默认值: `100`
 
 ??? note "sumteamdeaths"
-    **自 v2.29.0 起已弃用。** Level 现在会计算发生在岛屿上的每一次死亡，无论哪个成员死亡。
+    **已弃用。** Level 现在会计算发生在岛屿上的每一次死亡，无论哪个成员死亡。
 
     该设置恰好被读取一次（对每个岛屿），当 Level 在升级后的第一次计算时从 BentoBox 迁移旧的按世界死亡计数。如果为 `true`，迁移的计数是所有成员旧死亡次数的和；如果为 `false`，仅为所有者的。升级时保持为原有数值以使迁移的等级相匹配，之后可忽略。
 
@@ -201,7 +199,7 @@ Level 插件有 3 个通用配置项:
 
     格式: `MATERIAL: NUMBER`
 
-    从 Level 2.28.0 起，这些限制同样适用于**捐献**的方块，玩家无法通过捐献而非放置来突破某种方块的上限赚取积分：
+    这些限制同样适用于**捐献**的方块，玩家无法通过捐献而非放置来突破某种方块的上限赚取积分：
 
     - 等级计算会按当前限制为每种被捐献的方块封顶。如果管理员在玩家捐献之后调低了某个限制，那么只有不超过新限制的部分才会计入。
     - `/[player_command] donate hand`、`/[player_command] donate inv` 和捐献面板都会预先检查限制，把确认提示裁剪到真正会计入的数量（发生裁剪时会给出一行警告），当玩家提供的东西已全部触及上限时则直接拒绝。
@@ -239,15 +237,15 @@ Level 插件有 3 个通用配置项:
 
     在此示例中,AcidIsland 将对所有方块使用与 BSkyBlock 相同的值,除了沙子、沙石和冰。
 
-    自 Level 2.31.0 起，默认文件在 `caveblock-world` 中把自然地形、矿石、洞穴装饰、黑曜石和自然生成的刷怪笼的价值设为 0，在 `acidisland_world` 中把黑曜石的价值设为 0。Level 从不覆盖已有的 `blockconfig.yml`，因此升级的服务器必须自行从[默认文件](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml)中复制这些部分。参见 [v2.31.0 新内容](#changelog)。
+    默认文件在 `caveblock-world` 中把自然地形、矿石、洞穴装饰、黑曜石和自然生成的刷怪笼的价值设为 0，在 `acidisland_world` 中把黑曜石的价值设为 0。Level 从不覆盖已有的 `blockconfig.yml`，因此从早期版本升级的服务器必须自行从[默认文件](https://github.com/BentoBoxWorld/Level/blob/master/src/main/resources/blockconfig.yml)中复制这些部分。参见 [v2.31.0 新内容](#changelog)。
 
 ### 可自定义 GUI
 
-BentoBox 1.17 API 引入了一个允许实现可自定义 GUI 的功能。我们尽量让自定义变得简单,但有些功能需要解释。
+该插件使用 BentoBox 的可自定义 GUI 模板。我们尽量让自定义变得简单,但有些功能需要解释。
 你可以在这里找到更多关于 BentoBox 自定义 GUI 如何工作的信息: [自定义 GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "我如何自定义 GUI?"
-    要自定义 Level 插件的 GUI,你需要 2.10.0 版本。这是第一个实现它们的版本。插件将在 `/plugins/bentobox/addons/level` 下创建一个名为 `panels` 的新目录。
+    插件将在 `/plugins/bentobox/addons/level` 下创建一个名为 `panels` 的新目录。
 
     目前你可以自定义 3 个 GUI:
 
@@ -359,7 +357,7 @@ BentoBox 1.17 API 引入了一个允许实现可自定义 GUI 的功能。我们
     - `/[player_command] donate inv`: 列出玩家物品栏中每一种可捐献方块及其单价与合计，确认后全部捐献并触发一次等级重算。没有配置价值的物品和非方块物品会留在物品栏中。需要 `[gamemode].island.level.donate` 权限。
 
     !!! note "说明"
-        从 2.28.0 起，三条捐献途径都会遵守 [`blockconfig.yml`](#blockconfigyml) 中设置的方块 `limits`，并且每次重算时都会按当前的方块价值重新计算捐献积分。
+        三条捐献途径都会遵守 [`blockconfig.yml`](#blockconfigyml) 中设置的方块 `limits`，并且每次重算时都会按当前的方块价值重新计算捐献积分。
 
 === "管理员指令"
     - `/[admin_command] level <player>`: 触发玩家的等级计算。需要 `[gamemode].admin.level` 权限。
@@ -407,7 +405,7 @@ BentoBox 1.17 API 引入了一个允许实现可自定义 GUI 的功能。我们
     请将其添加到[这里](https://github.com/BentoBoxWorld/Level/issues)的列表中。
 
 ??? question "死亡惩罚如何工作？"
-    自 v2.29.0 起，Level 为每个岛屿维护自己的死亡记录，独立于 BentoBox 的按玩家死亡计数器。规则如下：
+    Level 为每个岛屿维护自己的死亡记录，独立于 BentoBox 的按玩家死亡计数器。规则如下：
 
     - 死亡只有在**发生在该岛屿自己的空间内**且死者是该岛屿**成员**时，才会计入该岛屿。在其他世界或访问他人岛屿时死亡不计入。
     - **加入团队不会继承任何东西。** 新成员之前的死亡留在他们自己的岛屿，所以邀请一个死过很多次的玩家不会导致团队等级下降。
@@ -621,7 +619,7 @@ BentoBox 1.17 API 引入了一个允许实现可自定义 GUI 的功能。我们
 
 ## API
 
-从 Level 2.7.2 和 BentoBox 1.17 开始,其他插件可以直接访问 Level 插件数据。但是,对于不想使用太多依赖项的插件来说,插件请求仍然是一个很好的解决方案。
+其他插件可以直接访问 Level 插件数据。但是,对于不想使用太多依赖项的插件来说,插件请求仍然是一个很好的解决方案。
 
 ### Maven 依赖
 Level 为其他插件提供了 API。这涵盖了 Level 2.8.1 及更高版本。
@@ -714,8 +712,7 @@ Level 的 JavaDoc 可以在[这里](https://ci.codemc.io/job/BentoBoxWorld/job/L
 
 ### 插件请求处理程序
 
-直到 BentoBox 1.17,由于我们用于加载插件的类加载器,我们在访问 BentoBox 环境之外的数据时遇到了问题。
-这意味着数据只能从其他插件访问。但是 BentoBox 实现了 PlAddon 功能,这意味着请求处理程序不再是必需的。
+插件以 Pladdon 方式加载，因此插件可以直接使用附属的 API，请求处理程序是可选的。对于不想增加依赖的插件，它们仍然可用。
 
 有关插件请求处理程序的更多信息可以在[这里](/en/latest/BentoBox/Request-Handler-API---How-plugins-can-get-data-from-addons/)找到。
 
