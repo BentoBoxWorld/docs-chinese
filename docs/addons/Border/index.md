@@ -27,8 +27,7 @@
 ### border
 **指令**: `/[player command] border`
 **描述**: 打开/关闭边界。
-**权限**: `[gamemode].border.toggle`。默认: `op`。 
-**注意**: 自 Version 3.0.0 起需要权限。
+**权限**: `[gamemode].border.toggle`。默认: `op`。
 
 ### border type {...}  
 **指令**: `/[player command] border type {barrier | vanilla}`
@@ -49,8 +48,8 @@
 此外每种颜色还各自需要一个权限: `[gamemode].border.color.red`、`[gamemode].border.color.green`、`[gamemode].border.color.blue`（或 `[gamemode].border.color.*` 表示全部）。默认: `op`。
 **示例**: `/[player command] border color green`
 
-!!! warning "4.8.5 中的权限变动"
-    `[gamemode].border.color` 在 4.8.5 之前从未被声明，于是悄悄退回到仅限 OP，普通玩家根本无法执行颜色指令。现在它已声明，默认值为 `true`。
+!!! warning "从 4.8.5 升级"
+    `[gamemode].border.color` 在 4.8.5 之前未被声明，所以它退回到仅限 OP。现在默认值为 `true`，所以普通玩家可以执行颜色指令，除非你拒绝它。
 
     已声明的节点 `[gamemode].bordertype` 也被改名为 `[gamemode].border.bordertype`，即指令真正检查的那个节点。如果你在 LuckPerms（或类似插件）中授予或拒绝过 `[gamemode].bordertype`，请更新对应规则 —— 旧节点其实从来没有起过任何作用。
 

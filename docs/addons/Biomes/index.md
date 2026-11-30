@@ -69,11 +69,11 @@
 
 ### 可自定义的GUI
 
-BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个插件是第一个使用这个功能的插件之一。我们试图尽可能简单地进行自定义，然而，一些功能需要解释。
+该插件使用BentoBox的可自定义GUI模板。我们试图尽可能简单地进行自定义，然而，一些功能需要解释。
 你可以在这里找到更多关于BentoBox自定义GUI如何工作的信息：[自定义GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? 问题 "如何自定义GUI"
-    要自定义插件GUI，你需要拥有2.0版本。这是第一个实现它们的版本。插件将在`/plugins/BentoBox/addons/Biomes`下创建一个名为`panels`的新目录
+    该插件在`/plugins/BentoBox/addons/Biomes`下创建一个名为`panels`的新目录
 
     目前你可以自定义3个GUI：
 
@@ -308,7 +308,7 @@ BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个
 
 ## API
 
-自从生态区2.0和BentoBox 1.17以来，其他插件可以直接访问生态区插件数据。然而，插件请求仍然是对于不想使用太多依赖的插件来说是一个好的解决方案。
+其他插件可以直接访问生态区插件数据。然而，插件请求仍然是对于不想使用太多依赖的插件来说是一个好的解决方案。
 
 ### Maven依赖
 
@@ -349,9 +349,6 @@ BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个
 
         类链接：[BiomeUnlockedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeUnlockedEvent.java)
 
-    !!! 摘要 "自"
-        事件在生态区2.0版本中添加。
-
     !!! 问题 "变量"
         - `@NotNull BiomesObject biomesObject` - 被解锁的生态区对象。
         - `@Nullable User user` - 解锁生态区对象的用户。
@@ -383,9 +380,6 @@ BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个
 
         类链接：[BiomePurchasedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePurchasedEvent.java)
 
-    !!! 摘要 "自"
-        事件在生态区2.0版本中添加。
-
     !!! 问题 "变量"
         - `@NotNull BiomesObject biomesObject` - 被购买的生态区对象。
         - `@NotNull User user` - 购买生态区对象的用户。
@@ -414,9 +408,6 @@ BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个
         事件仅为信息性质。不能被取消。
 
         类链接：[BiomePreChangeEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomePreChangeEvent.java)
-
-    !!! 摘要 "自"
-        事件在生态区2.0版本中添加。
 
     !!! 问题 "变量"
         - `@NotNull BiomesObject biomesObject` - 被使用的生态区对象。
@@ -463,9 +454,6 @@ Coordinate` - 生态区更改的最小坐标。
 
         类链接：[BiomeChangedEvent](https://github.com/BentoBoxWorld/Biomes/blob/develop/src/main/java/world/bentobox/biomes/events/BiomeChangedEvent.java)
 
-    !!! 摘要 "自"
-        事件在生态区2.0版本中添加。
-
     !!! 问题 "变量"
         - `@NotNull BiomesObject biomesObject` - 被使用的生态区对象。
         - `@Nullable User user` - 触发生态区更改的用户。
@@ -510,8 +498,7 @@ Coordinate` - 生态区更改的最小坐标。
 
 ### 插件请求处理器
 
-在BentoBox 1.17之前，由于我们用来加载插件的类加载器，访问BentoBox环境之外的数据存在问题。
-这意味着数据仅可从其他插件访问。但BentoBox实现了PlAddon功能，这意味着请求处理器不再必要。
+插件作为Pladdons加载，因此其他插件可以直接使用该插件的API，请求处理器是可选的。它们仍可用于不希望添加依赖的插件。
 
 
 === "biome-data"

@@ -27,8 +27,10 @@
 
 你可以在此找到最新的配置文件：[config.yml](https://github.com/BentoBoxWorld/CaveBlock/blob/develop/src/main/resources/config.yml)
 
-!!! info "世界生成在 1.21.0 中重新设计"
-    自 **1.21.0** 起，主世界由 Minecraft 自己的原版 1.18+ 噪声生成器雕刻，所以岛屿穿过真正的奶酪、意大利面、繁茂、滴滴答答和深暗洞穴 — 完整的原版矿石、装饰、结构和地下生物群系。然后每列被限制，所以世界保持固体岩石，没有开放天空。因为服务器现在处理雕刻、矿石和生物群系，旧的方块替换生成选项（`generation-tries`、`use-new-material-generator`、每维度 `blocks` 列表和 `natural-*` 切换）被移除。下界和末地保持填充和装饰方法，配备新的矿脉填充器。升级前请查看此页面底部的更新日志。
+!!! info "世界是如何生成的"
+    主世界由 Minecraft 自己的原版 1.18+ 噪声生成器雕刻，所以岛屿穿过真正的奶酪、意大利面、繁茂、滴滴答答和深暗洞穴 — 完整的原版矿石、装饰、结构和地下生物群系。然后每列被限制，所以世界保持固体岩石，没有开放天空。下界和末地保持填充和装饰方法，配备矿脉填充器。
+
+    从 1.21.0 之前版本升级？旧的方块替换生成选项（`generation-tries`、`use-new-material-generator`、每维度 `blocks` 列表和 `natural-*` 切换）已被移除。请查看此页面底部的更新日志。
 
 === "world.world-depth"
     !!! summary "说明"
@@ -38,7 +40,7 @@
 
 === "world.structures"
     !!! summary "说明"
-        *在 1.23.0 中新增。* 可能在**主世界**洞穴世界中生成的原版结构的映射。将某个结构设置为 `false` 可阻止其生成；未在此列出的结构会正常生成。使用原版结构键，例如 `ancient_city`、`trial_chambers`、`mineshaft`、`mineshaft_mesa`、`stronghold`、`mansion`、`monument`、`pillager_outpost`、`ruined_portal`、`trail_ruins`、`village_plains`、`desert_pyramid`、`jungle_pyramid`、`igloo`、`swamp_hut`。
+        可能在**主世界**洞穴世界中生成的原版结构的映射。将某个结构设置为 `false` 可阻止其生成；未在此列出的结构会正常生成。使用原版结构键，例如 `ancient_city`、`trial_chambers`、`mineshaft`、`mineshaft_mesa`、`stronghold`、`mansion`、`monument`、`pillager_outpost`、`ruined_portal`、`trail_ruins`、`village_plains`、`desert_pyramid`、`jungle_pyramid`、`igloo`、`swamp_hut`。
 
         像远古城市和试炼密室这样的大型结构可能会填满或破坏固体洞穴世界的平衡，所以它们**默认禁用**。仅影响新生成的主世界区块。
 
@@ -54,7 +56,7 @@
 
 === "world.overworld-cave-fill"
     !!! summary "说明"
-        *在 1.23.0 中新增。* 主世界洞穴密度。原版会生成密集的 1.18+ 洞穴网络（奶酪和意大利面洞穴），在固体洞穴世界上这可能会让人感觉"除了通道什么都没有"。此设置在生成后使用低频噪声场重新固化一部分洞穴空气，使整片区域封闭成独立的腔室，而不是随机打出单个孔洞。
+        主世界洞穴密度。原版会生成密集的 1.18+ 洞穴网络（奶酪和意大利面洞穴），在固体洞穴世界上这可能会让人感觉"除了通道什么都没有"。此设置在生成后使用低频噪声场重新固化一部分洞穴空气，使整片区域封闭成独立的腔室，而不是随机打出单个孔洞。
 
         - `0.0` 保留所有原版洞穴（最密集，原始行为）。
         - `1.0` 填满几乎所有洞穴（几乎全为固体）。
@@ -66,7 +68,7 @@
 
 === "world.overworld-carvers"
     !!! summary "说明"
-        *在 1.23.0 中新增。* 在主世界中生成原版雕刻洞穴（大型峡谷和长而圆的隧道）。这些叠加在噪声洞穴之上。设置为 `false` 可移除峡谷和宽隧道，同时保留噪声洞穴。
+        在主世界中生成原版雕刻洞穴（大型峡谷和长而圆的隧道）。这些叠加在噪声洞穴之上。设置为 `false` 可移除峡谷和宽隧道，同时保留噪声洞穴。
 
         !!! warning
             BentoBox 不支持在游戏进行中更改此值。如果你需要更改它，请对你的世界和数据库进行完整重置。

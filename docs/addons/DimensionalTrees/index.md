@@ -10,7 +10,7 @@
 
 最新的 `config.yml` 可在[此处](https://github.com/BentoBoxWorld/DimensionalTrees/blob/develop/src/main/resources/config.yml)查看。
 
-每个材料槽(`logs` / `leaves`)现在都接受 **`material: weight` 的权重映射**,而不仅仅是一个字符串。权重之和恰好为 100 时,各材料按所填权重精确出现;超过 100 时自动按比例缩放;不足 100 时差额会保留为 AIR。无论哪种情况,启动时都会在日志中记录警告。
+每个材料槽(`logs` / `leaves`)接受 **`material: weight` 的权重映射**。权重之和恰好为 100 时,各材料按所填权重精确出现;超过 100 时自动按比例缩放;不足 100 时差额会保留为 AIR。无论哪种情况,启动时都会在日志中记录警告。
 
 ```yaml
 nether:

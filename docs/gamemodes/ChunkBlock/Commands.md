@@ -22,7 +22,7 @@ chunkblock:
 裸 `/ch` 第一次创建岛屿和之后传送玩家回家。
 
 !!! note "为什么 `/ch` 而不是 `/cb`"
-    ChunkBlock 的默认值在 1.0.0 中是 `/cb` 和 `/cbadmin`，与 CaveBlock 碰撞。从 1.0.1 开始新安装获得 `/ch` 和 `/chadmin`。已经有一个 `config.yml` 的服务器保留它内部的任何别名。
+    `/cb` 和 `/cbadmin` 被 CaveBlock 占用，所以 ChunkBlock 使用 `/ch` 和 `/chadmin`。别名来自 `config.yml`，所以首次安装 ChunkBlock 1.0.0 的服务器保留该版本的 `/cb` 和 `/cbadmin`，直到你改变它们。
 
 ## ChunkBlock 玩家命令
 

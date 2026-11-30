@@ -56,11 +56,11 @@ CauldronWitchery 插件包含一个模板文件,可用于将魔法棒导入数�
 
 ## 可自定义的 GUI
 
-BentoBox 1.17 API 引入了一个允许实现可自定义 GUI 的功能。这个插件是最早使用此功能的插件之一。我们尽量让自定义变得简单,但有些功能需要解释。
+该插件使用 BentoBox 的可自定义 GUI 模板。我们尽量让自定义变得简单,但有些功能需要解释。
 你可以在这里找到更多关于 BentoBox 自定义 GUI 如何工作的信息: [自定义 GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "我如何自定义 GUI?"
-    要自定义插件的 GUI,你需要 2.0 版本。这是第一个实现它们的版本。插件会在 `/plugins/BentoBox/addons/CauldronWitchery` 下创建一个名为 `panels` 的新目录。
+    插件会在 `/plugins/BentoBox/addons/CauldronWitchery` 下创建一个名为 `panels` 的新目录。
 
     目前你可以自定义 2 个 GUI:
 

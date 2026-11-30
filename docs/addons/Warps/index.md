@@ -64,11 +64,11 @@
 
 ### 可自定义 GUI
 
-BentoBox 1.17 API 引入了一个允许实现可自定义 GUI 的功能。此插件是最早使用此功能的插件之一。我们尽量让自定义变得简单,但有些功能需要解释。
+该插件使用 BentoBox 的可自定义 GUI 模板。我们尽量让自定义变得简单,但有些功能需要解释。
 你可以在这里找到更多关于 BentoBox 自定义 GUI 如何工作的信息: [Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "我如何自定义 GUI?"
-    要自定义插件 GUI,你需要 1.12 版本。这是第一个实现它们的版本。插件将在 `/plugins/BentoBox/addons/Warps` 下创建一个名为 `panels` 的新目录
+    插件将在 `/plugins/BentoBox/addons/Warps` 下创建一个名为 `panels` 的新目录
 
 ??? question "`PREVIOUS`|`NEXT` 按钮类型是什么?"
     PREVIOUS 和 NEXT 按钮类型允许在岛屿多于 GUI 中的空间时创建自动分页。
@@ -213,9 +213,9 @@ BentoBox 1.17 API 引入了一个允许实现可自定义 GUI 的功能。此插
 
 ### 事件
 
-自 BentoBox 1.17 API 实现了解决类加载器问题的功能。现在想直接使用事件的插件可以这样做。
+插件可以直接监听此插件的事件。
 
-你只需要将 Visit 添加到你的项目作为依赖。你可以使用 Maven 来做到这一点:
+你只需要将 Warps 添加到你的项目作为依赖。你可以使用 Maven 来做到这一点:
 
 ```xml
 <dependency>

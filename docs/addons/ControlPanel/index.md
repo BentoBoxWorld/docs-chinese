@@ -84,16 +84,16 @@ ControlPanel 使用两个文件：
     ```
 
 ??? note "template-file"
-    (**1.16.1+**) 导入控制面板时使用的模板文件。该文件在第一次创建面板时被读取，并在每次执行 `/{admin} bentobox reload` 时重新读取，这样编辑文件并重新加载就可以应用你的更改。该文件必须存在于附属文件夹（`plugins/BentoBox/addons/ControlPanel/`）中。重新加载、管理员 `import` 指令和初始创建都会遵守该设置，让你可以指向自己的文件。
+    导入控制面板时使用的模板文件。该文件在第一次创建面板时被读取，并在每次执行 `/{admin} bentobox reload` 时重新读取，这样编辑文件并重新加载就可以应用你的更改。该文件必须存在于附属文件夹（`plugins/BentoBox/addons/ControlPanel/`）中。重新加载、管理员 `import` 指令和初始创建都会遵守该设置，让你可以指向自己的文件。
 
     默认值：`controlPanelTemplate.yml`
 
 ### controlPanelTemplate.yml
 
-此文件定义所有控制面板及其按钮。编辑后，运行 `/{admin} bentobox reload`（**1.16.1+** 会重新导入模板）或 `/{admin} cp import` 来加载更改。
+此文件定义所有控制面板及其按钮。编辑后，运行 `/{admin} bentobox reload` 或 `/{admin} cp import` 来加载更改。
 
-!!! warning "重新加载会替换存储的面板（1.16.1+）"
-    面板存储在 BentoBox 的数据库中，而在 1.16.1 之前，模板仅用于初始创建：编辑文件并运行 `bbox reload` 是无效的，除非你还运行了 `cp import`。从 **1.16.1** 开始，每次重新加载都会清空每个活跃游戏模式的存储面板，并从模板文件中重新导入它们。你从模板中*删除*的面板也会消失，任何仅存在于数据库中的内容都会丢失——将所有更改保存在模板文件中。
+!!! warning "重新加载会替换存储的面板"
+    面板存储在 BentoBox 的数据库中。每次重新加载都会清空每个活跃游戏模式的存储面板，并从模板文件中重新导入它们。你从模板中*删除*的面板也会消失，任何仅存在于数据库中的内容都会丢失——将所有更改保存在模板文件中。
 
 #### 面板结构
 
@@ -323,12 +323,12 @@ panel-list:
     ```
 
 ??? tip "重新加载更改后"
-    编辑 `controlPanelTemplate.yml` 后，运行 `/{admin} bentobox reload`（自 **1.16.1** 开始会重新导入模板）或 `/{admin} cp import`。如果你进行了 `config.yml` 的更改，也需要使用 `/{admin} bentobox reload`。
+    编辑 `controlPanelTemplate.yml` 后，运行 `/{admin} bentobox reload` 或 `/{admin} cp import`。如果你进行了 `config.yml` 的更改，也需要使用 `/{admin} bentobox reload`。
 
 ## 常见问题
 
 ??? question "我如何更改 ControlPanel？"
-    ControlPanel 在数据库中存储面板，但你通过模板文件编辑它们。对 `controlPanelTemplate.yml` 进行更改后，通过运行 `/{admin} controlpanel import` 来导入它们。你也可以创建额外的模板文件并按名称导入它们：`/{admin} controlpanel import myPanels`。
+    ControlPanel 在数据库中存储面板，但你通过模板文件编辑它们。对 `controlPanelTemplate.yml` 进行更改后，运行 `/{admin} bentobox reload` 或通过 `/{admin} controlpanel import` 导入它们。你也可以创建额外的模板文件并按名称导入它们：`/{admin} controlpanel import myPanels`，或指向 `template-file` 配置选项到你自己的文件。
 
 ??? question "我可以为不同的用户拥有不同的面板吗？"
     可以。在模板文件中定义多个面板，每个都有不同的 `permission` 后缀。然后向玩家分配相应的权限，例如 `bskyblock.controlpanel.panel.vip`。没有特定面板权限的玩家会看到标记为 `defaultPanel: true` 的面板。

@@ -29,11 +29,11 @@
 
 ### 可自定义的GUI
 
-BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个插件是第一个使用这个功能的插件之一。我们试图尽可能简单地进行自定义，然而，一些功能需要解释。
+该插件使用BentoBox的可自定义GUI模板。我们试图尽可能简单地进行自定义，然而，一些功能需要解释。
 你可以在这里找到更多关于BentoBox自定义GUI如何工作的信息：[自定义GUI](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? 问题 "如何自定义GUI"
-    要自定义插件GUI，你需要拥有1.1版本。这是第一个实现它们的版本。插件将在`/plugins/BentoBox/addons/CheckMeOut`下创建一个名为`panels`的新目录
+    插件将在`/plugins/BentoBox/addons/CheckMeOut`下创建一个名为`panels`的新目录
 
     目前你可以自定义1个GUI：
 
@@ -174,7 +174,7 @@ BentoBox 1.17 API引入了一个功能，允许实现可自定义的GUI。这个
 
 ### 事件
 
-自从BentoBox 1.17 API实现了一个特性解决了类加载器的问题。想要直接使用事件的插件现在可以做到。
+插件可以直接监听此插件的事件。
 
 你只需要将CheckMeOut作为依赖项添加到你的项目中。你可以使用Maven来做到这一点：
 

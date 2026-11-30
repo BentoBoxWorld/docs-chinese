@@ -30,9 +30,9 @@
 |---|---|
 | `/[player_command] limits recount` | 重新计数玩家自己的岛屿。 |
 | `/[admin_command] limits calc <player>` | 重新计数某玩家的岛屿（方块和实体）。 |
-| `/[admin_command] limits calc <player> entities` | （**1.32.0+**）只重新计数某玩家岛屿的实体；方块计数保持不变。 |
-| `/[admin_command] limits calc all` | （**1.32.0+**）将世界中每个有主岛屿加入重新计数队列。 |
-| `/[admin_command] limits calc all entities` | （**1.32.0+**）只重新计数每个有主岛屿的实体。开销小得多，是修复被清零的生物计数的最快方法。 |
+| `/[admin_command] limits calc <player> entities` | 只重新计数某玩家岛屿的实体；方块计数保持不变。 |
+| `/[admin_command] limits calc all` | 将世界中每个有主岛屿加入重新计数队列。 |
+| `/[admin_command] limits calc all entities` | 只重新计数每个有主岛屿的实体。开销小得多，是修复被清零的生物计数的最快方法。 |
 
 重新计数在后台严格逐个岛屿进行，玩家的 `recount` 指令和管理员的 `calc` 指令共用同一个队列。对已在队列中的岛屿再次请求重新计数时，会提示重新计数正在进行中。使用 `calc all` 时，管理员会先收到已加入队列的岛屿数量，之后收到完成数量和超时数量。
 
@@ -49,9 +49,9 @@ config.yml 有以下部分:
 
 * blocklimits-end
 
-* blockgrouplimits *(1.29.0+)*
+* blockgrouplimits
 
-* blockgrouplimits-nether / blockgrouplimits-end *(1.29.0+)*
+* blockgrouplimits-nether / blockgrouplimits-end
 
 * worlds
 
@@ -63,16 +63,16 @@ config.yml 有以下部分:
 
 * entitygrouplimits
 
-此外还有以下顶级开关(除注明外均在 **1.29.0** 中新增)：`shared-dimension-limits`（**1.33.0**）、`apply-member-limit-perms`、`show-limit-messages`、`stacked-plants-count-as-one` 和 `log-limits-on-join`。
+此外还有以下顶级开关：`shared-dimension-limits`、`apply-member-limit-perms`、`show-limit-messages`、`stacked-plants-count-as-one` 和 `log-limits-on-join`。
 
-!!! info "按维度限制 (1.28.2+)"
-    自 **1.28.2** 起,方块数量、实体数量、限制和偏移量现在会**针对主世界、下界和末地分别独立追踪**。除非开启了 [`shared-dimension-limits`](#shared-dimension-limits)，否则在 `blocklimits` 或 `entitylimits` 中定义的单个限制会分别应用于每个维度。例如 `HOPPER: 10` 允许主世界 10 个、下界 10 个、末地 10 个(整个岛屿共 30 个)漏斗。如需仅覆盖某个维度,请使用可选的 `-nether` / `-end` 部分。
+!!! info "按维度限制"
+    方块数量、实体数量、限制和偏移量会**针对主世界、下界和末地分别独立追踪**。除非开启了 [`shared-dimension-limits`](#shared-dimension-limits)，否则在 `blocklimits` 或 `entitylimits` 中定义的单个限制会分别应用于每个维度。例如 `HOPPER: 10` 允许主世界 10 个、下界 10 个、末地 10 个(整个岛屿共 30 个)漏斗。如需仅覆盖某个维度,请使用可选的 `-nether` / `-end` 部分。
 
-    升级后首次加载时,你现有的单维度数据会自动迁移到**主世界**槽位。磁盘上的格式会发生变化,因此升级前请先备份,并注意升级后不支持降级。
+    从早期版本升级时，首次加载时你现有的单维度数据会自动迁移到**主世界**槽位。磁盘上的格式会发生变化,因此升级前请先备份,并注意升级后不支持降级。
 
 ### shared-dimension-limits
 
-!!! info "自 1.33.0 起"
+!!! info "共享限制"
     为 `true` 时，每个方块、实体和分组限制覆盖**整个岛屿**——主世界、下界和末地合计——而不是在每个维度分别应用。此时 `HOPPER: 10` 表示无论放在哪里，总共 10 个漏斗。限制面板会显示单个"所有维度"选项卡，展示整个岛屿的总数。
 
 计数在后台仍按维度保存，因此可以随时开启或关闭此设置，无需重新计数，也不会改变数据。
@@ -90,9 +90,9 @@ config.yml 有以下部分:
 
 ### blocklimits
 
-此部分列出了每种方块材料允许的最大方块数。不要使用非方块材料,因为它们无效。限制会独立应用于每个维度(主世界、下界、末地)。
+此部分列出了每种方块材料允许的最大方块数。不要使用非方块材料,因为它们无效。除非开启 [`shared-dimension-limits`](#shared-dimension-limits)，限制会独立应用于每个维度(主世界、下界、末地)。
 
-生长和损坏变种会被规范化为其规范方块 —— `BAMBOO_SAPLING` 计为 `BAMBOO`，自 **1.30.0** 起 `KELP_PLANT` 计为 `KELP` —— 所以用作限制键的变种名称(例如 `KELP_PLANT` 或 `CHIPPED_ANVIL`)配置规范方块的限制。
+生长和损坏变种会被规范化为其规范方块 —— `BAMBOO_SAPLING` 计为 `BAMBOO`，`KELP_PLANT` 计为 `KELP` —— 所以用作限制键的变种名称(例如 `KELP_PLANT` 或 `CHIPPED_ANVIL`)配置规范方块的限制。
 
 ### blocklimits-nether / blocklimits-end
 
@@ -104,10 +104,10 @@ config.yml 有以下部分:
 
 ### entitylimits
 
-此部分列出了玩家岛屿空间(保护区域和岛屿限制)内的默认实体限制。限制为 5 将允许最多 5 个实体。影响所有类型的生物生成。还包括矿车等实体。自 **1.28.2** 起,实体限制会独立应用于每个维度,因此下界和末地现在会被正确计数和限制(修复了区块卸载时下界/末地计数重置为零的长期问题)。
+此部分列出了玩家岛屿空间(保护区域和岛屿限制)内的默认实体限制。限制为 5 将允许最多 5 个实体。影响所有类型的生物生成。还包括矿车等实体。除非开启 [`shared-dimension-limits`](#shared-dimension-limits)，实体限制会独立应用于每个维度。
 
-!!! tip "坐垫（1.31.0，Minecraft 26.3+）"
-    坐垫可以像其他实体一样被限制，例如 `CUSHION: 10`。也可以通过权限（`<gamemode>.island.limit.CUSHION.<number>`）进行限制，并用于实体分组。1.31.0 之前放置的坐垫从未被计数，因此请对已有坐垫的岛屿运行 `/[admin_command] limits calc <player>`。
+!!! tip "坐垫（Minecraft 26.3+）"
+    坐垫可以像其他实体一样被限制，例如 `CUSHION: 10`。也可以通过权限（`<gamemode>.island.limit.CUSHION.<number>`）进行限制，并用于实体分组。Limits 1.31.0 之前放置的坐垫从未被计数，因此请对已有坐垫的岛屿运行 `/[admin_command] limits calc <player>`。
 
 ### entitylimits-nether / entitylimits-end
 
@@ -116,10 +116,6 @@ config.yml 有以下部分:
 注意:限制 GUI 中只显示前 49 个受限方块和实体。
 
 ### entitygrouplimits
-
-!!! note "实验性功能"
-
-以下功能仅在开发版本中可用,你可以在 ci.codemc.org 上找到。
 
 ```yaml
 entitygrouplimits:
@@ -137,8 +133,7 @@ entitygrouplimits:
 
 ### blockgrouplimits
 
-!!! info "自 1.29.0 起"
-    `entitygrouplimits` 的方块版对应功能：对一组方块材料共享一个限制。组内每个成员的数量会被累加并与组限制进行比对,因此玩家无法通过在相关方块之间转换(例如草方块 → 泥土)或分散到多个变种(活塞/粘性活塞)来规避限制。如果同时设置了 `blocklimits`,单个限制仍会叠加生效。
+`entitygrouplimits` 的方块版对应功能：对一组方块材料共享一个限制。组内每个成员的数量会被累加并与组限制进行比对,因此玩家无法通过在相关方块之间转换(例如草方块 → 泥土)或分散到多个变种(活塞/粘性活塞)来规避限制。如果同时设置了 `blocklimits`,单个限制仍会叠加生效。
 
 用 `icon`、共享的 `limit` 和 `materials` 列表定义一个命名组：
 
@@ -172,8 +167,7 @@ blockgrouplimits-nether:
 
 ### ItemsAdder 和 Oraxen 自定义方块
 
-!!! info "自 1.29.0 起"
-    来自 **ItemsAdder** 和 **Oraxen** 的自定义方块可以直接在现有的 `blocklimits` 部分(及其 `-nether`/`-end` 和 `worlds:` 覆盖)中使用它们的 ID 进行限制。强制执行通过 BentoBox 钩子使用各插件自己的放置/破坏事件,仅在安装了对应插件时才会注册。含冒号的键需要加引号。
+来自 **ItemsAdder** 和 **Oraxen** 的自定义方块可以直接在现有的 `blocklimits` 部分(及其 `-nether`/`-end` 和 `worlds:` 覆盖)中使用它们的 ID 进行限制。强制执行通过 BentoBox 钩子使用各插件自己的放置/破坏事件,仅在安装了对应插件时才会注册。含冒号的键需要加引号。
 
 ```yaml
 blocklimits:
@@ -185,32 +179,31 @@ blocklimits:
 
 === "apply-member-limit-perms"
     !!! summary "说明"
-        (**1.29.0+**) 设为 `true` 时,队伍成员的 `<gamemode>.island.limit.*` 权限会在其登录时并入岛屿的限制 —— 取最高值。合作者(coop)和信任玩家不是队伍成员,他们的权限永远不会生效。
+        设为 `true` 时,队伍成员的 `<gamemode>.island.limit.*` 权限会在其登录时并入岛屿的限制 —— 取最高值。合作者(coop)和信任玩家不是队伍成员,他们的权限永远不会生效。
 
         默认值：`false`
 
 === "show-limit-messages"
     !!! summary "说明"
-        (**1.29.0+**) 设为 `false` 时,限制会被静默执行 —— 放置和生成仍会被阻止,但玩家不会收到到达限制的提示消息。
+        设为 `false` 时,限制会被静默执行 —— 放置和生成仍会被阻止,但玩家不会收到到达限制的提示消息。
 
         默认值：`true`
 
 === "stacked-plants-count-as-one"
     !!! summary "说明"
-        (**1.29.0+**) 设为 `true` 时,无论一根 `SUGAR_CANE`(甘蔗)、`BAMBOO`(竹子)或 `KELP`(海带，自 **1.30.0** 起)长多高,都只算作一株植物 —— 只计算基座段。更改此选项后请运行重新计数。
+        设为 `true` 时,无论一根 `SUGAR_CANE`(甘蔗)、`BAMBOO`(竹子)或 `KELP`(海带)长多高,都只算作一株植物 —— 只计算基座段。更改此选项后请运行重新计数。
 
         默认值：`false`
 
 === "log-limits-on-join"
     !!! summary "说明"
-        当岛屿拥有者加入时,将该岛屿的限制记录到控制台。自 **1.29.0** 起,此项**默认为 `false`**(此前默认为 `true`),因为它在拥有大量基于权限的限制的服务器上会刷屏控制台。如果你依赖该输出进行调试,可将其改回 `true`。
+        当岛屿拥有者加入时,将该岛屿的限制记录到控制台。默认关闭,因为它在拥有大量基于权限的限制的服务器上会刷屏控制台。调试时可将其开启。
 
         默认值：`false`
 
 ### 自动实体重新计数 { #automatic-entity-recounts }
 
-!!! info "自 1.30.2 起"
-    实体计数以增量方式维护，所以任何遗漏的事件（嗅探蛋孵化、生物跨越传送门、崩溃前批量保存中丢失的增量）都可能导致计数偏离现实，除了手动重新计数外别无他法。这些选项在后台自动协调计数。它们**默认关闭**，因为重新计数会加载岛屿保护区域的所有区块：成本随保护范围的平方增长（范围 50 时每个世界 64 个区块，范围 400 时 2601 个）。重新计数是异步的，限流到一次一个岛屿，去重和按岛屿节流，仅重写**实体**计数——方块计数保持不变。重新计数*替换*计数而不是合并，所以仅当岛屿的区块被加载时才准确。
+实体计数以增量方式维护，所以任何遗漏的事件（嗅探蛋孵化、生物跨越传送门、崩溃前批量保存中丢失的增量）都可能导致计数偏离现实，除了手动重新计数外别无他法。这些选项在后台自动协调计数。它们**默认关闭**，因为重新计数会加载岛屿保护区域的所有区块：成本随保护范围的平方增长（范围 50 时每个世界 64 个区块，范围 400 时 2601 个）。重新计数是异步的，限流到一次一个岛屿，去重和按岛屿节流，仅重写**实体**计数——方块计数保持不变。重新计数*替换*计数而不是合并，所以仅当岛屿的区块被加载时才准确。
 
 === "recount-on-join"
     !!! summary "说明"
@@ -256,7 +249,7 @@ blocklimits:
 
     示例: `bskyblock.island.limit.hopper.10`
 
-2. `GAME-MODE-NAME.island.limit.ENV.MATERIAL.LIMIT` — 仅应用于单个维度,其中 `ENV` 为 `overworld`、`nether` 或 `end` 之一 (1.28.2+)。
+2. `GAME-MODE-NAME.island.limit.ENV.MATERIAL.LIMIT` — 仅应用于单个维度,其中 `ENV` 为 `overworld`、`nether` 或 `end` 之一。
 
     示例: `bskyblock.island.limit.nether.hopper.5`
 
@@ -285,7 +278,7 @@ GAMEMODE_NAME.limits.admin.limits:
 {{ placeholders_source(source="Limits") }}
 
 !!! note "方块占位符名称"
-    `[material]` 是不含 `minecraft:` 命名空间的小写 Minecraft 键，如 `%Limits_bskyblock_island_spawner_limit%`。来自 ItemsAdder 或 Oraxen 的自定义方块使用 `namespace_key`（例如 `itemsadder_ruby_block`），因为冒号在占位符名称中无效。在 1.28.0 到 1.30.0 版本之间，方块的 `_count`、`_limit` 和 `_base_limit` 占位符被错误地注册为带有内嵌的命名空间，无法解析；已在 **1.30.1** 中修复。
+    `[material]` 是不含 `minecraft:` 命名空间的小写 Minecraft 键，如 `%Limits_bskyblock_island_spawner_limit%`。来自 ItemsAdder 或 Oraxen 的自定义方块使用 `namespace_key`（例如 `itemsadder_ruby_block`），因为冒号在占位符名称中无效。
 
 
 ## 翻译
@@ -317,13 +310,11 @@ GAMEMODE_NAME.limits.admin.limits:
 * 末影珍珠
 * 末影龙
 
-!!! tip "物品展示框和画现在可以被限制 (1.29.0)"
-    物品展示框、荧光物品展示框和画此前也在此列表中。自 **1.29.0** 起,实体计数是持久化且事件驱动的,因此这三者现在都可以像其他任何实体一样在 `entitylimits` 下配置。
+!!! tip "物品展示框和画"
+    物品展示框、荧光物品展示框和画不在此列表中：它们可以像其他任何实体一样在 `entitylimits` 下配置。
 
 
 ## 对于开发者：豁免实体 { #for-developers-exempting-entities }
-
-!!! info "自 1.31.0 起"
 
 另一个插件或附属可以生成 Limits 完全忽略的实体。这对于临时生物（如事件波或小游戏 NPC）很有用，这些不应消耗岛屿的实体限制。在 **spawn 消费者中**使用持久数据键 `limits:exempt`（任何值）标记实体，以便在 `CreatureSpawnEvent` 触发时标签已存在：
 

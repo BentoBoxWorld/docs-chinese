@@ -113,7 +113,7 @@ Island distance in config.yml cannot be changed mid-game! Fix config.yml or clea
 
 ### 如何启用下界传送门相互链接？
 
-BentoBox 1.16 中实现了传送门正确链接的选项。但该选项仅在 server.properties 中启用了 `allow-nether` 且在 bukkit.yml 中启用了 `allow-end` 时才有效。
+BentoBox 可以正确链接下界传送门。该选项仅在 server.properties 中启用了 `allow-nether` 且在 bukkit.yml 中启用了 `allow-end` 时才有效。
 
 在游戏模式配置中找到 `create-and-link-portals` 选项并设置为 `true` 以启用传送门链接。
 
@@ -206,7 +206,7 @@ BentoBox 没有内置商店。`#support-en` 的置顶消息中介绍了两种社
 
 ### 我删除了一个岛屿，但方块仍然存在——"This island is marked for deletion and is awaiting region cleanup"
 
-这是正常行为，不是 bug。从 **BentoBox 3.16.1** 起，`/[admin_command] delete <player>`（以及 `/island reset`）会立即将岛屿从数据库中移除——玩家可以直接创建新岛屿——但**方块的清理会在下一次房屋管理扫描时进行**（默认每 24 小时）而不是立即进行。此期间该区域会被标记为"已删除"，你会看到*等待区域清理*的消息。
+这是正常行为，不是 bug。`/[admin_command] delete <player>`（以及 `/island reset`）会立即将岛屿从数据库中移除——玩家可以直接创建新岛屿——但**方块的清理会在下一次房屋管理扫描时进行**（默认每 24 小时）而不是立即进行。此期间该区域会被标记为"已删除"，你会看到*等待区域清理*的消息。
 
 清理延迟是因为 BentoBox 删除了底层的区域文件，而一个区域文件可以容纳**多个紧密排列的岛屿**。BentoBox 只有在该区域文件中**没有任何活跃岛屿**后才会删除该文件，所以如果已删除岛屿的区域中仍然有活跃邻居岛屿，该已删除岛屿会一直保留在地图上，直到这些邻居岛屿也被清理。
 

@@ -58,7 +58,7 @@
 
 这个版本的温室是BentoBox的一个插件，不能单独运行！
 
-1. BentoBox - 确保你使用的是最新版本！Greenhouses 1.11.0 需要 BentoBox 3.24.0 或更高版本、Paper 1.21.11 至 26.3 以及 Java 25。
+1. BentoBox - 确保你使用的是最新版本！Greenhouses 需要 BentoBox 3.24.0 或更高版本、Paper 1.21.11 至 26.3 以及 Java 25。
 
 ## 安装和配置
 
@@ -72,10 +72,10 @@
 8. 在游戏中输入 **/bsbadmin greenhouses reload** 重新加载配置或重启服务器。
 9. 完成！
 
-Greenhouses 1.11.0 新增了一个 `config.yml` 选项：
+一个值得关注的 `config.yml` 选项：
 
 ??? note "sample-ticks"
-    在 Greenhouses 1.11.0 中添加。每隔多少服务器 tick（20 = 1 秒）在每个温室中随机挑选一些位置，用于生物生成和方块转化。数值越低，工作负载分布得越均匀。它不会改变整体速率——整体速率由 `mobtick` 和 `blocktick` 设定：平均而言，每个位置在每个 `mobtick` 或 `blocktick` 周期内仍有一次机会，因此生物会陆续出现，而不是一下子全部出现。
+    每隔多少服务器 tick（20 = 1 秒）在每个温室中随机挑选一些位置，用于生物生成和方块转化。数值越低，工作负载分布得越均匀。它不会改变整体速率——整体速率由 `mobtick` 和 `blocktick` 设定：平均而言，每个位置在每个 `mobtick` 或 `blocktick` 周期内仍有一次机会，因此生物会陆续出现，而不是一下子全部出现。
 
     默认值：`20`
 
@@ -94,13 +94,7 @@ Greenhouses 1.11.0 新增了一个 `config.yml` 选项：
 * **greenhouses make [recipe]**: 尝试制作一个温室，可以自动寻找第一个有效的配方，也可以使用指定名称的配方
 * **greenhouses remove**: 如果你是所有者，移除你站立处的温室
 
-!!! warning "`list` 和 `recipe` 已在 1.10.0 中移除"
-    这两个玩家指令虽然被写进了文档，但从未真正注册过——它们是无法访问的空壳，调用它们只会得到"未知指令"的错误。它们已在 1.10.0 中删除。不带参数的 `/is greenhouses` 会打开配方 GUI，这正是它们本应做的事。
-
 ## 管理员指令
-
-!!! new "Greenhouses 1.10.0 新增"
-    在 1.10.0 之前，本插件根本没有管理员指令树。一旦某条温室记录出了问题，唯一的办法就是停服并手动编辑数据库。
 
 注册在你的游戏模式管理员指令之下，例如 `/bsbadmin greenhouses` 或 `/acid greenhouses`。指令标签为 `greenhouses`，别名为 `greenhouse` 和 `gh`。
 
@@ -112,8 +106,8 @@ Greenhouses 1.11.0 新增了一个 `config.yml` 选项：
 | `tp <id>` | 把你传送到温室地面的中心。别名：`teleport`。 |
 | `verify [id]` | 按配方重新检查某一个或全部温室，并报告缺少什么。别名：`check`。 |
 | `reload` | 重新读取 `biomes.yml`，然后从数据库重新加载温室。 |
-| `edit [recipe]` | 打开[配方编辑器](#in-game-recipe-editor)，或某个配方的编辑器。自 1.11.0 起可用。 |
-| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | 以你所在位置或指定的地面中心为中心，为某个配方建造一个[测试温室](#test-greenhouse-builder)。自 1.11.0 起可用。 |
+| `edit [recipe]` | 打开[配方编辑器](#in-game-recipe-editor)，或某个配方的编辑器。 |
+| `build <recipe> [x y z] [WxDxH] [keep\|clear]` | 以你所在位置或指定的地面中心为中心，为某个配方建造一个[测试温室](#test-greenhouse-builder)。 |
 
 - ID 来自 `list`，可以缩短为**只匹配一个**温室的任意前缀。有歧义的前缀会被当作没有匹配，而不是去猜——因为删错温室是无法撤销的。
 - 除 `tp`、`edit` 和 `build` 之外的所有指令都可以在服务器控制台中使用。
@@ -124,8 +118,6 @@ Greenhouses 1.11.0 新增了一个 `config.yml` 选项：
     如果两个已持久化的温室互相重叠，启动时会跳过其中一个，并在日志中列出它和与之重叠的记录。用 `/bsbadmin greenhouses list` 查看被跳过的记录及其原因，再用 `/bsbadmin greenhouses delete <id>` 删除你不想保留的那个。无需编辑数据库，也无需重启。
 
 ### 管理中心 { #admin-hub }
-
-*在 Greenhouses 1.11.0 中添加。*
 
 不带参数运行 `/bsbadmin greenhouses` 会打开一个 GUI，可从中使用所有管理工具。在控制台中运行该指令仍会显示帮助。管理中心有以下按钮：
 
@@ -148,8 +140,6 @@ Greenhouses 1.11.0 新增了一个 `config.yml` 选项：
 
 ### 游戏内配方编辑器 { #in-game-recipe-editor }
 
-*在 Greenhouses 1.11.0 中添加。*
-
 `/bsbadmin greenhouses edit [recipe]`（权限 `[gamemode].greenhouses.admin.edit`）无需改动 `biomes.yml` 或重启服务器，即可创建、编辑、复制和删除生物区配方。配方的每个部分都可以修改：
 
 - 图标、名称和描述；
@@ -170,8 +160,6 @@ Greenhouses 1.11.0 新增了一个 `config.yml` 选项：
 每位管理员未保存的更改会一直保留，直到其保存或放弃。如果在你编辑期间另一位管理员保存了同一个配方，你可以覆盖对方的版本，或基于对方的版本重新开始。删除配方永远不会删除温室：使用该配方的温室会改为显示为未加载。
 
 ### 测试温室建造器 { #test-greenhouse-builder }
-
-*在 Greenhouses 1.11.0 中添加。*
 
 `/bsbadmin greenhouses build <recipe> [x y z] [WxDxH] [keep|clear]`（权限 `[gamemode].greenhouses.admin.build`）为某个配方建造一个可正常运作的温室并将其注册：
 
@@ -209,11 +197,11 @@ NETHER:
 
 需要记住的事项：
 
-* **一个配方中所有的生成概率加起来必须是 100 或更少。** 如果新条目使总数超过 100，该生物会被跳过且会在加载时记录错误（`Mob chances add up to > 100% in NETHER biome recipe! Skipping ...`）。在 1.11.0 之前，舍入误差可能导致总和恰好为 100 的概率被拒绝。
+* **一个配方中所有的生成概率加起来必须是 100 或更少。** 如果新条目使总数超过 100，该生物会被跳过且会在加载时记录错误（`Mob chances add up to > 100% in NETHER biome recipe! Skipping ...`）。
 * 生成还受限于配方的 `moblimit` 和 `maxmobs` 值，以及 `config.yml` 中的生物 tick 间隔——所以一个低的百分比在实际操作中可能感觉很罕见。
 * `ENTITY_TYPE` 必须是有效的 [Bukkit EntityType](https://jd.papermc.io/paper/1.21.5/org/bukkit/entity/EntityType.html) 名称；未知的名称会被跳过并记录警告。
 * 在 Minecraft 26.x 上，哞菇的名称是 `MOOSHROOM`，而不是 `MUSHROOM_COW`。请将 `biomes.yml` 中所有 `MUSHROOM_COW` 条目改名。
-* 自 1.11.0 起，也可以在游戏内用[配方编辑器](#in-game-recipe-editor)进行同样的修改。
+* 同样的修改可以在游戏内用[配方编辑器](#in-game-recipe-editor)进行。
 
 ### 按栖息环境的生物上限 { #mob-limits-per-habitat }
 
@@ -233,7 +221,7 @@ NETHER:
 - `moblimit-lava`：下界和诡异森林（9）；
 - `moblimit-air`：丛林和溶洞（27），以及灵魂沙峡谷（64）。
 
-自 1.11.0 起，`moblimit` 的计算是精确的：81 个方块、每只生物 9 个方块，得到 9 只生物，而不是 10 只。同样自 1.11.0 起，温室内的自然（原版）生成也会被取消，因此只会出现配方自己的生物。
+`moblimit` 的计算是精确的：81 个方块、每只生物 9 个方块，得到 9 只生物，而不是 10 只。温室内的自然（原版）生成会被取消，因此只会出现配方自己的生物。
 
 ## 权限 { #permissions }
 
@@ -261,7 +249,7 @@ NETHER:
      description: 授予管理员指令的访问权限
      default: op
 
-自 1.10.0 起，每个管理员子指令还各有自己的权限节点——`greenhouses.admin.list`、`.info`、`.delete`、`.tp`、`.verify` 和 `.reload`——全部默认为 `op`。1.11.0 添加了 `.edit` 和 `.build`。管理员无需做任何事，但如果你是通过权限插件来授予管理员权限的，就需要把它们加上。在该版本之前，这些节点在 `addon.yml` 中完全缺失，这也正是除了 OP 之外什么都用不了的原因。
+每个管理员子指令还各有自己的权限节点——`greenhouses.admin.list`、`.info`、`.delete`、`.tp`、`.verify`、`.reload`、`.edit` 和 `.build`——全部默认为 `op`。管理员无需做任何事，但如果你是通过权限插件来授予管理员权限的，也需要授予这些节点。
 
 ## 翻译
 
