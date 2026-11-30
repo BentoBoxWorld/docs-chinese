@@ -21,7 +21,7 @@ BentoBox 依赖于**插件来提供新功能或新游戏模式**。
 ### 将 BentoBox 作为依赖导入
 
 BentoBox 包含创建和注册插件所需的所有 API。
-因此，您应该将其添加为项目的依赖。
+因此，您应该将其添加为项目的依赖。将下面的 `PUT-VERSION-HERE` 替换为您要针对的 BentoBox 版本，例如 `3.24.0`。BentoBox 使用 JDK 25 构建，因此也使用 Java 25 编译您的插件（在 Maven 中，设置 `<maven.compiler.release>25</maven.compiler.release>`）。
 
 BentoBox 使用 Maven，我们的 Maven 仓库由 [CodeMC](https://codemc.org/) 慷慨提供。
 但是，您也可以使用 Gradle 来获取 BentoBox。
@@ -173,7 +173,7 @@ addon.yml 是向 BentoBox 描述插件所必需的。它几乎与 Bukkit 使用�
 name: Bank
 main: world.bentobox.bank.Bank
 version: 1.0.0
-api-version: 1.15.4
+api-version: 3.24.0
 authors: tastybento
 ```
 以上标签是强制性的，必须包含在每个 addon.yml 中。<br>
@@ -374,12 +374,9 @@ authors: tastybento
 Pladdons 是 Bukkit 插件和插件的组合。Pladdon 的主要好处是它随 Bukkit 服务器类加载器一起加载，因此其中的数据可以由插件直接访问。如果您正在编写实用程序插件（例如 Level 插件），其他插件编写者可能希望通过 API 在代码中访问它生成的数据。最简单的方法是制作 Pladdon，他们可以直接调用您代码中的方法。如果您**不**希望插件访问插件中的数据，则将其保持为插件。
 
 ## 使插件成为 Pladdon
-为此，请创建一个推荐名称为 `MyAddonPladdon.java` 的类，其中 MyAddon 是您的插件的名称，并扩展 `Pladdon`。不是创建 `plugin.yml`，而是使用注解声明组件。注解应该如下所示。如果需要，可以将 ApiVersion 更新为最新的服务器版本。
+为此，请创建一个推荐名称为 `MyAddonPladdon.java` 的类，其中 MyAddon 是您的插件的名称，并扩展 `Pladdon`：
 
-```
-@Plugin(name="Pladdon", version="1.0")
-@ApiVersion(ApiVersion.Target.v1_16)
-@Dependency(value = "BentoBox")
+```java
 public class LevelPladdon extends Pladdon {
     private Addon addon;
     
@@ -394,5 +391,15 @@ public class LevelPladdon extends Pladdon {
 ```
 
 应该定义的唯一方法是 `getAddon()` 方法，它必须返回您的插件的实例。确保您只返回一个实例，以便在多次调用此方法时不会创建重复项。
+
+然后在 `src/main/resources` 中的 `addon.yml` 旁边添加一个 `plugin.yml`，其中 `main` 指向 Pladdon 类：
+
+```yaml
+name: BentoBox-Level
+main: world.bentobox.level.LevelPladdon
+version: ${project.version}
+api-version: "1.21"
+authors: [tastybento]
+```
 
 完成此操作后，插件将像真正的插件一样加载，并且可以由其他插件访问。
