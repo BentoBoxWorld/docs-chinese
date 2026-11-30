@@ -30,7 +30,7 @@ BentoBox蓝图格式的目标是让我们能够将Minecraft世界的区域序列
 
 ### 格式
 
-本规范所指定的结构，将使用 [JavaScript Object Notation](https://json.org/)（JSON）格式持久化存储到用户所选的存储方式中。自 BentoBox 2.x 起，蓝图文件以**扁平（未压缩）JSON**格式存储，文件扩展名为 .blueprint。
+本规范所指定的结构，将使用 [JavaScript Object Notation](https://json.org/)（JSON）格式持久化存储到用户所选的存储方式中。蓝图文件以**扁平（未压缩）JSON**格式存储，文件扩展名为 .blueprint。
 
 旧版蓝图文件使用压缩后的二进制格式，扩展名为 .blu。为保持向后兼容性，BentoBox 将继续支持加载 .blu 文件，但所有新保存的蓝图将使用 .blueprint 纯 JSON 格式。
 

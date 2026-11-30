@@ -51,11 +51,11 @@
 | `icon` | 字符串 | 图标材料：Bukkit `Material` 名称（`DIAMOND`）、虚拟键（`minecraft:diamond`）或资源包自定义模型键。默认 `PAPER`。 |
 | `description` | 字符串[] | 在选择 UI 中的图标下显示的传说线。 |
 | `bedrock` | 向量 | 锚点。粘贴时，蓝图 `(0,0,0)` 被翻译以使 `bedrock` 降落在粘贴目标上。如果省略，BentoBox 在加载时在 `(xSize/2, ySize/2, zSize/2)` 自动创建一个。 |
-| `xSize`、`ySize`、`zSize` | 整数 | 复制区域的尺寸，以块为单位，计入两端的角落块。3.24.0 之前复制的蓝图可能在某个轴上少 1。 |
+| `xSize`、`ySize`、`zSize` | 整数 | 复制区域的尺寸，以块为单位，计入两端的角落块。BentoBox 3.24.0 之前复制的蓝图可能在某个轴上少 1。 |
 | `sink` | 布尔 | 如果为真，蓝图在粘贴时下降直到它找到一个表面，而不是在锚点的确切 Y 粘贴。 |
 | `blocks` | 向量键控地图 | 主块，按相对于蓝图源的位置键控（每个轴 `0..size-1`）。见 [蓝图块](#blueprintblock)。存在 `fill` 时，填充框内此处缺少的位置会放置填充块。 |
-| `fill` | [蓝图块](#blueprintblock) | 自 3.24.0 起。在 `fillMin` 到 `fillMax` 之间、`blocks` 中没有条目的每个位置粘贴的块。缺省表示没有填充。见 [紧凑蓝图](#compact-blueprints-fill)。 |
-| `fillMin`、`fillMax` | 向量 | 自 3.24.0 起。填充框的角（包含两端），相对于蓝图源。与 `fill` 一起出现。 |
+| `fill` | [蓝图块](#blueprintblock) | 在 `fillMin` 到 `fillMax` 之间、`blocks` 中没有条目的每个位置粘贴的块。缺省表示没有填充。见 [紧凑蓝图](#compact-blueprints-fill)。 |
+| `fillMin`、`fillMax` | 向量 | 填充框的角（包含两端），相对于蓝图源。与 `fill` 一起出现。 |
 | `attached` | 向量键控地图 | 块粘贴**之后** `blocks`，因为它们附加到支撑：火焰、梯子、铁轨、床、门、标志等。相同坐标约定作为 `blocks`。 |
 | `entities` | 向量键控列表地图 | 每块位置的实体来生成。多个实体可能共享一个键；块内的微调偏移在 [蓝图实体](#蓝图实体) 上。 |
 
@@ -121,15 +121,15 @@
 | 字段 | 类型 | 描述 |
 |------|------|------|
 | `blockData` | 字符串 | **必需。** Bukkit `BlockData` 字符串，即 `BlockData#getAsString()` 的输出——例如 `minecraft:chest[facing=north,type=single,waterlogged=false]`。 |
-| `signLines` | 字符串[]（≤4） | 前侧标志线。支持旧版 `§` 颜色代码。自 1.24.0 起弃用，支持侧特定字段，但仍然被写入和读取。 |
-| `signLines2` | 字符串[]（≤4） | 后侧标志线（双面标志，在 1.24.0 中添加）。 |
+| `signLines` | 字符串[]（≤4） | 前侧标志线。支持旧版 `§` 颜色代码。弃用以支持侧特定字段，但仍然被写入和读取。 |
+| `signLines2` | 字符串[]（≤4） | 后侧标志线（双面标志）。 |
 | `glowingText` | 布尔 | 标志的前面有发光文本。 |
 | `glowingText2` | 布尔 | 标志的后面有发光文本。 |
 | `inventory` | 槽地图 | 容器内容（箱子、桶、漏斗、潜影箱、熔炉、酿造台……）。键是字符串化槽索引；值是 YAML 编码的物品栈。 |
 | `bannerPatterns` | 对象[] | 标旗图案层，按顺序应用。每个条目有 `pattern`（旧版短代码，例如 `bri`）和 `color`（一个 `DyeColor` 名称）。 |
 | `biome` | 字符串 | 此块单元格的生物群系覆盖（Bukkit `Biome` 名称）。 |
 | `creatureSpawner` | 对象 | 仅当 `blockData` 是生成器时出现。见 [蓝图生物生成器](#蓝图生物生成器)。 |
-| `trialSpawner` | 对象 | 仅当 `blockData` 是试验生成器时出现（1.21+，在 BentoBox 3.4.2 中添加）。与 `creatureSpawner` 互斥。见 [蓝图试验生成器](#蓝图试验生成器)。 |
+| `trialSpawner` | 对象 | 仅当 `blockData` 是试验生成器时出现（Minecraft 1.21+）。与 `creatureSpawner` 互斥。见 [蓝图试验生成器](#蓝图试验生成器)。 |
 | `itemsAdderBlock` | 字符串 | ItemsAdder 自定义块 ID（例如 `myserver:custom_ore`）。仅当 ItemsAdder 被安装时有意义；否则块回到 `blockData`。 |
 
 ### 蓝图生物生成器
@@ -170,7 +170,7 @@
 |------|------|------|
 | `type` | 字符串 | **必需。** Bukkit `EntityType` 名称（`VILLAGER`、`ARMOR_STAND`、`ITEM_FRAME`、…）。 |
 | `customName` | 字符串 | 显示名称；支持旧版 `§` 颜色代码。 |
-| `x`、`y`、`z` | 数字 | 在位置单元格内的偏移（通常 `0.0 ≤ v < 1.0`）。展示实体使用全部三个值。自 3.24.0 起，其他非悬挂类实体会记录 `y`，即它们在块内所处的高度（漂浮的船、站在台阶上的生物），并在该高度生成；水平方向始终在单元格中心生成。`0` 表示在单元格底部生成。 |
+| `x`、`y`、`z` | 数字 | 在位置单元格内的偏移（通常 `0.0 ≤ v < 1.0`）。展示实体使用全部三个值。其他非悬挂类实体会记录 `y`，即它们在块内所处的高度（漂浮的船、站在台阶上的生物），并在该高度生成；水平方向始终在单元格中心生成。`0` 表示在单元格底部生成。 |
 | `glowing` | 布尔 | 发光效果。 |
 | `gravity` | 布尔 | 重力是否适用。 |
 | `visualFire` | 布尔 | 渲染火不管 `fireTicks`。 |
@@ -209,7 +209,7 @@
 | `blockDisp` | 对象 | 块显示有效负载：显示的块，作为 [蓝图块](#blueprintblock)。 |
 | `itemDisp` | 对象 | 物品显示有效负载：`item`（YAML 编码的物品栈）和 `itemDispTrans`（一个 `ItemDisplayTransform` 名称：`NONE`、`HEAD`、`GUI`、`GROUND`、`FIXED`、`THIRDPERSON_LEFTHAND`、…）。 |
 | `textDisp` | 对象 | 文本显示有效负载——见下面。 |
-| `itemFrame` | 对象 | 物品框有效负载（自 3.2.6）：`item`（YAML 编码的物品栈）、`rotation`（Bukkit `Rotation` 名称）、`isFixed`、`isVisible`、`dropChance`（0.0–1.0）。 |
+| `itemFrame` | 对象 | 物品框有效负载：`item`（YAML 编码的物品栈）、`rotation`（Bukkit `Rotation` 名称）、`isFixed`、`isVisible`、`dropChance`（0.0–1.0）。 |
 
 文本显示有效负载字段：`text`（支持旧版 `§` 代码）、`alignment`（`CENTER`/`LEFT`/`RIGHT`）、`bgColor`（颜色对象）、`face`（一个 `BlockFace` 名称）、`lWidth`（行环绕宽度以像素为单位）、`opacity`（有符号字节，−1 = 默认）、`isShadowed`、`isSeeThrough`、`isDefaultBg`。
 
