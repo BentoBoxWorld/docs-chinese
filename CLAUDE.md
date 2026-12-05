@@ -50,3 +50,31 @@ Three pieces work together to produce the site:
 - Page filenames and folder paths must match the English repo so internal links and image paths resolve identically.
 - Macro calls (`{{ ... }}`) inside Markdown pages should be left as-is — the macro output handles its own (mostly Chinese) text.
 - `site/` and `__pycache__/` are build/runtime artifacts and should not be committed.
+
+## Chinese style guide (tone and terminology)
+
+The goal is Chinese that sounds like it was written by a Chinese Minecraft player — crisp, confident and cool (酷、干脆), the kind of docs a 主播 is happy to show on stream. Never 翻译腔, never a government form.
+
+**Register by audience**
+
+- **Player-facing pages** (Player Guide, game mode pages, FAQ, player sections of addon pages): casual, punchy 你-form. Short sentences, confident tone: 「搞定」「就这么简单」「放心」「尽管来」. Light gamer flavour is fine; no crude slang, no meme overload, no cutesy 哦～/呢～ spam.
+- **Admin / developer pages** (config, permissions, API, installation): plain, clear 你-form written for server owners — direct and natural, not chatty.
+- Use 你, not 您, everywhere.
+- Command tables: column header 「作用」, entries as short verb phrases (「给岛起名」), not 「用于进行……的操作」.
+
+**Terminology** (match Minecraft's official zh-CN names and the in-game BentoBox `zh-CN` locale)
+
+- Island: 岛 in casual prose (「领岛」「锁岛」「你的岛」); 岛屿 is fine in headings and wherever it mirrors in-game text (岛屿等级). SkyBlock as a genre: 空岛.
+- Home = 家 (never 「家点」); spawn = 出生点 (never 「生成点」); owner = 岛主; team = 队伍/队友; addon = 附属; warp = 传送点; ban = 禁止/封禁.
+- Use Minecraft's official zh-CN item/block/mob names (e.g. 樱花木船, 溺尸, 末影珍珠).
+
+**Avoid 翻译腔**
+
+- Don't pile up 「你的」 — Chinese drops possessives when obvious (「回家」 not 「回到你的家」).
+- No calques: 「这个页面涵盖了……」, 「就这样。其他一切都是可选的。」 (→ 「搞定，剩下的看你心情」), 「可以被……」 passives, 「进行……操作」, 「允许你……」, 「请注意」 stacks.
+- Rewrite the sentence the way a Chinese writer would say it; don't keep English word order or sentence boundaries.
+- Intros: short and punchy, subject-less, e.g. 「一个方块，一个开局。挖下去，看它变成什么。」 Match the mode's mood — upbeat for SkyBlock/OneBlock, colder and quieter for dark modes.
+
+**Chinese-only content — keep it when syncing from upstream:** the 直播与视频 section (`{ #streaming }`) at the end of `docs/BentoBox/Player-Guide.md`.
+
+**Never change** heading anchors (`{ #player-guide }`), macro calls, links, code spans, code blocks, commands, permissions, placeholders, file names, or the text of headings that have no explicit `{ #id }` (other pages may link to their auto-generated anchors). Never add, drop or change facts.
