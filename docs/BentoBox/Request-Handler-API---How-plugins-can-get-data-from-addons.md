@@ -27,10 +27,10 @@ Long result = (Long)AddonRequestBuilder
     .request();
 ```
 
-您可以通过查看附加组件的代码或其文档来了解附加组件公开了哪些数据。
+你可以通过查看附加组件的代码或其文档来了解附加组件公开了哪些数据。
 
 # 从附加组件暴露数据
-要暴露数据，请为扩展 [AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html) 的每个元素创建类。然后在您的附加组件中注册请求处理程序。例如：
+要暴露数据，请为扩展 [AddonRequestHandler](https://bentoboxworld.github.io/BentoBox/world/bentobox/bentobox/api/addons/request/AddonRequestHandler.html) 的每个元素创建类。然后在你的附加组件中注册请求处理程序。例如：
 
 ```
         // Register request handlers
@@ -47,7 +47,7 @@ Long result = (Long)AddonRequestBuilder
     }
 ```
 
-标签对于您的附加组件必须是唯一的。
+标签对于你的附加组件必须是唯一的。
 
 然后，覆盖接受映射作为参数的 `handle` 方法：
 
@@ -56,9 +56,9 @@ Long result = (Long)AddonRequestBuilder
     public Object handle(Map<String, Object> map) {
 ```
 
-您可以定义映射的内容，但对象绝不能是您的附加组件中的任何唯一类。它只能是所有插件都存在的类。如果您尝试引用隐藏类，插件将生成异常。因此，整数、长整数、Bukkit 位置、世界等都没有问题。
+你可以定义映射的内容，但对象绝不能是你的附加组件中的任何唯一类。它只能是所有插件都存在的类。如果你尝试引用隐藏类，插件将生成异常。因此，整数、长整数、Bukkit 位置、世界等都没有问题。
 
-记录您的映射将是什么是个好习惯，因为插件作者会使用它：
+记录你的映射将是什么是个好习惯，因为插件作者会使用它：
 
 ```
         /*
@@ -86,7 +86,7 @@ Long result = (Long)AddonRequestBuilder
     }
 ```
 
-请注意，您返回的是 `Object`，所以插件作者需要将其转换为正确的形式，在这种情况下是 `long`。通过执行适当级别的参数检查来保护您的附加组件免受错误的映射格式是个好习惯。
+请注意，你返回的是 `Object`，所以插件作者需要将其转换为正确的形式，在这种情况下是 `long`。通过执行适当级别的参数检查来保护你的附加组件免受错误的映射格式是个好习惯。
 
 
 

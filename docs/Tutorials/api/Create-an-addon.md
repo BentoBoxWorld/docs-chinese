@@ -1,14 +1,14 @@
 # 介绍
 
 BentoBox 依赖于**插件来提供新功能或新游戏模式**。
-本教程将指导您完成**创建您的第一个插件**的过程。
+本教程将指导你完成**创建你的第一个插件**的过程。
 
 创建插件通常比从头开始创建插件更容易更快，因为 BentoBox 提供了[包装器](https://en.wikipedia.org/wiki/Wrapper_function)和关键的 API 功能。
 与插件不同，由于 [Java 类加载器的可见性原则](https://www.javatpoint.com/classloader-in-java)，插件可以直接访问其他插件的 API。
 此外，它们可以访问 BentoBox 的[配置 API](../../BentoBox/Config-API.md) 和[数据库 API](../../BentoBox/Database-API.md)。
 
-为了顺利学习本教程，您应该有插件开发的先前经验。
-插件开发过程确实与后者非常相似，为了简洁起见，我们将在整个教程中假设您理解关键的 Java 概念。
+为了顺利学习本教程，你应该有插件开发的先前经验。
+插件开发过程确实与后者非常相似，为了简洁起见，我们将在整个教程中假设你理解关键的 Java 概念。
 
 # 准备项目
 
@@ -21,14 +21,14 @@ BentoBox 依赖于**插件来提供新功能或新游戏模式**。
 ### 将 BentoBox 作为依赖导入
 
 BentoBox 包含创建和注册插件所需的所有 API。
-因此，您应该将其添加为项目的依赖。将下面的 `PUT-VERSION-HERE` 替换为您要针对的 BentoBox 版本，例如 `3.24.0`。BentoBox 使用 JDK 25 构建，因此也使用 Java 25 编译您的插件（在 Maven 中，设置 `<maven.compiler.release>25</maven.compiler.release>`）。
+因此，你应该将其添加为项目的依赖。将下面的 `PUT-VERSION-HERE` 替换为你要针对的 BentoBox 版本，例如 `3.24.0`。BentoBox 使用 JDK 25 构建，因此也使用 Java 25 编译你的插件（在 Maven 中，设置 `<maven.compiler.release>25</maven.compiler.release>`）。
 
 BentoBox 使用 Maven，我们的 Maven 仓库由 [CodeMC](https://codemc.org/) 慷慨提供。
-但是，您也可以使用 Gradle 来获取 BentoBox。
+但是，你也可以使用 Gradle 来获取 BentoBox。
 
 #### Maven
 
-将以下内容添加到您的 `pom.xml` 文件。
+将以下内容添加到你的 `pom.xml` 文件。
 
 ```xml
 <repositories>
@@ -50,7 +50,7 @@ BentoBox 使用 Maven，我们的 Maven 仓库由 [CodeMC](https://codemc.org/) 
 
 #### Gradle
 
-将以下内容添加到您的 `build.gradle` 文件。
+将以下内容添加到你的 `build.gradle` 文件。
 
 ```groovy
 repositories {
@@ -84,8 +84,8 @@ public class MyAddon extends Addon {
 
 !!! tip
     命名主类时，请考虑以下几点：
-    我们建议您保持其名称尽可能接近插件的名称。
-    您也可以在类名中追加"Addon"以进一步澄清其目的。
+    我们建议你保持其名称尽可能接近插件的名称。
+    你也可以在类名中追加"Addon"以进一步澄清其目的。
 
 *真实示例*：[Greenhouses](https://github.com/BentoBoxWorld/Greenhouses/blob/develop/src/main/java/world/bentobox/greenhouses/Greenhouses.java)、
 [Chat](https://github.com/BentoBoxWorld/Chat/blob/develop/src/main/java/world/bentobox/chat/Chat.java)、
@@ -95,7 +95,7 @@ public class MyAddon extends Addon {
 
 与 Bukkit 插件一样，插件必须重写一些方法才能被正确启用。
 
-因此，您的主插件类应该如下所示：
+因此，你的主插件类应该如下所示：
 
 ```java
 import world.bentobox.bentobox.api.addons.Addon;
@@ -199,7 +199,7 @@ authors: tastybento
            </td>
            <td>是
            </td>
-           <td>您的插件的名称。
+           <td>你的插件的名称。
            </td>
            <td>
                <code>name: MyAddon</code>
@@ -225,7 +225,7 @@ authors: tastybento
            <td>
                <ul>
                    <li>版本是任意字符串，但最常见的格式是 MajorRelease.MinorRelease.Build（例如：1.4.1）。</li>
-                   <li>通常每次发布新功能或错误修复时，您都会增加此值。</li>
+                   <li>通常每次发布新功能或错误修复时，你都会增加此值。</li>
                    <li>
                        在用户输入以下指令时显示
                        <code>/bbox version</code>
@@ -258,7 +258,7 @@ authors: tastybento
            </td>
            <td>是
            </td>
-           <td>允许您列出一个或多个作者（如果是协作项目）。如果列出多个作者，则使用 YAML 字符串列表格式。
+           <td>允许你列出一个或多个作者（如果是协作项目）。如果列出多个作者，则使用 YAML 字符串列表格式。
            这实际上是一个强制项目。
            </td>
            <td>
@@ -270,7 +270,7 @@ authors: tastybento
            </td>
            <td>
                <ul>
-                   <li>您可以列出一个作者或多个作者。</li>
+                   <li>你可以列出一个作者或多个作者。</li>
                </ul>
            </td>
        </tr>
@@ -288,9 +288,9 @@ authors: tastybento
                <ul>
                    <li>注意这必须包含完整的命名空间，包括类文件本身。</li>
                    <li>
-                       如果您的命名空间是
+                       如果你的命名空间是
                        <code>world.bentobox.addon</code>
-                       ，您的类文件被称为
+                       ，你的类文件被称为
                        <code>Myaddon</code>
                         那么这必须是
                        <code>world.bentobox.addon.Myaddon</code>
@@ -314,7 +314,7 @@ authors: tastybento
                        该值用逗号分隔
                    </li>
                    <li>使用所需插件的"name"属性来指定依赖关系。</li>
-                   <li>如果此处列出的任何插件未找到，您的插件将无法加载。</li>
+                   <li>如果此处列出的任何插件未找到，你的插件将无法加载。</li>
                    <li>如果多个插件相互列为依赖，以至于没有插件的依赖可以加载，所有插件都将无法加载。</li>
                </ul>
            </td>
@@ -335,7 +335,7 @@ authors: tastybento
                        该值用逗号分隔。
                    </li>
                    <li>使用所需插件的"name"属性来指定依赖关系。</li>
-                   <li>您的插件将在此处列出的任何插件之后加载。</li>
+                   <li>你的插件将在此处列出的任何插件之后加载。</li>
                    <li>循环软依赖项的加载是任意的。</li>
                </ul>
            </td>
@@ -362,7 +362,7 @@ authors: tastybento
            <td>
                <ul>
                    <li>权限注册是可选的，也可以从代码完成</li>
-                   <li>权限注册允许您设置描述、默认值和子父关系</li>
+                   <li>权限注册允许你设置描述、默认值和子父关系</li>
                    <li>权限名称可以包含 <code>[gamemode]</code> 标记以使权限适用于服务器上所有加载的游戏模式。</li>
                </ul>
            </td>
@@ -371,10 +371,10 @@ authors: tastybento
 </table>
 
 # Pladdons
-Pladdons 是 Bukkit 插件和插件的组合。Pladdon 的主要好处是它随 Bukkit 服务器类加载器一起加载，因此其中的数据可以由插件直接访问。如果您正在编写实用程序插件（例如 Level 插件），其他插件编写者可能希望通过 API 在代码中访问它生成的数据。最简单的方法是制作 Pladdon，他们可以直接调用您代码中的方法。如果您**不**希望插件访问插件中的数据，则将其保持为插件。
+Pladdons 是 Bukkit 插件和插件的组合。Pladdon 的主要好处是它随 Bukkit 服务器类加载器一起加载，因此其中的数据可以由插件直接访问。如果你正在编写实用程序插件（例如 Level 插件），其他插件编写者可能希望通过 API 在代码中访问它生成的数据。最简单的方法是制作 Pladdon，他们可以直接调用你代码中的方法。如果你**不**希望插件访问插件中的数据，则将其保持为插件。
 
 ## 使插件成为 Pladdon
-为此，请创建一个推荐名称为 `MyAddonPladdon.java` 的类，其中 MyAddon 是您的插件的名称，并扩展 `Pladdon`：
+为此，请创建一个推荐名称为 `MyAddonPladdon.java` 的类，其中 MyAddon 是你的插件的名称，并扩展 `Pladdon`：
 
 ```java
 public class LevelPladdon extends Pladdon {
@@ -390,7 +390,7 @@ public class LevelPladdon extends Pladdon {
 }
 ```
 
-应该定义的唯一方法是 `getAddon()` 方法，它必须返回您的插件的实例。确保您只返回一个实例，以便在多次调用此方法时不会创建重复项。
+应该定义的唯一方法是 `getAddon()` 方法，它必须返回你的插件的实例。确保你只返回一个实例，以便在多次调用此方法时不会创建重复项。
 
 然后在 `src/main/resources` 中的 `addon.yml` 旁边添加一个 `plugin.yml`，其中 `main` 指向 Pladdon 类：
 

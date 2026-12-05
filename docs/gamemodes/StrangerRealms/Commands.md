@@ -27,10 +27,10 @@ StrangerRealms 使用 BentoBox 的标准玩家和管理员命令。所有命令�
 |---|---|---|---|
 | `/st claim` | 声称你所站立的土地 | `strangerrealms.claim` | 所有人 |
 | `/st unclaim` | 移除你的声称 | `strangerrealms.unclaim` | 所有人 |
-| `/st spawn` | 传送到生成点（替换标准生成命令） | `strangerrealms.spawn` | 所有人 |
+| `/st spawn` | 传送到出生点（替换标准生成命令） | `strangerrealms.spawn` | 所有人 |
 | `/stranger worldborder [on\|off\|set\|auto\|info]` | 更改世界边界设置 | `strangerrealms.admin.worldborder` | 操作员（未声明） |
 
-StrangerRealms 玩家使用 `/st claim` 声称土地而不是创建岛屿，所以玩家不能使用 `/st create`（`strangerrealms.island.create` 未声明，这使其仅限操作员），且没有子命令的 `/st` 会将新玩家发送到生成点。
+StrangerRealms 玩家使用 `/st claim` 声称土地而不是创建岛屿，所以玩家不能使用 `/st create`（`strangerrealms.island.create` 未声明，这使其仅限操作员），且没有子命令的 `/st` 会将新玩家发送到出生点。
 
 ## 附属命令 { #addon-commands }
 

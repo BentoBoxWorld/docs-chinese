@@ -114,9 +114,9 @@
 ## 指令
 
 !!! tip
-    `[player_command]` 和 `[admin_command]` 是根据您运行的游戏模式而有所不同的指令。
+    `[player_command]` 和 `[admin_command]` 是根据你运行的游戏模式而有所不同的指令。
     
-    游戏模式的 `config.yml` 文件包含允许您修改这些值的选项。
+    游戏模式的 `config.yml` 文件包含允许你修改这些值的选项。
     
     例如，在 CaveBlock 中，默认的 `[player_command]` 是 `cave`，默认的 `[admin_command]` 是 `cba`。
     

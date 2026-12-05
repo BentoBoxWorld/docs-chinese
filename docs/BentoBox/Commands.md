@@ -45,21 +45,21 @@ BentoBox 及其游戏模式中的每个命令，从 BentoBox 源生成。关于�
 | `/[player_command] ban <player>` | 禁止玩家进入你的岛屿 | `[gamemode].island.ban` |
 | `/[player_command] banlist` | 列出被禁止的玩家 | `[gamemode].island.ban` |
 | `/[player_command] create <blueprint>` | 创建岛屿，使用可选蓝图（需要权限） | `[gamemode].island.create` |
-| `/[player_command] deletehome [home name]` | 删除家点位置 | `[gamemode].island.deletehome` |
+| `/[player_command] deletehome [home name]` | 删除家的位置 | `[gamemode].island.deletehome` |
 | `/[player_command] expel <player>` | 从你的岛屿逐出玩家 | `[gamemode].island.expel` |
 | `/[player_command] go [home name]` | 传送你到你的岛屿 | `[gamemode].island.home` |
-| `/[player_command] homes` | 列出你的家点 | `[gamemode].island.homes` |
+| `/[player_command] homes` | 列出你的家 | `[gamemode].island.homes` |
 | `/[player_command] info <player>` | 显示关于你的岛屿或玩家岛屿的信息 | `[gamemode].island.info` |
 | `/[player_command] language [language]` | 选择语言 | `[gamemode].island.language` |
 | `/[player_command] lock` | 锁定或解锁你的岛屿 | `[gamemode].island.lock` |
 | `/[player_command] near` | 显示你周围邻近岛屿的名称 | `[gamemode].island.near` |
-| `/[player_command] renamehome [home name]` | 重命名家点位置 | `[gamemode].island.renamehome` |
+| `/[player_command] renamehome [home name]` | 重命名家的位置 | `[gamemode].island.renamehome` |
 | `/[player_command] reset <blueprint>` | 重新开始你的岛屿并移除旧的 | `[gamemode].island.reset` |
 | `/[player_command] resetname` | 重置你的岛屿名称 | `[gamemode].island.name` |
 | `/[player_command] sethome` | 设置你的家传送点 | `[gamemode].island.sethome` |
 | `/[player_command] setname <name>` | 为你的岛屿设置名称 | `[gamemode].island.name` |
 | `/[player_command] settings` | 显示岛屿设置 | `[gamemode].island.settings` |
-| `/[player_command] spawn` | 传送你到生成点 | `[gamemode].island.spawn` |
+| `/[player_command] spawn` | 传送你到出生点 | `[gamemode].island.spawn` |
 | `/[player_command] team` | 管理你的团队 | `[gamemode].island.team` |
 | `/[player_command] team accept` | 接受邀请 | `[gamemode].island.team.accept` |
 | `/[player_command] team coop <player>` | 在你的岛屿上给玩家合作等级 | `[gamemode].island.team.coop` |
@@ -100,10 +100,10 @@ BentoBox 及其游戏模式中的每个命令，从 BentoBox 源生成。关于�
 | `/[admin_command] deaths reset <player>` | 重置玩家死亡 | `[gamemode].admin.deaths.reset` |
 | `/[admin_command] deaths set <player> <deaths>` | 设置玩家死亡 | `[gamemode].admin.deaths.set` |
 | `/[admin_command] delete [player]` | 删除玩家的岛屿，或如果未给出玩家则删除你站着的岛屿 | `[gamemode].admin.delete` |
-| `/[admin_command] deletehomes <player>` | 从岛屿删除所有命名的家点 | `[gamemode].mod.deletehomes` |
+| `/[admin_command] deletehomes <player>` | 从岛屿删除所有命名的家 | `[gamemode].mod.deletehomes` |
 | `/[admin_command] getrank <player> [island owner]` | 获取玩家在他们的岛屿或所有者的岛屿上的等级 | `[gamemode].admin.getrank` |
 | `/[admin_command] info <player> [island name]` | 获取你所在位置或玩家岛屿的信息 | `[gamemode].mod.info` |
-| `/[admin_command] maxhomes <number / player> <number> [island name]` | 改变这个岛屿或玩家岛屿上允许的家点数量 | `[gamemode].mod.maxhomes` |
+| `/[admin_command] maxhomes <number / player> <number> [island name]` | 改变这个岛屿或玩家岛屿上允许的家的数量 | `[gamemode].mod.maxhomes` |
 | `/[admin_command] purge [days]` | 删除超过 [days] 天未接触的岛屿的区域文件（释放磁盘） | `[gamemode].admin.purge` |
 | `/[admin_command] purge age-regions [days]` | 调试/测试：重写区域文件时间戳以使其成为可清理 | `[gamemode].admin.purge.age-regions` |
 | `/[admin_command] purge deleted` | 清理任何已标记为已删除的岛屿的区域文件 | `[gamemode].admin.purge.deleted` |
@@ -129,8 +129,8 @@ BentoBox 及其游戏模式中的每个命令，从 BentoBox 源生成。关于�
 | `/[admin_command] resets set <player> <resets>` | 设置此玩家重置他的岛屿的次数 | `[gamemode].admin.resets.set` |
 | `/[admin_command] setprotectionlocation [x y z coords]` | 设置当前位置或 [x y z] 为岛屿保护区域的中心 | `[gamemode].admin.setprotectionlocation` |
 | `/[admin_command] setrank <player> <rank> [island owner \| x,y,z]` | 在他们的团队岛屿上，或在由其所有者或 x,y,z 中心命名的岛屿上提升或降级玩家的等级 | `[gamemode].admin.setrank` |
-| `/[admin_command] setspawn` | 将岛屿设置为此游戏模式的生成点 | `[gamemode].admin.setspawn` |
-| `/[admin_command] setspawnpoint` | 将当前位置设置为此岛屿的生成点 | `[gamemode].admin.setspawnpoint` |
+| `/[admin_command] setspawn` | 将岛屿设置为此游戏模式的出生点 | `[gamemode].admin.setspawn` |
+| `/[admin_command] setspawnpoint` | 将当前位置设置为此岛屿的出生点 | `[gamemode].admin.setspawnpoint` |
 | `/[admin_command] settings [player]/[world flag]/spawn-island [flag/active/disable] [rank/active/disable]` | 打开设置 GUI 或设置设置 | `[gamemode].admin.settings` |
 | `/[admin_command] switch` | 打开/关闭保护绕过 | `[gamemode].mod.switch` |
 | `/[admin_command] team` | 管理团队 | `[gamemode].mod.team` |

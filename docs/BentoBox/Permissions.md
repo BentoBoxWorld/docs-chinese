@@ -139,7 +139,7 @@
 | `[gamemode].coop.maxsize.<n>` | 合作玩家（岛屿所有者的权限） | `island.max-coop-size` |
 | `[gamemode].trust.maxsize.<n>` | 信任的玩家（岛屿所有者的权限） | `island.max-trusted-size` |
 | `[gamemode].island.range.<n>` | 岛屿保护范围（岛屿所有者的权限） | `world.protection-range` |
-| `[gamemode].island.maxhomes.<n>` | 家点数量（岛屿所有者的权限） | `island.max-homes` |
+| `[gamemode].island.maxhomes.<n>` | 家的数量（岛屿所有者的权限） | `island.max-homes` |
 | `[gamemode].island.number.<n>` | 玩家可以拥有的岛屿数量 | `world.concurrent-islands` |
 | `[gamemode].ban.maxlimit.<n>` | 他们一次可以禁止的玩家 | `world.ban-limit` |
 

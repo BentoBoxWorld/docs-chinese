@@ -1,6 +1,6 @@
 # 自定义菜单 { #customizing-menus }
 
-BentoBox 中大多数玩家看到的菜单（团队菜单、岛屿设置、创建岛屿菜单、家点、语言等）都是从**面板模板**构建的：你可以编辑的 YAML 文件。你可以改变菜单的标题、大小、背景、每个按钮使用的图标、其文本和位置。
+BentoBox 中大多数玩家看到的菜单（团队菜单、岛屿设置、创建岛屿菜单、家、语言等）都是从**面板模板**构建的：你可以编辑的 YAML 文件。你可以改变菜单的标题、大小、背景、每个按钮使用的图标、其文本和位置。
 
 你不能创建新的按钮类型。每个菜单只能理解其代码提供的按钮类型。如果你想要自己的菜单且按钮可以运行命令，请使用 [ControlPanel](../../addons/ControlPanel/index.md) 附属。
 
@@ -102,7 +102,7 @@ team_panel:
   force-shown: [2, 4]   # 总是显示第 2 和 4 行
 ```
 
-这只添加空行。要显示**每页更多物品**（更多岛屿、更多家点），还要添加更多重复按钮。[更大的创建岛屿菜单](Bigger-Create-Island-Menu.md) 页面提供了完整的工作示例。
+这只添加空行。要显示**每页更多物品**（更多岛屿、更多家），还要添加更多重复按钮。[更大的创建岛屿菜单](Bigger-Create-Island-Menu.md) 页面提供了完整的工作示例。
 
 ### 移除按钮 { #remove-a-button }
 
@@ -163,7 +163,7 @@ island_creation_panel:          # 必须与文件名相同
 
 ### 重复按钮（`reusable`） { #repeating-buttons-reusable }
 
-列出内容的菜单（岛屿、家点、团队成员、语言、标志）对每个条目使用一个按钮设计。在 `reusable` 下定义一次，并将其名称放在每个可能出现条目的槽位中。菜单按顺序填充这些槽位并翻页其余的。
+列出内容的菜单（岛屿、家、团队成员、语言、标志）对每个条目使用一个按钮设计。在 `reusable` 下定义一次，并将其名称放在每个可能出现条目的槽位中。菜单按顺序填充这些槽位并翻页其余的。
 
 ### 点击动作 { #click-actions }
 
@@ -210,7 +210,7 @@ island_creation_panel:          # 必须与文件名相同
 | 菜单 | 按钮类型（`data: type:`） |
 |---|---|
 | 创建岛屿 | `BUNDLE`、`NEXT`、`PREVIOUS` |
-| 家点 | `ISLAND`、`NEXT`、`PREVIOUS` |
+| 家 | `ISLAND`、`NEXT`、`PREVIOUS` |
 | 语言 | `LOCALE`、`NEXT`、`PREVIOUS` |
 | 团队 | `STATUS`、`MEMBER`、`RANK`、`INVITE`、`INVITED` |
 | 团队邀请 | `PROSPECT`、`SEARCH`、`BACK`、`NEXT`、`PREVIOUS` |

@@ -1,6 +1,6 @@
 # 岛屿 { #islands }
 
-每个 BentoBox 游戏模式都建立在**岛屿**之上：属于一个玩家或团队的世界的受保护区域。（在 CaveBlock 或 Boxed 等游戏模式中，"岛屿"是一个洞穴或盒子，但工作方式相同。）这个页面涵盖了如何创建、调整大小、重置和删除岛屿、家点如何工作，以及如何清理旧岛屿。
+每个 BentoBox 游戏模式都建立在**岛屿**之上：属于一个玩家或团队的世界的受保护区域。（在 CaveBlock 或 Boxed 等游戏模式中，"岛屿"是一个洞穴或盒子，但工作方式相同。）这个页面涵盖了如何创建、调整大小、重置和删除岛屿、家如何工作，以及如何清理旧岛屿。
 
 !!! info "这个页面中的命令"
     命令以 BSkyBlock（`/island`、`/bsbadmin`）显示。其他游戏模式使用他们自己的命令名称，例如 AOneBlock 中的 `/ob`。权限以游戏模式的前缀开头，例如 `bskyblock.` 或 `aoneblock.`。对于玩家看到的内容，请将他们发送到[玩家指南](../Player-Guide.md)。
@@ -56,11 +56,11 @@ world:
 
 范围不能超过 `distance-between-islands`。像[升级](../../addons/Upgrades/index.md)这样的附属也可以将范围作为奖励添加；用 `/bsbadmin range removebonus <player>` 移除附属奖励。
 
-## 家点 { #homes }
+## 家 { #homes }
 
-玩家用 `/island` 或 `/island go` 传送到他们的岛屿，并用 `/island sethome` 移动他们的家点。
+玩家用 `/island` 或 `/island go` 传送到他们的岛屿，并用 `/island sethome` 移动他们的家。
 
-默认情况下，每个岛屿有一个家点。要允许更多命名的家点：
+默认情况下，每个岛屿有一个家。要允许更多命名的家：
 
 ```yaml
 island:
@@ -69,14 +69,14 @@ island:
 
 或给所有者 `bskyblock.island.maxhomes.<number>`。玩家然后使用 `/island sethome <name>`、`/island go <name>` 和 `/island homes`。管理员可以用 `/bsbadmin maxhomes <player> <number>` 改变一个岛屿。
 
-`/island go <name>` 即使玩家弄错大写字母或只输入名称的开始也能找到家点。在 Minecraft 26 及更高版本上，输入 `/island go` 的有多个家点的玩家会得到一个弹出窗口来选择一个（BentoBox 的 `config.yml` 中的 `island.dialogs.go-picker`）。
+`/island go <name>` 即使玩家弄错大写字母或只输入名称的开始也能找到家。在 Minecraft 26 及更高版本上，输入 `/island go` 的有多个家的玩家会得到一个弹出窗口来选择一个（BentoBox 的 `config.yml` 中的 `island.dialogs.go-picker`）。
 
-**地狱和末地中的家点**（当游戏模式有岛屿地狱和末地世界时）由 `island.sethome.nether.allow` 和 `island.sethome.the-end.allow` 控制。
+**地狱和末地中的家**（当游戏模式有岛屿地狱和末地世界时）由 `island.sethome.nether.allow` 和 `island.sethome.the-end.allow` 控制。
 
 | 管理任务 | 命令 |
 |---|---|
-| 将玩家的家点放回默认位置 | `/bsbadmin resethome <player>` |
-| 删除玩家的所有命名家点 | `/bsbadmin deletehomes <player>` |
+| 将玩家的家放回默认位置 | `/bsbadmin resethome <player>` |
+| 删除玩家的所有命名家 | `/bsbadmin deletehomes <player>` |
 | 去玩家的岛屿 | `/bsbadmin tp <player>` |
 
 ## 岛屿名称 { #island-names }
@@ -200,7 +200,7 @@ world:
 | 命令 | 显示 |
 |---|---|
 | `/island info` | 你所在岛屿的所有者、团队、大小和位置 |
-| `/bsbadmin info [player]` | 完整详细信息：所有者、成员、范围、家点、重置、死亡等。没有名字时是你所在的岛屿 |
+| `/bsbadmin info [player]` | 完整详细信息：所有者、成员、范围、家、重置、死亡等。没有名字时是你所在的岛屿 |
 | `/bsbadmin why <player>` | 记录为什么玩家可以或不能做某事。参见[管理工具](AdminTools.md) |
 
 ## 故障排除 { #troubleshooting }
@@ -208,7 +208,7 @@ world:
 **改变 `distance-between-islands` 后服务器不会启动。**
 在岛屿存在后无法改变。放回旧值。
 
-**VIP 权限获得更大岛屿或更多家点没有应用。**
+**VIP 权限获得更大岛屿或更多家没有应用。**
 权限对岛屿**所有者**进行检查，当他们登入时（对于范围，在岛屿创建时）。让所有者登出并重新登入。
 
 **玩家没有重置了。**

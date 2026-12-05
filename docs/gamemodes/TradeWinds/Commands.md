@@ -6,13 +6,13 @@
 
 | 指令 | 描述 | 权限 |
 |------|------|------|
-| `/tw go`（别名：`spawn`、`sail`） | 启航——进入你离开它的海洋。在你自己的岛屿上：踩步你的家点。在海上：切换返航（白天方向，夜间星星下的精确距离）。永远不是跨海骑行。 | `tradewinds.island.spawn` |
+| `/tw go`（别名：`spawn`、`sail`） | 启航——进入你离开它的海洋。在你自己的岛屿上：踩步你的家。在海上：切换返航（白天方向，夜间星星下的精确距离）。永远不是跨海骑行。 | `tradewinds.island.spawn` |
 | `/tw chart` | 提起海图罗盘——已探图岛屿、码头、你的船和家的全息标记。`/tw chart list` 打印文字版本。 | `tradewinds.island.chart` |
 | `/tw starchart` | 接收已探图岛屿的星图地图。 | `tradewinds.island.starchart` |
 | `/tw rank`（别名：`ranks`） | 你的航海家等级和前十名水手按岛屿已探。 | `tradewinds.island.rank` |
 | `/tw claim` | 声称你站着的野生小岛作为你的岛屿（等级和价格门槛适用）。 | `tradewinds.island.claim` |
-| `/tw sethome` | 设置你的家点——仅当站在你自己的岛屿内时。 | `tradewinds.island.sethome` |
-| `/tw home` | 踩步你的家点——仅当已站在你自己的岛屿内时。 | `tradewinds.island.home` |
+| `/tw sethome` | 设置你的家——仅当站在你自己的岛屿内时。 | `tradewinds.island.sethome` |
+| `/tw home` | 踩步你的家——仅当已站在你自己的岛屿内时。 | `tradewinds.island.home` |
 | `/tw unclaim` | 将你声称的小岛回归野生。仅所有者，团队必须先清空，没有退款；每块都以被留下的状态保持。 | `tradewinds.island.unclaim` |
 | `/tw fine` | 在港口结清你的犯罪记录（返回你为干净）。 | `tradewinds.island.fine` |
 | `/tw restart` | 重启你的贸易生涯（受限使用，配置上限）。 | `tradewinds.island.restart` |

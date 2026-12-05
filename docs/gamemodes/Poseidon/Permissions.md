@@ -1,6 +1,6 @@
 # Poseidon 权限 { #poseidon-permissions }
 
-Poseidon 权限以 `poseidon.` 开头。每个权限 列在 [Permissions reference](../../BentoBox/Permissions.md) with `[gamemode]` in place of `poseidon`。有关 VIP 特权，如更大的团队、岛屿和更多家点，请参见[权限和 VIP 特权](../../BentoBox/Permissions-Guide.md)。
+Poseidon 权限以 `poseidon.` 开头。每个权限 列在 [Permissions reference](../../BentoBox/Permissions.md) with `[gamemode]` in place of `poseidon`。有关 VIP 特权，如更大的团队、岛屿和更多家，请参见[权限和 VIP 特权](../../BentoBox/Permissions-Guide.md)。
 
 ## 玩家命令：默认谁拥有它们 { #player-commands-who-has-them-by-default }
 

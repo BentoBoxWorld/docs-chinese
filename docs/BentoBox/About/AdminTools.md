@@ -9,7 +9,7 @@ BentoBox 有游戏内工具来查询岛屿、找出为什么某些东西被阻�
 
 | 我想要… | 命令 |
 |---|---|
-| 查看玩家岛屿的一切：所有者、团队、范围、家点、重置、死亡、禁止 | `/bsbadmin info <player>` |
+| 查看玩家岛屿的一切：所有者、团队、范围、家、重置、死亡、禁止 | `/bsbadmin info <player>` |
 | 查看我所站的岛屿 | `/bsbadmin info` |
 | 查看玩家拥有的几个岛屿中的一个 | `/bsbadmin info <player> <island name>` |
 | 去玩家的岛屿（或其地狱/末地岛屿） | `/bsbadmin tp <player>`、`tpnether`、`tpend` |
@@ -41,13 +41,13 @@ BentoBox 有游戏内工具来查询岛屿、找出为什么某些东西被阻�
 | 添加或移除团队成员、改变所有者 | `/bsbadmin team add`、`team kick`、`team setowner` | [团队与等级](Teams.md#common-admin-tasks) |
 | 改变岛屿的设置 | `/bsbadmin settings <player>` | [保护、标志与等级](../Island-Protection,-Flags-&-Ranks.md) |
 | 使岛屿更大或更小 | `/bsbadmin range set <player> <range>` | [岛屿](IslandManagement.md#island-size-protection-range) |
-| 重置玩家的家点，或删除他们的家点 | `/bsbadmin resethome <player>`、`deletehomes <player>` | [岛屿](IslandManagement.md#homes) |
+| 重置玩家的家，或删除他们的家 | `/bsbadmin resethome <player>`、`deletehomes <player>` | [岛屿](IslandManagement.md#homes) |
 | 清除岛屿的名称 | 站在其上，`/bsbadmin resetname` | [岛屿](IslandManagement.md#island-names) |
 | 给玩家重置回来 | `/bsbadmin resets reset <player>` | [岛屿](IslandManagement.md#resetting-islands) |
 | 删除、取消删除或重新分配岛屿 | `/bsbadmin delete`、`undelete`、`register` | [岛屿](IslandManagement.md#deleting-islands) |
 | 移动岛屿受保护区域的中心 | 站在那里，`/bsbadmin setprotectionlocation` | |
 | 重置每个岛屿的设置到配置默认值 | `/bsbadmin resetflags` | |
-| 使岛屿成为游戏模式的生成点 | 站在其上，`/bsbadmin setspawn` | |
+| 使岛屿成为游戏模式的出生点 | 站在其上，`/bsbadmin setspawn` | |
 
 ## 世界设置 { #world-settings }
 

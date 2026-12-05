@@ -10,8 +10,8 @@ hide:
 <!-- ── HERO ───────────────────────────────────────────────────── -->
 <div class="bb-hero">
   <p class="bb-hero__eyebrow">docs.bentobox.world</p>
-  <h1>您的玩家将会有一段美好的时光。</h1>
-  <p>BSkyBlock、AOneBlock、ChunkBlock、AcidIsland、CaveBlock、SkyGrid、Boxed、Poseidon、StrangerRealms、TradeWinds——全部在您的 Paper 服务器上并行运行，各有独立的世界、规则和进度系统。一个插件，按需添加游戏模式。</p>
+  <h1>你的玩家将会有一段美好的时光。</h1>
+  <p>BSkyBlock、AOneBlock、ChunkBlock、AcidIsland、CaveBlock、SkyGrid、Boxed、Poseidon、StrangerRealms、TradeWinds——全部在你的 Paper 服务器上并行运行，各有独立的世界、规则和进度系统。一个插件，按需添加游戏模式。</p>
 
   <div class="bb-cta-row">
     <a href="BentoBox/First-Steps" class="bb-btn bb-btn-primary">前 30 分钟入门 &rarr;</a>
@@ -82,7 +82,7 @@ hide:
 <div class="bb-section">
   <div class="bb-section-header">
     <h2>管理员指南</h2>
-    <a href="BentoBox/Player-Guide" class="bb-section-link">为您的玩家提供的玩家指南 &rarr;</a>
+    <a href="BentoBox/Player-Guide" class="bb-section-link">为你的玩家提供的玩家指南 &rarr;</a>
   </div>
   <div class="bb-steps">
     <div class="bb-step-card">
@@ -218,6 +218,19 @@ hide:
     <a href="addons/Visit/" class="bb-chip">Visit</a>
     <a href="addons/VoidPortals/" class="bb-chip">VoidPortals</a>
     <a href="addons/Warps/" class="bb-chip">Warps</a>
+  </div>
+</div>
+
+<!-- ── STREAMERS ──────────────────────────────────────────────── -->
+<div class="bb-section">
+  <div class="bb-sponsor-card">
+    <p class="bb-card-eyebrow" style="color:oklch(0.78 0.13 220)">直播与视频</p>
+    <p class="bb-card-title">主播们，欢迎来玩！</p>
+    <p class="bb-card-body">BentoBox 游戏模式的直播和视频，个人、公司都可以，开收益、做切片也没问题。把链接发到 Discord，BentoBox 团队帮你推荐！</p>
+    <div class="bb-btn-row">
+      <a href="https://discord.bentobox.world" class="bb-btn bb-btn-sm bb-btn-ink">去 Discord 分享</a>
+      <a href="BentoBox/Player-Guide#streaming" class="bb-btn bb-btn-sm bb-btn-ghost">查看直播规范</a>
+    </div>
   </div>
 </div>
 

@@ -68,7 +68,7 @@
 
 默认情况下，只有所有者可以邀请、踢出、提升、降级、信任和合作。所有者可以让从设置菜单的**命令等级**页面使用这些命令的较低等级。例如，所有者可以让副所有者邀请和踢出。
 
-同一页面也控制岛屿命令如 `ban`、`unban`、`expel`、`lock`、`setname` 和 `sethome`。家点命令（`sethome`、`renamehome`、`deletehome`）默认为成员；其他的默认为所有者。
+同一页面也控制岛屿命令如 `ban`、`unban`、`expel`、`lock`、`setname` 和 `sethome`。家命令（`sethome`、`renamehome`、`deletehome`）默认为成员；其他的默认为所有者。
 
 玩家永远不能踢出、提升或降级与自己等级相同或更高的人。
 

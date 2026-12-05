@@ -7,13 +7,13 @@
 | 权限 | 描述 | 默认 |
 |------|------|------|
 | `tradewinds.island` | 允许使用 TradeWinds 玩家指令 | `true` |
-| `tradewinds.island.spawn` | 允许 `/tw go`——通往海洋的大门，以及在规则内回家的方式。从外部它将玩家返回到他们离开的水域；在他们自己的岛屿上它踩步他们的家点；在海上任何其他地方它告诉他们方向和距离回家，永远不是骑行。 | `true` |
+| `tradewinds.island.spawn` | 允许 `/tw go`——通往海洋的大门，以及在规则内回家的方式。从外部它将玩家返回到他们离开的水域；在他们自己的岛屿上它踩步他们的家；在海上任何其他地方它告诉他们方向和距离回家，永远不是骑行。 | `true` |
 | `tradewinds.island.chart` | 允许查看海图（浮动全息图、岸上列表） | `true` |
 | `tradewinds.island.starchart` | 允许接收星图地图 | `true` |
 | `tradewinds.island.rank` | 允许查看航海家等级和已探岛屿前十 | `true` |
 | `tradewinds.island.claim` | 允许声称野生小岛作为玩家岛屿。真正的门槛在配置中——航海家等级（`claims.minimum-rank`）和价格（`claims.price`）——所以这默认保持开启；关闭它来彻底禁用声称。 | `true` |
-| `tradewinds.island.sethome` | 允许在你自己的岛屿上设置家点——仅当站在其保护范围内时（所有者或团队成员）。 | `true` |
-| `tradewinds.island.home` | 允许踩步你的家点——仅当已站在你自己的岛屿内时，所以它是周围的便利，永远不是跨海回家的方式。 | `true` |
+| `tradewinds.island.sethome` | 允许在你自己的岛屿上设置家——仅当站在其保护范围内时（所有者或团队成员）。 | `true` |
+| `tradewinds.island.home` | 允许踩步你的家——仅当已站在你自己的岛屿内时，所以它是周围的便利，永远不是跨海回家的方式。 | `true` |
 | `tradewinds.island.unclaim` | 允许所有者将声称的小岛回归野生。需要团队先清空；没有退款；每块都以被留下的状态保持。 | `true` |
 | `tradewinds.island.fine` | 允许在港口结清犯罪记录。默认开启——一个无法支付声誉的玩家没有办法回头除了等待。 | `true` |
 | `tradewinds.island.restart` | 允许重启贸易生涯（配置上限） | `true` |

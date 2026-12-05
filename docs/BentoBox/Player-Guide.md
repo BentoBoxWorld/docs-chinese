@@ -1,98 +1,111 @@
 # 玩家指南 { #player-guide }
 
-初来乍到 BentoBox 服务器？这个页面涵盖了基础内容：获取你的岛屿、邀请朋友、保护你的岛屿和四处移动。
+第一次进 BentoBox 服务器？这页带你快速上手：领岛、拉朋友、守住自己的地盘、到处跑图，一次讲清楚。
 
-!!! info "你的服务器命令"
-    这个页面使用 `/island`，这是 SkyBlock（BSkyBlock）的命令。其他游戏模式有他们自己的命令：例如 `/ob` 用于 OneBlock，`/ai` 用于 AcidIsland，`/cave` 用于 CaveBlock。在任何你看到 `/island` 的地方替换为相应的命令。你的服务器也可能关闭了某些功能或更改了默认设置。
+!!! info "不同服务器，命令不一样"
+    这页用的是 SkyBlock（BSkyBlock）的命令 `/island`。其他游戏模式有自己的命令，比如 OneBlock 是 `/ob`，AcidIsland 是 `/ai`，CaveBlock 是 `/cave`。看到 `/island` 换成你玩的模式就行。有些服务器还会关掉部分功能或改默认设置，以服务器为准。
 
 ## 开始使用 { #get-started }
 
-输入 **`/island`**。
+输入 **`/island`**，就这么简单。
 
-- 如果你还没有岛屿，系统会让你选择一个（如果有选择的话），然后将你传送到该岛屿。
-- 如果你已经有了一个，`/island` 会把你送回家。
+- 还没有岛？先选一个岛的类型（如果有得选），然后直接传送过去。
+- 已经有岛了？`/island` 随时带你回家。
 
-就这样。其他一切都是可选的。
+搞定，剩下的都看你心情。
 
 ## 四处移动 { #getting-around }
 
 | 命令 | 作用 |
 |---|---|
-| `/island` 或 `/island go` | 传送你到你的岛屿 |
-| `/island sethome` | 将你的家点设置为你现在所站的位置 |
-| `/island sethome <name>` | 设置一个额外的命名家点，如果你的服务器允许超过一个的话 |
-| `/island go <name>` | 传送到一个命名的家点 |
-| `/island homes` | 列出你的所有家点 |
-| `/island spawn` | 传送你到游戏模式的生成点 |
-| `/island info` | 显示你所在岛屿的详细信息 |
-| `/island near` | 显示附近岛屿的名称 |
+| `/island` 或 `/island go` | 传送回自己的岛 |
+| `/island sethome` | 把脚下的位置设为家 |
+| `/island sethome <name>` | 再设一个带名字的家（服务器允许多个家时） |
+| `/island go <name>` | 传送到指定名字的家 |
+| `/island homes` | 查看所有的家 |
+| `/island spawn` | 传送到游戏模式的出生点 |
+| `/island info` | 查看脚下这座岛的信息 |
+| `/island near` | 查看附近都有哪些岛 |
 
 ## 与朋友一起玩 { #playing-with-friends }
 
-你有两种方式让朋友帮助你。
+想让朋友来帮忙？有两种玩法。
 
-**作为团队加入。** 团队成员永久共享岛屿。
+**直接组队。** 队友和你永久共享一座岛。
 
-1. 邀请他们：`/island team invite <name>`。他们必须在线。
-2. 他们用 `/island team accept` 接受（或点击**接受**按钮，如果出现弹出窗口）。
+1. 发邀请：`/island team invite <name>`。对方必须在线。
+2. 对方输入 `/island team accept` 接受（弹出窗口的话，点**接受**就行）。
 
-改变主意了？用 `/island team uninvite <name>` 即可撤回邀请。无人回应的邀请会自动失效，在大多数服务器上是一天之后。
+反悔了？`/island team uninvite <name>` 撤回邀请。没人理的邀请会自动过期，大多数服务器是一天。
 
-!!! warning "加入别人的岛屿"
-    当你接受团队邀请时，你通常会**失去自己的岛屿**。系统会先要求你确认。根据服务器的设置，你的物品栏也可能会被清空。
+!!! warning "加入别人的岛之前想清楚"
+    接受组队邀请，通常意味着**你自己的岛就没了**。系统会先让你确认。有些服务器还会清空你的背包。
 
-**让他们帮助但不加入。** 他们保留自己的岛屿。
+**不组队，只来帮忙。** 对方保留自己的岛。
 
-- `/island team trust <name>`：他们可以帮助，直到你用 `/island team untrust <name>` 移除他们。
-- `/island team coop <name>`：他们可以帮助，直到你的团队中的每个人都离线。
+- `/island team trust <name>`：一直能帮忙，直到你用 `/island team untrust <name>` 把人移出。
+- `/island team coop <name>`：能帮忙到你们队所有人都下线为止。
 
-打开 **`/island team`** 来查看你的团队、邀请玩家和从菜单中管理等级。
+输入 **`/island team`** 打开菜单，查看队伍、邀请玩家、管理等级都在这里。
 
 | 命令 | 作用 |
 |---|---|
-| `/island team leave` | 离开团队。所有者不能在没有将岛屿交给别人的情况下离开 |
-| `/island team kick <name>` | 移除一个成员 |
-| `/island team promote <name>` | 给成员更多权限 |
-| `/island team demote <name>` | 取消成员的权限 |
-| `/island team setowner <name>` | 将你的岛屿转给另一个成员 |
+| `/island team leave` | 退出队伍。岛主得先把岛转给别人才能退 |
+| `/island team kick <name>` | 踢出成员 |
+| `/island team promote <name>` | 提升成员权限 |
+| `/island team demote <name>` | 降低成员权限 |
+| `/island team setowner <name>` | 把岛转给队里的另一个成员 |
 
 ## 保护你的岛屿 { #keeping-your-island-safe }
 
-你的岛屿受到保护。访客可以四处查看，但不能破坏方块、打开箱子或伤害你的动物，除非你允许。
+岛默认就是受保护的。访客可以随便逛，但没有你的允许，挖不了方块、开不了箱子、也动不了你的动物。
 
-打开 **`/island settings`** 来选择访客、合作玩家、信任的玩家和团队成员可以做什么。点击一个设置来循环选择允许的等级。
+打开 **`/island settings`**，决定访客、合作玩家、信任玩家和队友各能干什么。点一下设置，就会轮流切换允许的等级。
 
 | 命令 | 作用 |
 |---|---|
-| `/island settings` | 选择每个等级可以做什么 |
-| `/island lock` | 锁定你的岛屿，使访客无法进入（再次运行来解锁） |
-| `/island expel <name>` | 将访客赶出你的岛屿 |
-| `/island ban <name>` | 禁止一个玩家进入你的岛屿 |
+| `/island settings` | 设置每个等级能做什么 |
+| `/island lock` | 锁岛，访客进不来（再输一次解锁） |
+| `/island expel <name>` | 把访客请出你的岛 |
+| `/island ban <name>` | 禁止某个玩家上你的岛 |
 | `/island unban <name>` | 解除禁止 |
-| `/island banlist` | 查看谁被禁止了 |
+| `/island banlist` | 查看被禁止的玩家 |
 
-有些东西被阻止了，你不确定为什么？消息通常会说明什么不被允许。问你的岛屿所有者，或检查 `/island settings`。
+有什么操作被拦了又不知道为啥？提示消息一般会写清楚。问问岛主，或者看看 `/island settings`。
 
 ## 你的岛屿 { #your-island }
 
 | 命令 | 作用 |
 |---|---|
-| `/island setname <name>` | 命名你的岛屿 |
-| `/island resetname` | 移除名称 |
-| `/island language` | 改变 BentoBox 消息的语言 |
-| `/island reset` | 从新的岛屿开始。**你的旧岛屿被删除。** 你的服务器可能限制你有多少次重置 |
+| `/island setname <name>` | 给岛起名 |
+| `/island resetname` | 删除岛名 |
+| `/island language` | 切换 BentoBox 消息的语言 |
+| `/island reset` | 换一座新岛从头再来。**旧岛会被删掉！** 有些服务器会限制重置次数 |
 
 ## 你的服务器可能有的额外功能 { #extras-your-server-may-have }
 
-服务器通过附属添加功能。一些常见的：
+服务器可以装附属来加功能。常见的有这些：
 
 | 命令 | 附属 | 作用 |
 |---|---|---|
-| `/island level` | [Level](../addons/Level/index.md) | 计算你的岛屿等级 |
-| `/island top` | [Level](../addons/Level/index.md) | 显示顶级岛屿 |
+| `/island level` | [Level](../addons/Level/index.md) | 计算岛屿等级 |
+| `/island top` | [Level](../addons/Level/index.md) | 查看岛屿排行榜 |
 | `/island challenges` | [Challenges](../addons/Challenges/index.md) | 打开挑战菜单 |
-| `/island warps` | [Warps](../addons/Warps/index.md) | 列出玩家传送点；在告示牌的第一行写 `[Welcome]` 来添加你的 |
-| `/island bank` | [Bank](../addons/Bank/index.md) | 你的岛屿的共享银行 |
-| `/island fly` | [IslandFly](../addons/IslandFly/index.md) | 在你的岛屿上飞行 |
+| `/island warps` | [Warps](../addons/Warps/index.md) | 查看玩家传送点。在告示牌第一行写 `[Welcome]` 就能加上你自己的 |
+| `/island bank` | [Bank](../addons/Bank/index.md) | 全岛共用的银行 |
+| `/island fly` | [IslandFly](../addons/IslandFly/index.md) | 在自己岛上飞 |
 
-输入 `/island help` 来查看你可用的每个命令。
+想看所有能用的命令？输入 `/island help`。
+
+## 直播与视频 { #streaming }
+
+!!! tip "主播们，欢迎来玩！"
+    用 BentoBox 的游戏模式开直播、做视频，尽管来！把直播间或视频链接发到 [BentoBox 的 Discord](https://discord.bentobox.world)，BentoBox 团队会帮你推荐。
+
+**直播与视频规范**
+
+- 个人、公司、签约主播都可以，放心播
+- 可以开收益、留录播、做切片
+- 简介里放个 [docs.bentobox.world](https://docs.bentobox.world) 的链接，我们会很开心
+
+Minecraft 本身的直播规则请遵守 [Mojang 的使用准则](https://www.minecraft.net/usage-guidelines)。在服务器里玩的时候，也记得看看那个服务器的规矩。
