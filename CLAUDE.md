@@ -75,6 +75,6 @@ The goal is Chinese that sounds like it was written by a Chinese Minecraft playe
 - Rewrite the sentence the way a Chinese writer would say it; don't keep English word order or sentence boundaries.
 - Intros: short and punchy, subject-less, e.g. 「一个方块，一个开局。挖下去，看它变成什么。」 Match the mode's mood — upbeat for SkyBlock/OneBlock, colder and quieter for dark modes.
 
-**Chinese-only content — keep it when syncing from upstream:** the 直播与视频 section (`{ #streaming }`) at the end of `docs/BentoBox/Player-Guide.md`.
+**Chinese-only content — keep it when syncing from upstream:** the 直播与视频 section (`{ #streaming }`) at the end of `docs/BentoBox/Player-Guide.md` and the STREAMERS card on `docs/index.md`.
 
 **Never change** heading anchors (`{ #player-guide }`), macro calls, links, code spans, code blocks, commands, permissions, placeholders, file names, or the text of headings that have no explicit `{ #id }` (other pages may link to their auto-generated anchors). Never add, drop or change facts.

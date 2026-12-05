@@ -221,6 +221,19 @@ hide:
   </div>
 </div>
 
+<!-- ── STREAMERS ──────────────────────────────────────────────── -->
+<div class="bb-section">
+  <div class="bb-sponsor-card">
+    <p class="bb-card-eyebrow" style="color:oklch(0.78 0.13 220)">直播与视频</p>
+    <p class="bb-card-title">主播们，欢迎来玩！</p>
+    <p class="bb-card-body">BentoBox 游戏模式的直播和视频，个人、公司都可以，开收益、做切片也没问题。把链接发到 Discord，BentoBox 团队帮你推荐！</p>
+    <div class="bb-btn-row">
+      <a href="https://discord.bentobox.world" class="bb-btn bb-btn-sm bb-btn-ink">去 Discord 分享</a>
+      <a href="BentoBox/Player-Guide#streaming" class="bb-btn bb-btn-sm bb-btn-ghost">查看直播规范</a>
+    </div>
+  </div>
+</div>
+
 <!-- ── DEVELOPER / SPONSOR ────────────────────────────────────── -->
 <div class="bb-section bb-section-last">
   <div class="bb-twin">
