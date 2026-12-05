@@ -15,8 +15,8 @@
 2. 重启服务器。
 3. 插件将创建世界和一个数据文件夹，并且文件夹中会有一个config.yml。
 4. 停止服务器。
-5. 按照您的意愿编辑config.yml。
-6. 如果您做了会影响它们的更改，删除默认创建的任何世界。
+5. 按照你的意愿编辑config.yml。
+6. 如果你做了会影响它们的更改，删除默认创建的任何世界。
 7. 重启服务器。
 
 ## 配置
@@ -84,17 +84,17 @@ world:
 
     [发布 v2.2.4](https://github.com/BentoBoxWorld/SkyGrid/releases/tag/2.2.4)
 
-!!! warning "v2.3.0 新内容 —— 刷怪笼生物，玩家可使用团队和家点命令"
+!!! warning "v2.3.0 新内容 —— 刷怪笼生物，玩家可使用团队和家命令"
     **发布于：** 2026-11-22
 
     兼容性：BentoBox API 3.3.1 · Minecraft 1.21.x 和 26.x · Java 21。
 
     - ⚙️ **可配置的刷怪笼生物。** 新列表 `world.spawners`、`world.nether.spawners` 和 `world.end.spawners` 设定刷怪笼可以包含哪些生物以及各自的常见程度。它们会以与之前相同的概率添加到现有配置中。参见[刷怪笼生物](#spawner-mobs)。[PR #94](https://github.com/BentoBoxWorld/SkyGrid/pull/94)
     - ⚙️ **网格高度与网格对齐。** `skygrid-height` 会四舍五入到最接近的 4 的倍数（最大 252）。网格本身不变，但玩家的出生点最多可能移动 2 格。如果 `start-x`、`start-z` 或 `space-around-players` 不是 4 的倍数，SkyGrid 会发出警告。参见[网格高度和对齐](#grid-height-and-alignment)。[PR #94](https://github.com/BentoBoxWorld/SkyGrid/pull/94)
-    - 🔺 **玩家可以使用团队和家点命令。** 有 12 个玩家权限之前没有声明，因此只有操作员拥有：团队的 `invite`、`accept`、`reject`、`kick`、`leave`、`promote` 和 `setowner`，`info`、`near`，以及 `homes`、`renamehome` 和 `deletehome`。现在它们默认授予所有人。参见[权限](Permissions.md)。[PR #92](https://github.com/BentoBoxWorld/SkyGrid/pull/92)
+    - 🔺 **玩家可以使用团队和家命令。** 有 12 个玩家权限之前没有声明，因此只有操作员拥有：团队的 `invite`、`accept`、`reject`、`kick`、`leave`、`promote` 和 `setowner`，`info`、`near`，以及 `homes`、`renamehome` 和 `deletehome`。现在它们默认授予所有人。参见[权限](Permissions.md)。[PR #92](https://github.com/BentoBoxWorld/SkyGrid/pull/92)
     - ⚙️ **新安装的默认设置。** 八个危险相关的设置对玩家隐藏（`TNT_DAMAGE`、`BLOCK_EXPLODE_DAMAGE`、`FIRE_BURNING`、`FIRE_IGNITE`、`FIRE_SPREAD`、`LEAF_DECAY`、`ENDERMAN_TELEPORT`、`SHULKER_TELEPORT`），`PISTON_PUSH` 会被列出并默认关闭。现有服务器保留其原有的 `config.yml`；如果需要这些设置，请把相应条目复制到 `world.hidden-flags` 和 `world.flags` 中。[PR #93](https://github.com/BentoBoxWorld/SkyGrid/pull/93)
 
-    🔺 **如果你是有意只让操作员或特定等级使用团队或家点命令，** 请在权限插件中将你想继续限制的权限设为否定，例如 `skygrid.island.team.invite`。
+    🔺 **如果你是有意只让操作员或特定等级使用团队或家命令，** 请在权限插件中将你想继续限制的权限设为否定，例如 `skygrid.island.team.invite`。
 
     [发布 v2.3.0](https://github.com/BentoBoxWorld/SkyGrid/releases/tag/2.3.0)
 

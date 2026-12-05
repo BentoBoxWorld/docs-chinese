@@ -134,7 +134,7 @@ things.forEach(t -> b.item(toPanelItem(t)));
 b.control(4, backButton).build();
 ```
 
-**`PickerPanel<T>`** 是用于选择单个值的分页面板。`PickerPanel.materials(user)`、`entities(user)` 和 `biomes(user)` 是现成可用的；`PickerPanel.of(...)` 可接受任意集合。选择器可以带一个搜索按钮——它会通过对话框让玩家输入文本，在不支持对话框的服务器上则会隐藏——还可以让玩家点击自己物品栏中的物品来选择。其文本位于 BentoBox 区域文件的 `panels.picker` 下。
+**`PickerPanel<T>`** 是用于选择单个值的分页面板。`PickerPanel.materials(user)`、`entities(user)` 和 `biomes(user)` 是现成可用的；`PickerPanel.of(...)` 可接受任意集合。选择器可以带一个搜索按钮——它会通过对话框让玩家输入文本，在不支持对话框的服务器上则会隐藏——还可以让玩家击自己物品栏中的物品来选择。其文本位于 BentoBox 区域文件的 `panels.picker` 下。
 
 ```java
 PickerPanel.materials(user)

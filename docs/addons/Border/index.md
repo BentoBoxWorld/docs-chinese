@@ -261,7 +261,7 @@ barrier-offset: 0
     - 🔡 修复了波兰语、乌克兰语和中文语言文件的错误。
     - 🔺 最低 BentoBox API 版本提升至 **3.12.0**。
 
-    🔺 **如果您维护自定义语言文件覆盖**（位于 `plugins/BentoBox/addons/Border/locales/`），请在重启前将颜色代码从 `&a` 样式迁移至 MiniMessage 标签（如 `<green>`）。
+    🔺 **如果你维护自定义语言文件覆盖**（位于 `plugins/BentoBox/addons/Border/locales/`），请在重启前将颜色代码从 `&a` 样式迁移至 MiniMessage 标签（如 `<green>`）。
 
     [Release v4.8.3](https://github.com/BentoBoxWorld/Border/releases/tag/4.8.3)
 

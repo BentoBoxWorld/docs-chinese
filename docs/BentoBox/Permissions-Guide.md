@@ -1,6 +1,6 @@
 # 权限和 VIP 特权 { #permissions-vip-perks }
 
-BentoBox 可与任何权限插件配合使用（LuckPerms 是最常见的）。这个页面解释了 BentoBox 的权限如何命名、玩家默认拥有哪些权限，以及如何给予等级或 VIP 更大的团队、更大的岛屿、更多家点和其他特权。
+BentoBox 可与任何权限插件配合使用（LuckPerms 是最常见的）。这个页面解释了 BentoBox 的权限如何命名、玩家默认拥有哪些权限，以及如何给予等级或 VIP 更大的团队、更大的岛屿、更多家和其他特权。
 
 !!! info "这个页面中的例子"
     例子使用 BSkyBlock，其权限以 `bskyblock.` 开头，以及 LuckPerms 命令。每个游戏模式都有其自己的前缀，例如 `aoneblock.`、`acidisland.` 或 `caveblock.`，所以必须为每个游戏模式分别给予一次特权。
@@ -23,7 +23,7 @@ BentoBox 可与任何权限插件配合使用（LuckPerms 是最常见的）。�
 在控制台中运行 **`/bentobox perms`**。它打印每个 BentoBox 和游戏模式命令权限及其默认值（`TRUE` 表示所有人，`OP` 表示操作员，`FALSE` 表示无人），格式为你可以粘贴到权限插件中的。
 
 !!! warning "某些玩家命令默认为仅操作员"
-    在 BSkyBlock 和 AcidIsland 中，`island.deletehome` 和 `island.renamehome` 默认为仅操作员。在 AcidIsland 中，`island.homes` 也是。如果你给玩家多于一个家点，也要给他们这些：
+    在 BSkyBlock 和 AcidIsland 中，`island.deletehome` 和 `island.renamehome` 默认为仅操作员。在 AcidIsland 中，`island.homes` 也是。如果你给玩家多于一个家，也要给他们这些：
 
     ```
     /lp group default permission set bskyblock.island.homes true
@@ -41,7 +41,7 @@ BentoBox 可与任何权限插件配合使用（LuckPerms 是最常见的）。�
 | 合作玩家 | `bskyblock.coop.maxsize.<n>` | `island.max-coop-size` | 岛屿所有者 |
 | 信任的玩家 | `bskyblock.trust.maxsize.<n>` | `island.max-trusted-size` | 岛屿所有者 |
 | 岛屿大小（保护范围） | `bskyblock.island.range.<n>` | `world.protection-range` | 岛屿所有者 |
-| 家点数量 | `bskyblock.island.maxhomes.<n>` | `island.max-homes` | 岛屿所有者 |
+| 家的数量 | `bskyblock.island.maxhomes.<n>` | `island.max-homes` | 岛屿所有者 |
 | 岛屿数量 | `bskyblock.island.number.<n>` | `world.concurrent-islands` | 玩家 |
 | 他们可以禁止的玩家数 | `bskyblock.ban.maxlimit.<n>` | `world.ban-limit`（`-1` = 无限制） | 玩家 |
 
@@ -50,7 +50,7 @@ BentoBox 可与任何权限插件配合使用（LuckPerms 是最常见的）。�
 - **最高数字获胜。** 同时拥有 `team.maxsize.6` 和 `team.maxsize.10` 的玩家得到 10。等级可以堆叠而不冲突。
 - **数字替换配置值，即使它更低。** `team.maxsize.2` 给一个 2 人的团队，即使配置说 4。仅授予这些权限来提高限制。
 - **`.*` 被忽略。** 通过通配符或操作员插件拥有 `bskyblock.team.maxsize.*` 的玩家得到配置值，而不是无限制。改用一个大数字。
-- **岛屿特权跟随所有者。** 团队大小、范围和家点来自岛屿**所有者**的权限，而不是每个成员的。它们在所有者登录时更新，范围也在岛屿创建时设置。
+- **岛屿特权跟随所有者。** 团队大小、范围和家来自岛屿**所有者**的权限，而不是每个成员的。它们在所有者登录时更新，范围也在岛屿创建时设置。
 - **岛屿大小被限制**在 `distance-between-islands`；要求更多没有效果。参见[岛屿](About/IslandManagement.md#island-size-protection-range)。
 
 ## 其他特权 { #other-perks }
@@ -68,7 +68,7 @@ BentoBox 可与任何权限插件配合使用（LuckPerms 是最常见的）。�
 
 ## 例子：VIP 等级 { #example-a-vip-rank }
 
-BSkyBlock 中的一个 VIP 组，拥有 8 人团队、更大的岛屿、三个家点和一个 VIP 初始岛屿：
+BSkyBlock 中的一个 VIP 组，拥有 8 人团队、更大的岛屿、三个家和一个 VIP 初始岛屿：
 
 ```
 /lp creategroup vip
@@ -82,9 +82,9 @@ BSkyBlock 中的一个 VIP 组，拥有 8 人团队、更大的岛屿、三个�
 /lp user <player> parent add vip
 ```
 
-玩家必须**登出并重新登入**以对他们已经拥有的岛屿应用团队大小、范围和家点。
+玩家必须**登出并重新登入**以对他们已经拥有的岛屿应用团队大小、范围和家。
 
-要通过游戏内货币分步出售升级（更大的岛屿、更多团队槽位、更多家点），请参见[升级](../addons/Upgrades/index.md)附属。
+要通过游戏内货币分步出售升级（更大的岛屿、更多团队槽位、更多家），请参见[升级](../addons/Upgrades/index.md)附属。
 
 ## 员工权限 { #staff-permissions }
 

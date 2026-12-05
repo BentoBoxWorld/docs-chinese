@@ -173,7 +173,7 @@ advancements:
     - 🔺 **结构不再被重复放置。** 重启后，结构可能会再次放置在玩家的盒子上，覆盖玩家的建筑并生成额外的生物。此问题已修复，旧版本保存的列表也会被自动清理。
     - ⚙️ **用新的 `area.teams-disabled` 选项禁用团队**（默认 `false`）。信任和合作仍然有效。
     - ⚙️ **用新的 `world.structure-settings` 选项控制原版结构**，可在 Boxed 世界中单独关闭某些结构或强制开启。
-    - 🔺 **玩家可以列出、重命名和删除自己的家点。** `boxed.island.homes`、`boxed.island.renamehome` 和 `boxed.island.deletehome` 之前没有声明，因此只有操作员拥有。现在它们默认授予所有人。如果你不希望如此，请在权限插件中将其设为否定。
+    - 🔺 **玩家可以列出、重命名和删除自己的家。** `boxed.island.homes`、`boxed.island.renamehome` 和 `boxed.island.deletehome` 之前没有声明，因此只有操作员拥有。现在它们默认授予所有人。如果你不希望如此，请在权限插件中将其设为否定。
     - 🔺 **`/boxadmin place` 改用 `boxed.admin.place`**（默认仅操作员）。它以前检查的是未声明的节点 `boxed.boxed.commands.boxadmin.place`。如果你曾把该节点授予非操作员的工作人员，请改为授予 `boxed.admin.place`。
     - 🐛 无法加载的结构不再导致之后的所有结构在重启前都无法放置；`structures.yml` 中缺失的结构名也不再导致其后列出的所有结构被跳过。
 

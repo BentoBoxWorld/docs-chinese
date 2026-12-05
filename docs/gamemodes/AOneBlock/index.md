@@ -16,22 +16,22 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 2. 重启服务器。
 3. 插件将创建世界和一个数据文件夹，在文件夹内将有一个 config.yml 和 phases 文件夹中的配置文件。
 4. 停止服务器。
-5. 按照您希望的方式编辑 config.yml 和 .yml 配置文件。
-6. 如果您进行的更改会影响它们，则删除默认创建的任何世界。
+5. 按照你希望的方式编辑 config.yml 和 .yml 配置文件。
+6. 如果你进行的更改会影响它们，则删除默认创建的任何世界。
 7. 重启服务器。
 
 ## 配置
 
 主要的 `config.yml` 文件包含关于游戏模式插件设置的基本信息。
 
-`phases` 包含将在您的 AOneBlock 世界中出现的所有阶段的信息。
+`phases` 包含将在你的 AOneBlock 世界中出现的所有阶段的信息。
 
 `panels` 允许自定义一些用户可访问的面板。
 
 ### config.yml
 
 插件成功安装后，它将创建 config.yml 文件。这个文件中的每个选项都附带了关于它们的注释。请检查文件以获取更多信息。
-您可以在此处找到最新的配置文件：[config.yml](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/resources/config.yml)
+你可以在此处找到最新的配置文件：[config.yml](https://github.com/BentoBoxWorld/AOneBlock/blob/develop/src/main/resources/config.yml)
 
 !!! info "`island.save-every`"
     岛屿进度写入数据库的频率，以破坏的方块数计。进度也会在每次阶段变化、玩家登出时和关闭时保存，所以这只决定了如果服务器崩溃*而不进行*干净关闭（崩溃、`kill -9`、托管面板强制重启），可能会丢失多少。低数值更安全但写入更频繁；最小值为 `1`。
@@ -127,7 +127,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
     !!! summary "描述"
         fixedBlocks 部分允许在玩家破坏时强制某些方块。首先是阶段中的方块数量，然后是 Bukkit 材料。阶段中的第一个方块索引为 0，而添加的数字大于阶段运行时间，则意味着它将不会被达到。
         
-        您可以在这里找到可用的值：[Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)    
+        你可以在这里找到可用的值：[Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)    
     
         我们建议使用不需要支持方块的方块（如火把、铁轨、植物）。
 
@@ -162,7 +162,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
     !!! summary "描述"
         `biome` 是一个实验性选项。然而，它只改变“魔法”方块位置的生物群系。
         因此，我们建议使用具有更改整个岛屿生物群系选项的 Biomes 插件。
-        您可以在阶段开始指令中使用它，这将触发生物群系变化。
+        你可以在阶段开始指令中使用它，这将触发生物群系变化。
 
 === "requiredMinecraftVersion"
     !!! summary "描述"
@@ -282,7 +282,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
         由于只有比率重要，`STONE: 1000, DIRT: 200` 的行为完全与 `STONE: 10, DIRT: 2` 相同。已发货文件使用大数字，以便可以以小权重添加稀有条目而无需重新调整其他一切。
 
-        您可以在这里找到可用的值：[Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+        你可以在这里找到可用的值：[Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
 
         见[自定义阶段](Phases.md#weights-the-blocks-and-mobs-sections)了解工作示例和调整建议。
 
@@ -301,7 +301,7 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 === "mobs"
     !!! summary "描述"
         mobs 部分列出可以生成的怪物及其权重。
-        您只能在此列表中列出可以存活并且可以生成的实体。[EntityTypes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
+        你只能在此列表中列出可以存活并且可以生成的实体。[EntityTypes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html)
 
     !!! warning "怪物与方块共享同一个池"
         `mobs:` 不是一个单独的掷骰。怪物权重被添加到与 `blocks:` 和 `custom-blocks:` 权重相同的总数中，所以 `CHICKEN: 200` 的可能性与权重 200 的方块完全相同 —— 添加怪物会使每个方块稍微更稀有。
@@ -317,15 +317,15 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 
 === "Custom Blocks"
     !!! summary "描述"
-        您可以指定自定义方块（感谢 [@HSGamer](https://github.com/HSGamer)）。
-        您可以在 blocks 和 fixed-blocks 两个地方定义自定义方块。
+        你可以指定自定义方块（感谢 [@HSGamer](https://github.com/HSGamer)）。
+        你可以在 blocks 和 fixed-blocks 两个地方定义自定义方块。
         
-        要在 `blocks` 部分定义自定义方块，您需要在每个元素前添加 `-`。
+        要在 `blocks` 部分定义自定义方块，你需要在每个元素前添加 `-`。
         此外，必须使用类型、数据和概率值定义方块。
 
         `probability` 字段是一个**权重**，完全像 `blocks:` 和 `mobs:` 中的数字一样，并加入同一池 —— `probability: 10` 与权重 10 的方块一样可能。
 
-        您还可以保持地图形式的 `blocks:` 部分不变，并将自定义条目放在兄弟 `custom-blocks:` 列表中。它接受相同的条目并提供同一个池。
+        你还可以保持地图形式的 `blocks:` 部分不变，并将自定义条目放在兄弟 `custom-blocks:` 列表中。它接受相同的条目并提供同一个池。
 
         支持的类型有：
         
@@ -377,12 +377,12 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 === "chests"
     !!! summary "描述"
         如果在 blocks 部分列出了 CHEST，则它将根据此部分随机填充。 
-        您可以定义任意多的宝箱。第一个数字是唯一的宝箱编号。
+        你可以定义任意多的宝箱。第一个数字是唯一的宝箱编号。
         然后是宝箱内容，包括槽号和物品堆内容。
         最后是宝箱的稀有度，可以是 COMMON、UNCOMMON、RARE 或 EPIC。它们的几率是硬编码的，值为：62%，25%，9% 和 4%。
         
         设置宝箱的最佳方式是在游戏中进行。
-        用您想要的内容填充一个宝箱，然后在看着它时输入指令 `/<admin_cmd> setchest <phase> <rarity>`，其中 <phase> 是阶段的名称，rarity 是稀有度。使用 Tab Complete 查看选项。宝箱将自动添加到 oneblocks.yml 文件中并准备使用。目前，删除宝箱必须通过编辑 oneblocks.yml 文件并重新加载插件来完成。
+        用你想要的内容填充一个宝箱，然后在看着它时输入指令 `/<admin_cmd> setchest <phase> <rarity>`，其中 <phase> 是阶段的名称，rarity 是稀有度。使用 Tab Complete 查看选项。宝箱将自动添加到 oneblocks.yml 文件中并准备使用。目前，删除宝箱必须通过编辑 oneblocks.yml 文件并重新加载插件来完成。
     
         编辑宝箱物品时要非常小心，并检查材料是否是真正的 Bukkit 材料并且拼写正确。
 
@@ -390,15 +390,15 @@ OneBlock 将你放置在太空中的一个方块上。只有一个方块。你�
 ### 可定制 GUI
 
 AOneBlock 使用 BentoBox 的可定制 GUI 系统。我们尝试尽可能简化定制，但是，某些功能需要解释。
-您可以在这里找到更多
+你可以在这里找到更多
 
 关于 BentoBox 自定义 GUI 工作原理的信息：[Custom GUI's](/en/latest/Tutorials/generic/Customizable-GUI/)
 
 ??? question "我如何定制 GUI"
-    要定制插件 GUI，您需要拥有 1.10 版本。这是第一个实现它们的版本。插件将在 `/plugins/BentoBox/addons/AOneBlock` 下创建一个名为 `panels` 的新目录
+    要定制插件 GUI，你需要拥有 1.10 版本。这是第一个实现它们的版本。插件将在 `/plugins/BentoBox/addons/AOneBlock` 下创建一个名为 `panels` 的新目录
 
 ??? question "什么是 `PREVIOUS`|`NEXT` 按钮类型？"
-    PREVIOUS 和 NEXT 按钮类型允许创建自动分页，当您拥有的岛屿多于 GUI 中的空间时。
+    PREVIOUS 和 NEXT 按钮类型允许创建自动分页，当你拥有的岛屿多于 GUI 中的空间时。
     这些类型在 data 下有额外的参数：
 
     - `indexing` - 指示按钮是否会显示页面编号。
@@ -420,7 +420,7 @@ AOneBlock 使用 BentoBox 的可定制 GUI 系统。我们尝试尽可能简化�
 ??? question "什么是 `PHASE` 按钮类型？"
     这个按钮允许玩家查看阶段名称和要求。如果用户可以更改阶段，并且他们已经达到了一个阶段，他们可以再次选择它并重播它。
 
-    icon, title 和 description 是根据阶段属性动态生成的。然而，您可以手动更改它。
+    icon, title 和 description 是根据阶段属性动态生成的。然而，你可以手动更改它。
 
     示例: 
     ```yaml
@@ -439,9 +439,9 @@ AOneBlock 使用 BentoBox 的可定制 GUI 系统。我们尝试尽可能简化�
 ## 指令
 
 !!! tip
-    `[player_command]` 和 `[admin_command]` 是根据您运行的游戏模式不同而不同的指令。
+    `[player_command]` 和 `[admin_command]` 是根据你运行的游戏模式不同而不同的指令。
     
-    游戏模式的 `config.yml` 文件包含允许您修改这些值的选项。
+    游戏模式的 `config.yml` 文件包含允许你修改这些值的选项。
     
     例如，在 AOneBlock 上，默认的 `[player_command]` 是 `ob`，默认的 `[admin_command]` 是 `oba`。
     
@@ -560,7 +560,7 @@ AOneBlock 插件有其独特的占位符。这些占位符与 AOneBlock 存储�
     生存有诀窍，但可能很困难！你需要建造防御。
 
 ??? question "为什么某些方块比其他方块出现得更频繁？"
-    它们就是这样！您可以在 phases 文件夹中的配置文件中设置相对概率。
+    它们就是这样！你可以在 phases 文件夹中的配置文件中设置相对概率。
 
 ??? question "我怎么知道哪个是魔法方块？"
     击中它，它会发出绿色粒子。
@@ -617,7 +617,7 @@ AOneBlock 插件有其独特的占位符。这些占位符与 AOneBlock 存储�
 ??? question "在这张地图上可以到达下界或末地吗？"
     默认情况下存在原版下界，但没有末地世界。
 
-    然而，BentoBox 是可定制的，您可以在 AOneBlock 配置文件中启用下界岛屿和末地世界。
+    然而，BentoBox 是可定制的，你可以在 AOneBlock 配置文件中启用下界岛屿和末地世界。
 
     请注意，魔法方块仅位于主世界。
 
@@ -889,7 +889,7 @@ AOneBlock has some custom events that are called only in AOneBlock. But BentoBox
     - 🐛 **更严格的 CraftEngine 方块 ID 验证。** 空 ID 和缺少 `namespace:key` 形式的 ID 现在会在配置加载时被拒绝，而不是默默接受后在放置时失败。
     - 🐛 **可配置的箱子粒子在非 `DUST` 类型上不再崩溃。** 数据类型为非 `Void` 的粒子（如 `ITEM`、`BLOCK`、`ENTITY_EFFECT`）以前会抛出 `IllegalArgumentException`。现在会被检测、记录警告并跳过。`DUST` 和 void 数据粒子（如 `FLAME`）不受影响。
 
-    🔺 如需新的蜂巢，请将新条目复制到您的 `phases/8500_plenty.yml`（或删除 phases 文件夹让其重新生成）— 自定义阶段文件不会在升级时被覆盖。
+    🔺 如需新的蜂巢，请将新条目复制到你的 `phases/8500_plenty.yml`（或删除 phases 文件夹让其重新生成）— 自定义阶段文件不会在升级时被覆盖。
 
     [Release v1.25.0](https://github.com/BentoBoxWorld/AOneBlock/releases/tag/1.25.0)
 
@@ -1039,7 +1039,7 @@ AOneBlock has some custom events that are called only in AOneBlock. But BentoBox
     - 💀 **MythicMobs 终局 boss 和随从。** 阶段的 `finale:` 章节可以用 `mythic-boss:` 指定一个 MythicMobs 生物，并添加 `mythic-minions:`，等级由 `mythic-level:` 设定。常规的战斗规则照样适用，生物自身的技能、AI 和掉落物仍然有效。`boss:` 变为可选的后备，`health: 0` 现在表示“使用生物自身的血量”。现有阶段不受影响。详见 [MythicMobs boss 和随从](Phases.md#mythicmobs-bosses-and-minions)。
     - ⚙️ **新配置选项 `island.teams-disabled`**（默认 `false`）可在 AOneBlock 世界中关闭团队系统。信任和合作仍然有效。
     - ⚙️ **新配置选项 `world.structure-settings`**（默认 `{}`）可单独开启或关闭某个原版结构，覆盖 BentoBox 的全局列表。这两个选项详见 [config.yml](#configyml)。
-    - 🏠 **所有玩家都能使用家点命令。** `aoneblock.island.homes`、`aoneblock.island.renamehome` 和 `aoneblock.island.deletehome` 现在默认授予所有玩家，而不再只授予操作员。重命名和删除仍受岛屿等级限制。如果想让它们仍仅限操作员，请在权限插件中将其设为否定。
+    - 🏠 **所有玩家都能使用家命令。** `aoneblock.island.homes`、`aoneblock.island.renamehome` 和 `aoneblock.island.deletehome` 现在默认授予所有玩家，而不再只授予操作员。重命名和删除仍受岛屿等级限制。如果想让它们仍仅限操作员，请在权限插件中将其设为否定。
     - **操作员可直接使用 `/ob phases`。** `aoneblock.phases` 以前默认不授予任何人，因此即使是操作员也需要单独授权。现在默认授予操作员。
     - ⚙️ **新安装的新默认设置。** 八个危险相关的设置对玩家隐藏（`TNT_DAMAGE`、`BLOCK_EXPLODE_DAMAGE`、`FIRE_BURNING`、`FIRE_IGNITE`、`FIRE_SPREAD`、`LEAF_DECAY`、`ENDERMAN_TELEPORT`、`SHULKER_TELEPORT`）。岛屿外允许十种无害行为（`ITEM_DROP`、`ITEM_PICKUP`、`EXPERIENCE_PICKUP`、`HURT_MONSTERS`、`FISHING`、`BOAT`、`RIDING`、`ELYTRA`、`ENDER_PEARL`、`EXPERIENCE_BOTTLE_THROWING`）。岛屿上的 `EXPERIENCE_PICKUP` 从成员改为访客，`PISTON_PUSH` 开启，因此活塞无法把方块推出岛屿。
     - 🐛 **AOneBlock 的标志只在 AOneBlock 中显示。** 魔法方块保护等标志以前会出现在每个游戏模式的设置面板中，但在那里不起任何作用。

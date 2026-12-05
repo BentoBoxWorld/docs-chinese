@@ -10,8 +10,8 @@ hide:
 <!-- ── HERO ───────────────────────────────────────────────────── -->
 <div class="bb-hero">
   <p class="bb-hero__eyebrow">docs.bentobox.world</p>
-  <h1>您的玩家将会有一段美好的时光。</h1>
-  <p>BSkyBlock、AOneBlock、ChunkBlock、AcidIsland、CaveBlock、SkyGrid、Boxed、Poseidon、StrangerRealms、TradeWinds——全部在您的 Paper 服务器上并行运行，各有独立的世界、规则和进度系统。一个插件，按需添加游戏模式。</p>
+  <h1>你的玩家将会有一段美好的时光。</h1>
+  <p>BSkyBlock、AOneBlock、ChunkBlock、AcidIsland、CaveBlock、SkyGrid、Boxed、Poseidon、StrangerRealms、TradeWinds——全部在你的 Paper 服务器上并行运行，各有独立的世界、规则和进度系统。一个插件，按需添加游戏模式。</p>
 
   <div class="bb-cta-row">
     <a href="BentoBox/First-Steps" class="bb-btn bb-btn-primary">前 30 分钟入门 &rarr;</a>
@@ -82,7 +82,7 @@ hide:
 <div class="bb-section">
   <div class="bb-section-header">
     <h2>管理员指南</h2>
-    <a href="BentoBox/Player-Guide" class="bb-section-link">为您的玩家提供的玩家指南 &rarr;</a>
+    <a href="BentoBox/Player-Guide" class="bb-section-link">为你的玩家提供的玩家指南 &rarr;</a>
   </div>
   <div class="bb-steps">
     <div class="bb-step-card">

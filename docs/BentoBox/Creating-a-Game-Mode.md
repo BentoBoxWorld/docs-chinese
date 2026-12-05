@@ -21,7 +21,7 @@
     }
 ----
 
-注释非常清晰，但前两个调用是为了设置 config.yml 文件和设置。在这种情况下，我们使用的是来自 BentoBox 配置 API 的 Config 类，它使得动态保存带有注释的 YAML 文件成为可能。这是一个强大的配置 API。如果您不想使用它，您可以只使用常规的 Bukkit 风格配置系统。我们之所以使用它，是因为它使我们能够自动更新 config.yml 文件。
+注释非常清晰，但前两个调用是为了设置 config.yml 文件和设置。在这种情况下，我们使用的是来自 BentoBox 配置 API 的 Config 类，它使得动态保存带有注释的 YAML 文件成为可能。这是一个强大的配置 API。如果你不想使用它，你可以只使用常规的 Bukkit 风格配置系统。我们之所以使用它，是因为它使我们能够自动更新 config.yml 文件。
 
 = 设置类
 
@@ -50,9 +50,9 @@ public class Settings implements DataObject, WorldSettings {
 . @Comment 注释用于向 YAML 文件中添加注释行。"[版本]" 占位符会自动替换为附加组件的版本号。
 . 类必须同时实现 DataObject 和 WorldSettings 接口。DataObject 用于将类保存到数据库中（通过 BBConfig），WorldSettings 用于表示这是一个游戏模式附加组件。
 . 字段 "allowObsidianScooping" 被声明，以及一个默认值，它有一个注释注释和一个 @ConfigEntry 注释。此注释用于定义该值将放置在 YAML 文件中的位置。请注意，通常情况下，YAML 条目的放置顺序与它们在代码中编写的顺序相同，除非 @ConfigEntry 强制将它们放置在其他位置。
-. 在声明字段之后，您还需要为字段创建一个 getter 和 setter。（在代码中未显示）
+. 在声明字段之后，你还需要为字段创建一个 getter 和 setter。（在代码中未显示）
 
-请注意，通过实现 WorldSetting 接口，您将不得不 @Override 一些强制性世界设置的 getter。在 BSkyBlock 设置类中，几乎所有这些设置都是从配置文件加载的。唯一的例外是 *Optional<Addon> getAddon()*。这必须返回附加组件实例。目前，附加组件必须设置它。将来，BentoBox 可能会设置它。
+请注意，通过实现 WorldSetting 接口，你将不得不 @Override 一些强制性世界设置的 getter。在 BSkyBlock 设置类中，几乎所有这些设置都是从配置文件加载的。唯一的例外是 *Optional<Addon> getAddon()*。这必须返回附加组件实例。目前，附加组件必须设置它。将来，BentoBox 可能会设置它。
 
 = 将世界注册到 BentoBox
 
@@ -81,9 +81,9 @@ addon.getPlugin().registerWorld(islandWorld, addon.getSettings());
 addon.getPlugin().getSchemsManager().loadIslands(islandWorld);
 ----
 
-在这段代码中，*addon* 是附加组件实例。getPlugin() 用于获取 BentoBox，registerWorld() 用于注册世界。请注意，您不需要向 BentoBox 注册下界和末地世界。您只需要注册主世界。BentoBox 将假定任何关联的下界或末地也属于您的附加组件，如果它们存在的话。
+在这段代码中，*addon* 是附加组件实例。getPlugin() 用于获取 BentoBox，registerWorld() 用于注册世界。请注意，你不需要向 BentoBox 注册下界和末地世界。你只需要注册主世界。BentoBox 将假定任何关联的下界或末地也属于你的附加组件，如果它们存在的话。
 
-对于原理图（BentoBox 自己的专有原理图文件格式），您应该为附加组件的每个世界的默认岛屿准备原理图，并将其放在附加组件的原理图文件夹中。它们必须命名为：
+对于原理图（BentoBox 自己的专有原理图文件格式），你应该为附加组件的每个世界的默认岛屿准备原理图，并将其放在附加组件的原理图文件夹中。它们必须命名为：
 
 * island.schem（必需的）
 * nether-island.schem（可选）
@@ -93,7 +93,7 @@ addon.getPlugin().getSchemsManager().loadIslands(islandWorld);
 
 = 注册指令
 
-在注册了世界、相关的世界/游戏模式设置和原理图之后，下一步是让您的附加组件执行某些操作。如果它需要指令，您可以通过扩展 CompositeCommand 来制作它们。让我们看一下 BSkyBlock 如何注册其顶级指令 */island* 和其下的子指令：
+在注册了世界、相关的世界/游戏模式设置和原理图之后，下一步是让你的附加组件执行某些操作。如果它需要指令，你可以通过扩展 CompositeCommand 来制作它们。让我们看一下 BSkyBlock 如何注册其顶级指令 */island* 和其下的子指令：
 
 [source,java]
 ----
@@ -146,4 +146,4 @@ setWorld(((BSkyBlock)getAddon()).getIslandWorld());
 
 = 结论
 
-上述内容描述了如果您正在创建新的游戏模式类型附加组件应该做什么。我们正在继续开发 API，因此在未来，某些事情可能会变得更简单。
+上述内容描述了如果你正在创建新的游戏模式类型附加组件应该做什么。我们正在继续开发 API，因此在未来，某些事情可能会变得更简单。
