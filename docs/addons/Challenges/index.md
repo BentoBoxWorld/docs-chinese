@@ -10,13 +10,72 @@
 
 1. 将插件 jar 文件放入 BentoBox 插件的 addons 文件夹
 2. 重启服务器
-3. 运行管理员挑战指令,例如 `/bsbadmin challenges` 来配置插件
+3. 按照下面的[入门](#getting-started)载入一些挑战。插件自带的挑战默认都未启用。
+
+## 入门 { #getting-started }
+
+全新安装时**没有任何挑战和等级**。在管理员添加之前，运行 `/[player_command] challenges` 的玩家只会被告知该世界尚未设置挑战。挑战按游戏模式分别存储，因此请为你运行的每个游戏模式重复以下步骤。
+
+1. 以管理员身份进入服务器并运行 `/[admin_command] challenges`（例如 BSkyBlock 为 `/bsbadmin challenges`，AcidIsland 为 `/acid challenges`）。这会打开该游戏模式的管理员 GUI。
+2. 载入一套挑战。大多数服务器应使用[网络库](#web-library)，那里有适合不同游戏模式的现成挑战包。
+3. 以玩家身份用 `/[player_command] challenges`（例如 `/island challenges`）查看结果。
+4. 在管理员 GUI 中用 **Edit Challenge** 和 **Edit Level** 按需调整。
+
+有四种方式可以把挑战放进游戏模式：
+
+| 方式 | 管理员 GUI 按钮 | 适用场景 |
+| --- | --- | --- |
+| [网络库](#web-library) | **Library** | 想要现成且最新的挑战包。**推荐。** |
+| 自带的默认挑战 | **Import Database**，然后选择 `default` | 服务器无法访问 GitHub。`default.json` 会在首次启动时保存到 `addons/Challenges/`。 |
+| [模板文件](#template) | **Import Template** | 你更喜欢用 YAML 编写挑战并批量导入。 |
+| 手动 | **Add Challenge** / **Add Level** | 你想从零开始自己制作。 |
+
+!!! warning
+    **Library**、**Import Database** 和 **Import Template** 都会替换该游戏模式已有的挑战和等级。玩家进度会被保留。如需备份，请先使用 **Export Challenges**。
+
+## 网络库 { #web-library }
+
+网络库是一个公开的挑战包合集，插件会从 [BentoBoxWorld/weblink](https://github.com/BentoBoxWorld/weblink/tree/master/challenges) 仓库下载。这是获取整套挑战最简单的方式，新的和更新后的挑战包也会在这里发布。
+
+### 安装挑战包
+
+1. 运行 `/[admin_command] challenges` 打开管理员 GUI。
+2. 点击 **Library** 按钮（右下角的蜘蛛网图标）。如果它显示为屏障并提示 "Library download requested..."，说明列表仍在下载——等几秒钟它会自行变化。
+3. 选择一个挑战包。将鼠标悬停在条目上可以查看作者、说明、适用的游戏模式和语言。
+4. 在提示时确认。根据服务器不同，会弹出对话框，或需要在聊天中输入 `confirm`。挑战包会被下载并导入到你打开管理员 GUI 时所在的游戏模式。
+
+列表按语言筛选。默认显示你的 Minecraft 客户端语言，如果没有该语言的挑战包则显示英语。点击网络库顶部的 **Language** 按钮可以查看其他语言的挑战包。旁边的蜘蛛网按钮 **Download Libraries** 可以立即重新获取列表，以便查看是否有新的挑战包。
+
+!!! warning "安装挑战包会替换当前的挑战"
+    从 v1.9.0 起，安装挑战包会先删除该游戏模式已有的所有挑战和等级，再载入挑战包。这与 **Import Database** 和 **Import Template** 相同。玩家进度会被保留。只有在下载内容成功读取后才会删除旧挑战，因此下载失败时旧挑战会保持原样。如果你自己制作过挑战，请先点击 **Export Challenges** 保存一份副本。
+
+    旧版本会拒绝安装到已有挑战的游戏模式（"Challenges already exist in your world. Cannot proceed!"）。在旧版本中，请先点击 **Challenge Wipe**（TNT 图标）。Challenge Wipe 只删除挑战和等级。右键点击该按钮会切换为 **Complete Wipe**，它还会删除所有玩家进度。
+
+### 可用的挑战包
+
+| 挑战包 | 适用于 | 语言 |
+| --- | --- | --- |
+| Skyblock | BSkyBlock | en, de, es, fr, ru, zh-CN |
+| AcidIsland | AcidIsland | en, de, es, fr, ru, zh-CN |
+| Poseidon | Poseidon | en, de, es, fr, ru, zh-CN |
+| Gusher Challenges | Gusher | en |
+| default | BSkyBlock | en, ru, zh-CN |
+| ASkyBlock | BSkyBlock | en, de, zh-CN |
+
+**Skyblock** 是适用于空岛类游戏模式的当前挑战包，面向原版 1.21+。**default** 与插件 jar 中自带的挑战相同，**ASkyBlock** 是旧版 ASkyBlock 插件的挑战集。列表会随时间变化，因此始终以游戏内的网络库为准。
+
+"适用于"只是建议，并非限制。任何挑战包都可以安装到任何游戏模式中，其挑战会存储在该游戏模式下。
+
+### 网络库无法使用时
+
+- 当 BentoBox 不允许连接 GitHub 时，Library 按钮会显示为结构空位图标，点击无效。请在 BentoBox 的 `config.yml` 中设置 `web.github.download-data: true` 并重启。
+- 如果服务器无法访问 GitHub，请使用 **Import Database** 并选择 `default` 来载入自带的挑战。你也可以从 [weblink 仓库](https://github.com/BentoBoxWorld/weblink/tree/master/challenges/library)下载挑战包的 `.json` 文件，放入 `addons/Challenges/`，再用 **Import Database** 载入。当该文件夹中只有一个 `.json` 文件时，Import Database 会跳过列表，直接请求确认。
+
+### 分享你自己的挑战包
+
+在管理员 GUI 中点击 **Export Challenges**，可将游戏模式的挑战和等级保存为 `addons/Challenges/` 中的 `.json` 文件。该文件可以在其他服务器上用 **Import Database** 载入，也可以以拉取请求的形式提交到 [weblink 仓库](https://github.com/BentoBoxWorld/weblink)，加入网络库。
 
 ## 配置
-
-默认情况下,挑战插件没有任何挑战或等级。首次运行时只有管理员 GUI 可以访问。
-管理员可以创建自己的挑战或加载一组默认挑战。默认挑战包含 5 个等级和 57 个挑战。
-还有一个网络库,管理员可以在其中下载公共挑战。可以通过点击管理员 GUI 中的网络图标访问它。
 
 ### config.yml
 
@@ -53,7 +112,7 @@
 
     默认值：`true`
 
-### 模板
+### 模板 { #template }
 
 挑战插件包含一个模板文件,可用于将挑战导入数据库。这个文件对于不喜欢使用游戏内 GUI 的人来说,批量添加挑战非常有用。但是请注意,模板文件并非支持所有功能,有些物品/选项只能通过 GUI 添加。
 你可以拥有任意数量的模板文件。管理员 GUI 将允许选择要导入的文件。
