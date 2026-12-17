@@ -10,6 +10,9 @@
 
 ## 安装
 
+!!! note "运行要求"
+    Limits 1.33.1 及更高版本需要 **Java 25** 和 Paper Minecraft 1.21.11 – 26.4。必须继续使用 Java 21 的服务器请使用 Limits 1.33.0。jar 文件应放入 BentoBox 的 `addons` 文件夹，而不是 `plugins/`。
+
 1. 将 Limits 插件 jar 文件放入 BentoBox 插件的 addons 文件夹
 
 2. 重启服务器
@@ -108,6 +111,9 @@ config.yml 有以下部分:
 
 !!! tip "坐垫（Minecraft 26.3+）"
     坐垫可以像其他实体一样被限制，例如 `CUSHION: 10`。也可以通过权限（`<gamemode>.island.limit.CUSHION.<number>`）进行限制，并用于实体分组。Limits 1.31.0 之前放置的坐垫从未被计数，因此请对已有坐垫的岛屿运行 `/[admin_command] limits calc <player>`。
+
+!!! tip "生物堆叠插件中一个堆叠计为一个实体"
+    Limits 统计的是世界中实际存在的生物，因此生物堆叠插件（例如 UpgradeableSpawners）中的一个堆叠无论大小都计为一个实体。要限制刷怪场的规模，请使用堆叠插件的最大堆叠数量，或在 `blocklimits` 中限制 `SPAWNER`。
 
 ### entitylimits-nether / entitylimits-end
 
@@ -338,6 +344,31 @@ world.spawn(location, Zombie.class, zombie ->
 
 
 ## 更新日志
+
+??? note "v1.33.2 新内容 —— 实体计数不再持续上涨"
+    **发布于：** 2026-12-17
+
+    兼容性：BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25。无配置或语言文件变更。
+
+    - 🐛 **击杀堆叠生物不再增加计数。** UpgradeableSpawners 会对堆叠的替代生物发出两次生成通知，而 Limits 两次都计数了，因此每击杀堆叠中的一只生物，岛屿计数就加一，直到刷怪笼被阻止。现在无论收到多少次生成事件，每个生物都只计数一次。[PR #325](https://github.com/BentoBoxWorld/Limits/pull/325)
+    - 🐛 **生物死亡时计数立即减少**，而不是在尸体消失时。自行移除死亡生物的插件不会再让它们留在计数中；玩家打破的盔甲架现在也会被扣除。[PR #324](https://github.com/BentoBoxWorld/Limits/pull/324)
+
+    这些修复不会纠正已经偏高的计数。升级后请运行一次 `/[admin_command] limits calc all entities`（例如 `/bsbadmin limits calc all entities`）。
+
+    [发布 v1.33.2](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.2)
+
+??? warning "v1.33.1 新内容 —— 需要 Java 25，修复傀儡复制漏洞"
+    **发布于：** 2026-12-12
+
+    兼容性：BentoBox API 2.7.1 · Paper Minecraft 1.21.11 – 26.4 · Java 25。
+
+    - 🔺 **基于 Java 25 构建。** 在所有支持的 Minecraft 版本上，服务器都必须运行 Java 25 或更高版本（Paper 1.21.11 也可在 Java 25 上运行）。必须继续使用 Java 21 的服务器请保留 Limits 1.33.0。现已支持 Minecraft 26.3 和 26.4。
+    - 🐛 **修复傀儡复制漏洞。** 在开启 `async-golums`（默认）时，倒置或横放建造的铁傀儡或雪傀儡会生成，但其方块不会被移除。现在在任何朝向下都会找到并移除这些方块；如果找不到，傀儡就不会生成。感谢 @daniel-skopek。[PR #321](https://github.com/BentoBoxWorld/Limits/pull/321)
+    - 🔡 **法语翻译已全面审校。** 如果你编辑过或重新生成过 `fr.yml`，请将其删除以复制新的翻译。
+    - **缺少 BentoBox 时的错误信息更清晰：** 未安装 BentoBox 而将 Limits jar 放入 `plugins/` 时，现在会提示缺少依赖，而不是显示 `NoClassDefFoundError`。
+    - 发布版本现在也会发布到 CurseForge 和 Hangar。
+
+    [发布 v1.33.1](https://github.com/BentoBoxWorld/Limits/releases/tag/1.33.1)
 
 ??? note "v1.33.0 新内容 —— 跨维度共享限制"
     **发布于：** 2026-11-07
