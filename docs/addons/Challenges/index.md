@@ -214,7 +214,7 @@
     此类型允许接受输入的数字并完成那么多次挑战。
 
     在操作下指定 `type: ACCEPT` 允许完成挑战。
-    在操作下指定 `type: INPUT` 允许要求玩家在聊天中写入数字。
+    在操作下指定 `type: INPUT` 会要求玩家输入一个数字。从 v1.9.0 起，如果服务器支持，会显示带文本框的对话框，否则在聊天中输入。
 
 ## 指令
 
@@ -259,6 +259,8 @@
 ## 占位符
 
 {{ placeholders_source(source="Challenges") }}
+
+`top_completed` 占位符按该游戏模式中完成的不同挑战数量排名。设置 `store-island-data: true` 时按岛屿排名，并显示岛主的名字；否则按玩家排名。排名每 5 分钟重建一次。空缺的名次显示空白名字，数量为 `0`。
 
 ## 常见问题
 
@@ -322,7 +324,24 @@
 
 ## 更新日志
 
-!!! note "v1.8.1 新内容"
+!!! warning "v1.9.0 新内容 —— 需要 BentoBox 3.25.0 和 Java 25"
+    **发布于：** 2026-12-17
+
+    兼容性：BentoBox 3.25.0 · Minecraft 1.21.5 – 26.4 · Java 25。
+
+    - 🏆 **完成数排行榜占位符。** `[gamemode]_challenges_top_completed_name_<1-10>` 和 `[gamemode]_challenges_top_completed_count_<1-10>` 可以显示完成不同挑战最多的玩家排行榜。
+    - 💬 **输入改用 BentoBox 提示。** 凡是 Challenges 需要玩家或管理员输入内容的地方（数字、名称、ID、确认），现在如果服务器支持，会显示带文本框的对话框，否则在聊天中询问。如果想全部保留在聊天中，请在 **BentoBox 的** `config.yml` 中设置 `island.dialogs.prompts: false`。
+    - 📚 🔺 **从网络库安装会替换现有挑战。** 安装挑战包时，现在会像确认提示一直所说的那样，先删除该游戏模式的挑战和等级，再载入挑战包。以前只要已有挑战，安装就会被拒绝。玩家进度会被保留。
+    - 🌐 法语翻译经过全面审阅和更新。
+    - 🔧 已为 Minecraft 26.2、26.3 和 26.4 发布。`plugin.yml` 现在依赖 BentoBox，因此如果 jar 被误放进 `/plugins`，BentoBox 可以把它移动到 `plugins/BentoBox/addons`。
+
+    🔺 **请先将 BentoBox 更新到 3.25.0，并使用 Java 25 运行。** 此版本无法在旧版本上加载。
+
+    🔡 **语言文件说明。** 取消、完成和确认的词语以及"不是数字"的错误信息现在来自 BentoBox 的语言文件（`prompts.*`）。Challenges 的 `conversations` 部分中的以下键不再使用：`confirm-string`、`deny-string`、`exit-string`、`cancel-string`、`numeric-only`、`not-valid-value` 和 `prefix`。未使用的 `challenges.errors.exist-challenges-or-levels` 键已被删除。如果你自定义过 `fr.yml`，请与新附带的文件进行比较。
+
+    [发布 v1.9.0](https://github.com/BentoBoxWorld/Challenges/releases/tag/1.9.0)
+
+??? note "v1.8.1 新内容"
     **发布于：** 2026-09-05
 
     一个bug修复和翻译版本。兼容性：BentoBox 3.14.0 · Minecraft 1.21.x · Java 21。没有添加或重命名配置键。
