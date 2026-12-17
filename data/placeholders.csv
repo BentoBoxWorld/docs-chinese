@@ -100,6 +100,8 @@ Challenges,[gamemode]_challenges_latest_level_id,最新解锁的挑战等级 ID,
 Challenges,[gamemode]_challenges_latest_level_completed_count,最新解锁等级中玩家已完成的挑战数量,0.8.3
 Challenges,[gamemode]_challenges_latest_level_uncompleted_count,最新解锁等级中玩家尚未完成的挑战数量,0.8.3
 Challenges,[gamemode]_challenges_latest_level_completed_percent,最新解锁等级中玩家已完成挑战的百分比,1.8.0
+Challenges,[gamemode]_challenges_top_completed_name_<1-10>,完成不同挑战最多排行榜上该名次的玩家（或岛主）名字,1.9.0
+Challenges,[gamemode]_challenges_top_completed_count_<1-10>,完成不同挑战最多排行榜上该名次的玩家（或岛屿）完成的不同挑战数量,1.9.0
 Level,Level_[gamemode]_island_level,玩家所在岛屿的等级,1.9.0
 Level,Level_[gamemode]_visited_island_level,玩家当前所在岛屿的等级,1.9.0
 Level,Level_[gamemode]_top_value_<number>,排行榜第 <number> 名岛屿的等级,1.9.0
